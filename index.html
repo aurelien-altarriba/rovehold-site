@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rovehold</title><script>
+      const start = navigator.language.startsWith('en') ? 'en' : 'fr'
+      const suffix = location.protocol === 'file:' ? 'index.html' : ''
+      location.replace('./' + start + '/' + suffix + location.search + location.hash)
+    </script></head><body><a href="./fr/index.html">Français</a> <a href="./en/index.html" lang="en">English</a></body></html>

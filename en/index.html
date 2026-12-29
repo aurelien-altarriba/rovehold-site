@@ -1,0 +1,1167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1012"><meta name="description" content="Search abandoned places on foot, evade the creatures of Rovehold and make it back. Survival horror for one to four players."><title>Rovehold — Every stop brings them closer</title><link rel="icon" href="../jeu/insigne.png"><style>@font-face{font-family:Barlow;src:url(../jeu/BarlowSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Kalam;src:url(../jeu/Kalam-Regular.ttf);font-display:swap}
+@font-face{font-family:Selawik;src:url(../jeu/selawk.ttf);font-display:swap}
+@font-face{font-family:CourierPrime;src:url(../jeu/CourierPrime-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#090e10;--milk:#f3e8d2;--orange:#ffab4d;--red:#96371f;--hair:#dbc39942;--dim:#b9beb9;--heading:Barlow,'Arial Narrow',sans-serif;--type:CourierPrime,monospace;scroll-behavior:smooth;--bar:68px;background:var(--ink);color:var(--milk);font:17px/1.53 Selawik,Arial,sans-serif}
+body,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+img,video{display:block;max-width:100%}
+button,a{color:inherit;cursor:pointer;text-decoration:none;transition:color .18s,background-color .18s,transform .18s}
+button{border:none;background:none;padding:0;font:inherit}
+button:hover,a:hover,summary:hover{color:var(--orange)}
+:focus-visible{outline:3px solid #50d7ff;outline-offset:4px}
+::selection{background:#ffad52;color:#15161a}
+h1,h2,h3,.bar,.action,.screen,.pager,.go,.tag,summary,.picks,.listen,footer,.chapters,.dialogtitle,.journal-end,.result button{font:700 1rem/1.1 var(--heading);text-transform:uppercase;letter-spacing:.035em}
+h2{font-size:clamp(2.4rem,4.7vw,5.2rem);line-height:.96;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:clamp(1.7rem,2.7vw,3rem);letter-spacing:-.01em;line-height:1}
+svg:not(.trail){width:1.35em;height:1.35em;vertical-align:middle;flex-shrink:0}
+body>svg:not(.trail){width:0;height:0}
+.wrap{width:min(87%,1380px);margin-inline:auto;position:relative}
+.tag{color:var(--orange);display:flex;align-items:center;gap:.7em;font-size:.88rem;letter-spacing:.14em;margin-bottom:15px}
+.tag:before{content:'';width:15px;height:13px;border-inline:5px solid currentColor;box-sizing:border-box;transform:skewX(-23deg)}
+.skip{position:fixed;left:1em;top:-150%;background:var(--ink);padding:1em;z-index:10}
+.skip:focus{top:0}
+header{position:sticky;top:0;background:#080d0ffc;z-index:8;box-shadow:0 1px 0 #f1c78833}
+.bar,nav,.langs,.action,.screen,.pager,.mode,.go,.dialogtitle,footer,.listen,.steamword,.journal-end{display:flex;align-items:center}
+.bar{margin:auto;max-width:1800px;padding-inline:4%;gap:clamp(16px,3vw,60px);height:68px}
+.brand img{width:45px;height:45px}
+nav{height:100%;gap:clamp(16px,2.4vw,47px)}
+nav a{font-size:.96rem;letter-spacing:.065em;white-space:nowrap;position:relative}
+nav a[aria-current]:after,nav a:hover:after{content:'';position:absolute;inset:auto 0 -12px;height:2px;background:var(--orange)}
+.langs{margin-left:auto;gap:12px}
+.langs a{font-size:.88rem;color:#c5c6c1}
+.langs a[aria-current],.langs a:hover{color:var(--orange)}
+.langs a+a{border-left:1px solid #75746d;padding-left:12px}
+.menu{display:none}
+.action{position:relative;width:fit-content;gap:15px;min-height:56px;font-size:1.13rem;letter-spacing:.04em;color:#150f07;padding:12px 48px 12px 23px;background:linear-gradient(110deg,#ffb962,#f49636);clip-path:polygon(9px 0,100% 0,calc(100% - 19px) 100%,0 100%,0 9px)}
+.action:after{content:'';position:absolute;right:17px;top:-10%;height:120%;width:5px;transform:skewX(-19deg);border-inline:4px solid var(--ink)}
+.action small{font-size:.72em;border-left:1px solid #6b391c88;padding-left:14px}
+.action:hover{color:#060808;background:#ffd18e;transform:translateY(-2px)}
+.steam-nav{min-height:42px;font-size:.98rem;gap:10px;padding:8px 41px 8px 19px}
+.steam-nav svg{--logo:#ffac4f}
+.steam-nav span{font-size:1.1em}
+.hero,#steam{position:relative;isolation:isolate;overflow:hidden}
+.hero{min-height:clamp(635px,50vw,930px);display:flex;align-items:center;background:#111a20}
+.scene,.hero:before,#steam:after{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .scene{left:auto;width:88%;object-position:68% 48%}
+.hero:before,#steam:after{content:'';z-index:-1;background:linear-gradient(90deg,#090e10 0%,#090e10 12%,#090e10e8 21%,#090e1070 46%,transparent 68%),linear-gradient(0deg,#070d10 0%,#070d103d 27%,transparent 62%,#09101466)}
+.opening{padding-block:52px 114px;pointer-events:none}
+.opening button{pointer-events:all}
+h1{max-width:min(47vw,750px);width:100%;margin-left:-.6vw}
+h1 span{display:flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(.85rem,1.3vw,1.4rem)/1.4 var(--heading);letter-spacing:.18em;margin:14px 1.4% 0;color:#ebdcbc}
+h1 span:after,h1 span:before{content:'';height:1px;background:#d18c48;flex:1}
+.opening p{max-width:min(29rem,40vw);color:#e4e6df;font-size:clamp(1.1rem,1.5vw,1.44rem);margin:2rem 0 1.8rem;line-height:1.42;text-wrap:balance}
+.mode{gap:.65em;margin-top:1.25rem;font-size:.93rem;text-shadow:0 1px 4px #000}
+.mode svg{color:#d8b88b}
+.hero-end{position:absolute;inset:auto 0 72px;display:flex;justify-content:space-between}
+.go{gap:15px;font-size:.84rem;letter-spacing:.13em}
+.go span{color:var(--orange);font:normal 1.45rem Arial}
+.pager{gap:18px;font-size:.92rem;letter-spacing:.06em}
+.pager button{height:40px;width:40px;display:grid;place-items:center;border:1px solid #f3e8d260}
+.pager button+button{margin-left:-10px}
+.pager button:hover{border-color:var(--orange)}
+[data-prev] svg{transform:rotate(180deg)}
+.count{font-family:var(--type);font-size:.9rem}
+.count b{color:var(--orange)}
+.caption{min-width:9em}
+.paper{position:relative;z-index:1;margin-block:-50px;color:#221f19;background:url(../jeu/carte.png) center/auto 100% no-repeat;filter:drop-shadow(0 13px 15px #0007)}
+.journal{padding:clamp(88px,8vw,144px) 0 clamp(80px,7vw,122px);overflow:clip}
+.journal .wrap{isolation:isolate}
+.journal-head{display:flex;align-items:center;gap:6%;position:relative;z-index:1}
+.stamp{display:inline-block;font-size:clamp(1.7rem,3vw,3rem);color:#231c16;border:3px solid;padding:7px 14px;letter-spacing:.01em;transform:rotate(-4deg);line-height:1;mix-blend-mode:multiply;box-shadow:inset 0 0 0 2px #dfbe8844;white-space:nowrap}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{text-transform:inherit;height:44px;padding:6px 15px;letter-spacing:.03em}
+.picks button[aria-pressed=true]{color:#181612;background:var(--orange);clip-path:polygon(7px 0,100% 0,calc(100% - 10px) 100%,0 100%,0 7px)}
+.places{gap:3px}
+.places button{font-size:1.06rem}
+.places button:hover,.journal a:hover,.journal button:hover{color:#972c16}
+.places button[aria-pressed=true]{background:#30261d;color:#fae8c8}
+.compass{position:absolute;right:-3%;width:12%;top:-10%;transform:rotate(16deg);mix-blend-mode:multiply}
+.journal-intro{max-width:79%;font:700 1.03rem/1.45 var(--type);margin-top:32px;text-wrap:pretty;text-shadow:0 0 8px #f6e1bf}
+.trail{position:absolute;inset:0 -7%;width:114%;height:100%;z-index:-1;opacity:.8}
+.entry{display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center;margin-top:1%}
+.photo{position:relative;aspect-ratio:1040/640;width:100%;transform:rotate(-4deg);isolation:isolate;color:#211912;filter:drop-shadow(3px 4px 5px #27120691)}
+.photo:hover{transform:rotate(-2deg) scale(1.025)}
+.shot{position:absolute;left:4%;top:7%;width:92%;height:79%;object-fit:cover;background:#070909}
+.frame{width:100%;height:100%;position:absolute;inset:0}
+.tape{width:28%;position:absolute;left:34%;top:-2%;transform:rotate(7deg)}
+.photo span,.photo b{position:absolute;bottom:5.2%;font:clamp(1rem,1.55vw,1.7rem)/1 Kalam,cursive;left:7%}
+.photo b{left:auto;right:7%;font-family:Arial}
+.notes{padding-block:30px 56px;position:relative}
+.notes:before{content:'';position:absolute;inset:-1em -2em 0;z-index:-1;background:radial-gradient(ellipse,#f1ddb9ee 5%,#f1ddb9b0 52%,transparent 73%)}
+.notes .tag{color:#812c19}
+.notes h3{font-size:clamp(2rem,3.6vw,4.2rem);text-wrap:balance}
+.notes p{font:700 clamp(1rem,1.27vw,1.25rem)/1.42 var(--type);max-width:46ch;margin-top:18px}
+.notes em{display:inline-block;color:#582515;position:relative;transform:rotate(-3deg);font:clamp(1.5rem,2vw,2.3rem)/1.15 Kalam,cursive;margin-top:20px}
+.notes em:after{position:absolute;content:'';height:4px;bottom:0;left:-3px;width:103%;background:var(--red);clip-path:polygon(0 30%,86% 0,100% 52%,28% 100%,2% 94%)}
+.journal-end{justify-content:space-between;margin-top:16px}
+.journal-end .pager{width:48%;justify-content:center}
+.journal-end button{border-color:#34261b99}
+.journal-end .count b{color:#852c1d}
+.journal-end a{font-size:.92rem;letter-spacing:.08em}
+.bestiary{padding-top:clamp(94px,9vw,164px);background:linear-gradient(#050c10aa 0%,#080e10 51%),url(../jeu/j2masseA-468.jpg) center top /100% auto no-repeat}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:5%;padding-bottom:40px}
+.section-head p{max-width:min(38%,450px);color:#d3d4ce}
+.triptych{display:flex;background:#b9783b;overflow:hidden;border-block:1px solid #443831}
+.triptych article{width:37.5%;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(570px,42vw,810px);padding:17vw 5% 52px;background:#080d10}
+.triptych article:first-child{padding-left:6.5%;width:36%;clip-path:polygon(0 0,100% 0,calc(100% - 5vw) 100%,0 100%)}
+.triptych article:nth-child(2){width:calc(38% - 4px);margin-inline:calc(-5% + 2px);clip-path:polygon(5vw 0,100% 0,calc(100% - 5vw) 100%,0 100%)}
+.triptych article:last-child{width:36%;clip-path:polygon(5vw 0,100% 0,100% 100%,0 100%);padding-right:6.5%}
+.triptych article>img{width:100%;height:51%;inset:0;position:absolute;z-index:-2;object-fit:cover;object-position:52% 56%}
+.triptych article:nth-child(2)>img{object-position:63.5% center}
+.triptych article:last-child>img{object-position:48% center}
+.triptych article:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080d10 49%,#080d10c2 55%,transparent 68%)}
+.beast-text{max-width:380px;margin-inline:auto;width:100%}
+.beast-text h3{font-size:clamp(2rem,3.65vw,4.3rem)}
+.beast-text .tag{margin-bottom:8px}
+.beast-text b{font:1.35rem/1.15 Kalam,cursive;color:#e3c592;display:block;margin:10px 0}
+.beast-text p{color:#c3c6c3;min-height:6.4em;font-size:.97rem}
+.listen{gap:12px;color:var(--orange);font-size:.92rem;letter-spacing:.075em;min-height:44px}
+.listen:hover,.listen[aria-pressed=true]{color:white}
+.soundwave{display:flex;gap:3px;align-items:center}
+.soundwave i{width:2px;background:currentColor}
+.challenge{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:38px 0 50px}
+.challenge .tag{margin-bottom:8px}
+.answers{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.answers button{font:700 .95rem var(--heading);text-transform:uppercase;min-height:44px;padding:8px 14px;border:1px solid var(--hair)}
+.answers button:disabled{opacity:.55;color:inherit;cursor:default}
+.answers button:not(:disabled){border-color:var(--orange)}
+.answers p{position:absolute;top:calc(100% + 6px);color:var(--orange);font-size:.87rem}
+.listen[aria-pressed=true] i{animation:pulse .45s ease-in-out infinite alternate}
+.listen[aria-pressed=true] i:nth-child(2n){animation-delay:-.26s}
+@keyframes pulse{to{transform:scaleY(.28)}}
+
+#equipe{padding:clamp(72px,7vw,125px) 0;background:linear-gradient(125deg,#201e19,#111515 56%,#12191a)}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.crew-film{position:relative;isolation:isolate;overflow:hidden;height:100%;min-height:475px;clip-path:polygon(0 0,100% 0,100% 96%,96% 100%,0 100%)}
+.crew-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% center;z-index:-1}
+.crew-film:after{content:'';position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#070c0ed9);z-index:-1}
+.crew-film .screen{position:absolute;bottom:32px;left:6%}
+.screen{gap:12px;min-height:45px}
+.screen svg{width:37px;height:37px;padding:8px;border:1px solid currentColor;border-radius:50%;color:var(--orange)}
+.screen small{font:700 .78rem var(--type);opacity:.84}
+.crew-text>p,.crew-text details p,.options p{color:#d5d4cb}
+.crew-text>p{margin:24px 0}
+details{border-top:1px solid var(--hair)}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;list-style:none;padding:17px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--orange);float:right;font-size:1.35rem;line-height:.75}
+details[open] summary:after{content:'−'}
+.crew-text details p{font-size:.95rem;margin-bottom:18px}
+#route{padding:clamp(60px,7vw,110px) 0;background:radial-gradient(ellipse at 68% 48%,#23211e,transparent 58%)}
+.route-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.route-picks button{text-align:left;height:auto;position:relative;padding:16px 76px 16px 23px;font-size:clamp(1rem,1.42vw,1.34rem);background:#22292a;clip-path:polygon(7px 0,100% 0,calc(100% - 10px) 100%,0 100%,0 7px)}
+.route-picks small{display:block;font:700 .74rem var(--type);margin-bottom:5px;letter-spacing:.07em;color:var(--orange)}
+.route-picks [aria-pressed=true] small{color:#4b301a}
+.route-picks strong{position:absolute;right:26px;top:50%;transform:translateY(-50%)}
+.picks button:focus-visible,.action:focus-visible{outline-offset:-5px}
+.encounter{position:relative;isolation:isolate;min-height:475px;display:flex;align-items:center;padding:4%;border-block:1px solid var(--hair);margin-top:9px}
+.encounter img{position:absolute;inset:0 auto 0 0;z-index:-2;width:65%;height:100%;object-fit:cover}
+.encounter:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 26%,#111618ee 58%,#111618 65%)}
+.options{width:44%;margin-left:auto}
+.options>p{margin:18px 0 22px}
+.choices{border-top:1px solid var(--hair)}
+.choices button{width:100%;display:flex;gap:16px;align-items:center;text-align:left;padding-block:12px;border-bottom:1px solid var(--hair);font-size:1rem}
+.choices b,.choices span{color:var(--orange);font:700 1rem var(--type)}
+.choices span{margin-left:auto;font:1.4rem/1 Arial}
+.result{border-top:1px solid var(--hair);padding-top:18px;min-height:158px}
+.result strong{font:1.35rem/1.1 Kalam}
+.result p{color:var(--orange);margin-top:12px;font-size:.95rem}
+.result button{margin-top:20px;min-height:38px}
+.fuel{display:flex;align-items:center;gap:12px;margin-top:8px;font:700 .88rem var(--type)}
+.fuel meter{width:38%;height:19px}
+.fuel meter::-webkit-meter-bar{border:0;border-radius:0;background:#373d3b}
+.fuel meter::-webkit-meter-optimum-value{background:var(--orange)}
+#steam{padding:clamp(58px,7vw,120px) 0;min-height:400px;border-top:1px solid var(--hair);display:flex;align-items:center}
+#steam .scene{left:auto;width:66%;object-position:65% 58%}
+#steam:after{background:linear-gradient(90deg,#090e10 15%,#090e10 34%,#090e1099 48%,transparent 73%),linear-gradient(0deg,#090e10 0%,transparent 45%)}
+.steamword{font:700 1.65rem Arial;letter-spacing:.08em;gap:10px;color:white;margin-bottom:24px}
+#steam h2{margin-bottom:20px}
+#steam p{max-width:44%}
+.coming{color:#c6c8c0}
+#steam button,#steam .action{margin-top:24px}
+footer{padding-block:26px;gap:32px;border-top:1px solid var(--hair)}
+footer p{font:normal .87rem Selawik;letter-spacing:0;text-transform:none;color:#bcbcba}
+footer button{margin-left:auto;text-transform:uppercase}
+footer button,footer a{font-size:.87rem}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#101618;color:var(--milk);border:1px solid var(--hair);width:min(92vw,130vh,1350px);max-width:96vw;max-height:93dvh;padding:0}
+dialog::backdrop{background:#000d}
+.dialogtitle{padding:6px 20px;justify-content:space-between;gap:12px}
+.dialogtitle i{color:var(--orange);font-style:normal}
+.dialogtitle button{font:2rem/1 Arial;min-width:42px;height:42px}
+#film video,#image img{width:100%;max-height:70vh;object-fit:contain;background:#000;aspect-ratio:16/9}
+.chapters{display:flex;justify-content:space-evenly;flex-wrap:wrap;padding:6px 12px;gap:3px 15px}
+.chapters button{font-size:.86rem;text-transform:uppercase;min-height:42px}
+#credits{max-width:min(92vw,640px);padding:20px}
+#credits p{margin:16px 20px}
+#credits a{color:var(--orange);text-decoration:underline}
+#error{position:fixed;bottom:25px;left:5%;right:5%;color:white;background:#7d301d;text-align:center;padding:12px}
+@media(min-width:1900px){
+  .paper{background-size:cover}
+  .triptych article{padding-top:350px}
+}
+@media(max-width:1100px){
+  :root{font-size:16px}
+  .wrap{width:90%}
+  .bar{padding-inline:3%;gap:21px}
+  .places button{font-size:.94rem;padding-inline:12px}
+  .compass{width:10%;right:-2%}
+  .entry{gap:4%;grid-template-columns:48% 48%}
+  .triptych article{padding:230px 4% 32px}
+  .beast-text p{min-height:7.6em}
+  .crew{gap:4%}
+  .route-picks button{padding-left:12px;padding-right:61px}
+  .route-picks strong{right:18px}
+  .options{width:49%}
+}
+@media(max-width:880px){
+  :root{--bar:57px}
+  .bar{height:57px;gap:16px}
+  .brand img{width:36px;height:36px}
+  .menu{display:flex;gap:9px;text-transform:uppercase;min-height:44px;align-items:center}
+  .menu span{color:var(--orange);font-family:Arial}
+  nav{display:none}
+  .hero .scene{width:100%}
+  h1{max-width:56vw}
+  .opening p{max-width:43vw}
+  .journal-head{flex-wrap:wrap;gap:32px}
+  .compass{top:-3%;width:110px;right:0}
+  .journal-intro{max-width:100%;margin-top:18px}
+  .challenge{flex-wrap:wrap}
+  .answers button{padding-inline:10px}
+  .notes p{font-size:.95rem}
+  .trail{opacity:.33}
+  .section-head p{max-width:46%}
+  .triptych article{min-height:540px;padding-top:219px}
+  .triptych article:first-child{padding-left:4%}
+  .triptych article:last-child{padding-right:4%}
+  .beast-text p{min-height:9.5em}
+  .beast-text h3{font-size:1.8rem}
+  .crew{grid-template-columns:43% 53%}
+  .route-picks button{padding:15px 44px 15px 10px;font-size:.9rem}
+  .route-picks strong{right:15px}
+}
+@media(max-width:700px){
+  .wrap{width:89%}
+  .bar{gap:12px}
+  .langs{gap:7px}
+  .langs a+a{padding-left:7px}
+  .menu{font-size:.86rem;gap:5px}
+  .steam-nav{padding:8px 25px 8px 10px;font-size:.85rem;gap:6px;min-height:36px}
+  .steam-nav:after{right:12px;border-width:3px}
+  .steam-nav span,.caption{display:none}
+  .hero{min-height:0;display:block;padding-top:clamp(195px,55vw,315px)}
+  .hero .scene{height:clamp(310px,83vw,505px);object-position:63% center}
+  .hero:before{background:linear-gradient(transparent 25%,#090e10bc 43%,var(--ink) 53%)}
+  .opening{padding:0 0 26px;text-align:center}
+  h1{max-width:490px;margin:auto}
+  h1 span{font-size:clamp(.65rem,2.7vw,.88rem);letter-spacing:.15em;margin-top:8px;gap:6px}
+  .opening p{font-size:1rem;max-width:26em;margin:19px auto 23px}
+  .opening button{margin-inline:auto;font-size:.94rem;min-height:49px;gap:10px;padding-left:13px;padding-right:37px}
+  .action small{padding-left:9px}
+  .mode{justify-content:center;max-width:94%;margin:16px auto 0;font-size:.86rem;line-height:1.35}
+  .hero-end{position:relative;inset:auto;margin-bottom:61px;align-items:center}
+  .go{font-size:.74rem;gap:7px;letter-spacing:.07em}
+  .pager{gap:12px}
+  .pager button{width:37px;height:37px}
+  .journal{padding:84px 0 88px}
+  .compass{width:22%;top:-2%}
+  .journal-head{gap:18px}
+  .stamp{font-size:clamp(1.25rem,6.6vw,2rem);padding:6px 10px}
+  .places{width:100%;justify-content:space-between;gap:0}
+  .journal-intro{font-size:.94rem;margin-bottom:20px}
+  .places button{padding-inline:7px;font-size:clamp(.74rem,3.55vw,1rem)}
+  .entry{display:flex;flex-direction:column;gap:0}
+  .photo{width:min(100%,490px);margin-top:6px}
+  .photo span{font-size:4vw}
+  .notes{padding:26px 0 12px}
+  .notes .tag{font-size:.78rem;margin-bottom:9px}
+  .notes p{font-size:1rem;margin-top:14px}
+  .notes em{font-size:1.45rem}
+  .journal-end{margin-top:19px}
+  .journal-end a{font-size:.75rem}
+  .journal-end .pager{justify-content:start;width:auto}
+  .section-head{display:block;padding-bottom:24px}
+  .section-head p{max-width:100%;margin-top:18px}
+  .triptych{display:block;background:transparent}
+  .triptych article:nth-child(n){display:flex;justify-content:center;clip-path:none;width:100%;margin:0;min-height:300px;padding:25px 5.5% 25px 42%;border-top:1px solid #d5aa656b}
+  .triptych article>img{width:55%;height:100%;object-position:61% center}
+  .triptych article:nth-child(2)>img{object-position:64% center}
+  .triptych article:last-child>img{object-position:51% center}
+  .triptych article:after{background:linear-gradient(90deg,transparent 27%,#080d10aa 41%,#080d10 55%)}
+  .beast-text{margin:0;text-shadow:0 2px 6px #000}
+  .beast-text p{min-height:0;font-size:.93rem;color:#e3e1da}
+  .beast-text b{font-size:1.18rem;line-height:1.1}
+  .beast-text h3{font-size:1.85rem}
+  .listen{margin-top:12px}
+  .challenge{padding-bottom:72px;display:grid;gap:16px;justify-content:start}
+  .answers button{padding-inline:8px;font-size:.86rem}
+  .crew{display:flex;flex-direction:column;align-items:stretch;gap:32px}
+  .crew-film{min-height:0;aspect-ratio:1.6}
+  .crew-film .screen{bottom:12px}
+  .crew-text>p{margin-block:18px}
+  #equipe{padding-block:50px}
+  .route-picks{display:flex;flex-direction:column;gap:4px}
+  .route-picks button{padding:12px 46px 12px 12px;min-height:47px;font-size:.95rem}
+  .route-picks small{display:none}
+  .encounter{padding:0;display:block}
+  .encounter img{width:100%;position:relative;aspect-ratio:2/1}
+  .encounter:before{background:linear-gradient(transparent 0,#111618 12vw);top:calc(44.5vw - 12vw)}
+  .options{width:auto;padding:6%}
+  #steam{padding:0 0 48px;display:block}
+  #steam .scene{position:relative;width:100%;aspect-ratio:16/9}
+  #steam:after{background:linear-gradient(transparent 24vw,#090e10 56vw)}
+  #steam .wrap{margin-top:-36px}
+  #steam p{max-width:100%}
+  .steamword{margin-bottom:16px;font-size:1.35rem}
+  footer{flex-wrap:wrap;gap:15px;justify-content:space-between}
+  footer p{width:100%}
+  footer button{margin:0}
+  .chapters button{font-size:.77rem}
+}
+
+/* Chapters and reading progress */
+:root{--accent:#ffad52;--line:1px solid var(--hair);--display:700 1rem/1.1 var(--heading)}
+.where,.stock-nav{display:none}
+main section, main :is(button,a,summary){scroll-margin-top:var(--bar)}
+header{background:#080d0ff2;backdrop-filter:blur(16px)}
+.bar{gap:clamp(16px,2.1vw,38px);padding-inline:3%}
+.menu{display:flex;gap:10px;font:var(--display);align-items:center;text-transform:uppercase;min-height:44px}
+.menu span{font:inherit;color:inherit;letter-spacing:.045em}
+.menu svg,nav [aria-current],.chapters .current{color:var(--orange)}
+nav{gap:clamp(16px,1.8vw,40px);padding-left:2.1vw;position:relative}
+nav:before{content:'';position:absolute;left:0;height:36%;width:1px;background:var(--hair)}
+nav a{font-size:clamp(.85rem,1.08vw,1.04rem);letter-spacing:.04em}
+.progress{position:absolute;height:2px;inset:auto 0 0;background:var(--accent);transform-origin:left;transform:scaleX(0);box-shadow:0 0 16px #f4932f80}
+.skip{z-index:9}
+dialog{overscroll-behavior:contain}
+dialog::backdrop{background:#030707d6;backdrop-filter:blur(8px)}
+.dialogtitle{position:sticky;top:0;z-index:3;background:#101618;border-bottom:var(--line)}
+#index{width:min(1170px,93vw);background:#0b0f10}
+.index-content{display:grid;grid-template-columns:47% auto}
+.index-list{padding:10px 24px 20px}
+.index-list a{display:flex;align-items:center;gap:16px;min-height:clamp(46px,7.3vh,76px);border-bottom:var(--line);font:var(--display);text-transform:uppercase}
+.index-list a:last-child{border:0}
+.index-list small,.index-list svg{font:700 .88rem var(--type);color:var(--orange)}
+.index-list svg{margin-left:auto;transition:transform .25s}
+.index-list a:hover svg{transform:translateX(6px)}
+.index-list strong{font-size:clamp(1.3rem,2.35vw,2.4rem);line-height:1}
+.index-list [aria-current]{color:var(--accent)}
+.index-list span,.index-list img{display:none}
+.index-preview,.index-preview figure{position:relative;height:100%}
+.index-preview figure{isolation:isolate}
+.index-preview img,.index-preview figure:after{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-1}
+.index-preview figure:after{content:'';background:linear-gradient(transparent 27%,#06090a22 48%,#06090a)}
+.index-preview figcaption{position:absolute;inset:auto 7% 7%;font:700 clamp(2.5rem,5vw,4.7rem)/.95 var(--heading);text-transform:uppercase}
+.index-preview em{display:block;color:#ffca81;font:1.55rem/1.2 Kalam;text-transform:none;margin-top:16px}
+/* Opening film and moving contact sheet */
+.hero{min-height:clamp(730px,87svh,1080px)}
+.hero .scene{width:93%}
+.hero .scene img,[data-loop],.phase-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+[data-loop]{opacity:0;pointer-events:none;transition:opacity .52s}
+[data-loop].playing{opacity:1}
+.hero:before{background:linear-gradient(90deg,#080e11 7%,#080e11db 19%,#080e1166 46%,#080e1100 70%),linear-gradient(0deg,#070d10 0%,#070d108c 18%,transparent 55%,#08111838)}
+.ash{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.ash i{position:absolute;top:100%;width:2px;height:4px;background:#ffc379;border-radius:60%;box-shadow:0 0 9px 2px #fa742d70;animation:drift var(--speed) var(--lag) infinite linear;opacity:0}
+.ash i:nth-child(3n){width:1px;height:2px;background:#ffeccf}
+.opening{padding-block:52px 150px}
+.opening h1{max-width:min(48vw,780px)}
+.opening-actions,.try,.thumbnails,.motion,.map-link,.bench-links,.bench-links button,.steps,.steps button,.rushes figcaption,.duty,.spec,.ingredients span,.finds,.list-actions{display:flex;align-items:center}
+.opening-actions{gap:26px;flex-wrap:wrap}
+.try{gap:10px;pointer-events:auto;font:var(--display);text-transform:uppercase;min-height:45px;letter-spacing:.03em;text-shadow:0 1px 5px #000}
+.try svg{width:22px;color:var(--orange);transition:transform .22s}
+.try:hover svg{transform:translateX(6px)}
+.hero-end{align-items:flex-end;bottom:80px}
+.go{min-height:44px}
+.thumbnails{gap:7px;margin-bottom:12px}
+.thumbnails button{width:clamp(78px,6.6vw,120px);aspect-ratio:1.7;position:relative;overflow:hidden;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);background:#a5917436}
+.thumbnails button+button{margin-left:-8px}
+.thumbnails img{width:100%;height:100%;object-fit:cover;opacity:.63;transition:.3s}
+.thumbnails button:is([aria-pressed=true],:hover) img{opacity:1}
+html:not(.still) .thumbnails button:hover img{transform:scale(1.08)}
+.thumbnails button:is([aria-pressed=true],:focus-visible):after{content:'';position:absolute;inset:auto 0 0;height:4px;background:var(--accent)}
+.thumbnails button:focus-visible{outline-offset:-6px}
+.takes{display:grid;justify-items:end}
+.takes .pager{gap:14px}
+.takes .caption{min-width:7.8em;text-shadow:0 1px 4px #000}
+.motion{gap:10px}
+.motion span{display:inline-block;width:10px;height:13px;border-inline:3px solid currentColor}
+.motion[aria-pressed=true] span{border:7px solid transparent;border-left:11px solid var(--orange);border-right:0}
+footer .motion{min-height:44px}
+/* Journal, creature calls and roles */
+.map-link{gap:10px;text-transform:uppercase;font:var(--display);min-height:44px}
+.map-link img{width:24px;filter:brightness(.2)}
+.journal-end .pager{width:auto;margin-left:14%}
+.map-body{display:grid;grid-template-columns:56% auto;align-items:center;gap:3%;padding:3%}
+.map-body>img{width:100%}
+.map-body p,.manifest-heading p{margin-block:14px;color:#d4d7cf}
+.map-body label,.marks,.prereq,.filters,.ingredients,.spec small,.list-actions,.studies small,.bench-links,.steps button,.rushes small,.strip span{font:var(--display);letter-spacing:.04em;text-transform:uppercase}
+.map-body label{display:flex;justify-content:space-between;margin-top:23px}
+.map-body output,.marks [aria-pressed=true]{color:var(--accent)}
+#distance{width:100%;accent-color:var(--orange);cursor:ew-resize;height:26px;margin:6px 0 0}
+.marks{display:flex;justify-content:space-between;margin-bottom:15px}
+.marks button{font-size:.87rem;min-height:36px}
+.finds{justify-content:space-between;align-items:start;gap:10px;text-align:center}
+.finds figure{flex:1;font-size:.87rem}
+.finds img{width:68px;margin:auto}
+.beast-text .tag:before{display:none}
+.beast-text .tag img{width:25px;height:25px}
+.triptych article>img{transition:transform .85s,filter .85s}
+.triptych article:is(:hover,:focus-within)>img{transform:scale(1.055);filter:brightness(1.2)}
+.crew-film{max-height:680px}
+.manifest{display:grid;grid-template-columns:32% auto;align-items:center;gap:7%;border-top:var(--line);padding-top:clamp(36px,4vw,85px);margin-top:clamp(48px,5vw,85px)}
+.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.roster button{padding:16px 2px 12px;background:#ffffff06;color:#d5d2c8;font:var(--display);text-transform:uppercase;font-size:clamp(.77rem,1.06vw,1.05rem)}
+.roster button:hover,.stock button:hover{background:#fadaaa17;color:white}
+.roster button[aria-pressed=true],.stock button[aria-pressed=true]{background:linear-gradient(0deg,#ff9d3530,#ffb95d0e);color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.roster img{height:42px;width:42px;margin:0 auto 10px;transition:transform .25s}
+.roster button:hover img{transform:translateY(-4px)}
+.duty{gap:22px;min-height:115px;padding:24px 0 0}
+.duty img{width:58px}
+.duty h3{font-size:1.35rem}
+.duty i{font-style:normal;color:var(--orange);margin-inline:5px}
+.duty p{color:#d5d4cb;margin-top:5px}
+
+/* Inventory and research */
+.workshop,#images,#siege{padding:clamp(60px,6.8vw,130px) 0}
+.workshop{background:linear-gradient(90deg,#090e10 8%,#0b1111ed 39%,#0a0e10bb),url(../jeu/j2pieuxA-530.jpg) center/cover}
+.bench{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center}
+.catalog{align-self:start}
+.filters{gap:4px;margin-bottom:16px}
+.filters button{font-size:.87rem;background:#1f2729}
+.stock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.stock button{background:linear-gradient(130deg,#283031a6,#141b1ce6);padding:10px 3px 14px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;line-height:1.04;font-size:.86rem}
+.stock img{width:min(69%,76px);filter:drop-shadow(3px 6px 6px #0009);transition:transform .3s}
+.stock button:hover img{transform:translateY(-3px) rotate(5deg)}
+.work-paper{filter:drop-shadow(3px 10px 12px #0006);position:relative;isolation:isolate;color:#211e18;padding:8% 9% 9%}
+.work-paper:before{content:'';position:absolute;inset:0;background:linear-gradient(#efdcbaba,#efdcbac9),url(../jeu/carte.png) center/cover;clip-path:polygon(0 1%,5% 0,7% 1%,30% 0,36% 1%,73% 0,98% 1%,99% 7%,98% 21%,100% 59%,99% 98%,88% 100%,40% 98%,12% 100%,2% 99%,0 74%,1% 25%);z-index:-1;transform:rotate(1deg)}
+.work-paper:after{content:'';position:absolute;width:34%;background:url(../jeu/ruban.png) center/contain no-repeat;inset:-5% 32% auto;height:12%;transform:rotate(4deg)}
+.spec{gap:5%}
+.spec>img{width:26%;filter:drop-shadow(2px 6px 4px #39220c6b)}
+.spec small{color:#74311e;font-size:.88rem}
+.spec h3{margin-top:7px;font-size:clamp(1.7rem,2.4vw,2.8rem)}
+.recipe p{margin-block:14px;font:700 1rem/1.35 var(--type)}
+.ingredients{border-block:1px dashed #62442a82;display:grid;grid-template-columns:1fr 1fr;padding-block:12px;gap:8px}
+.ingredients span{font-size:.88rem;gap:6px;letter-spacing:0}
+.ingredients b{white-space:nowrap}
+.ingredients img{width:40px;height:40px}
+.prereq{margin-top:10px;color:#742918;font-size:.87rem;min-height:32px;text-align:left}
+.prereq:hover{color:#291809;text-decoration:underline}
+.add{margin-top:14px;min-height:45px;padding:12px 25px 12px 15px;font-size:1rem;background:#23261f;color:var(--milk)}
+.add:after{display:none}
+.add:hover{background:#76381b;color:white}
+.add:disabled{opacity:.6;cursor:default}
+.bench-links{margin-top:36px;border-block:var(--line);justify-content:space-between;gap:10px}
+.bench-links button{gap:12px;min-height:70px;text-transform:uppercase}
+.bench-links img{width:24px}
+.bench-links b{background:var(--accent);color:#110f0b;padding:4px 8px;min-width:28px}
+#lab,#shopping{max-width:920px}
+#lab .picks{padding:16px 3%}
+.studies{padding:0 3% 3%}
+.studies article,.packing{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:var(--line);padding:16px}
+.studies strong{font:var(--display);font-size:1.2rem}
+.studies .highlight{background:#e8a34e22;box-shadow:inset 4px 0 var(--orange)}
+.studies p{color:#c8cbc5;font-size:.91rem}
+.studies em{font-size:.83rem;color:#debd9b}
+.studies small{color:var(--orange);font-size:.9rem}
+.empty,.packing,.list-actions{padding:24px}
+.packing{border:0}
+.packing h3{font-size:1.55rem;margin-bottom:15px}
+.packing img{width:42px}
+.packing output{font:700 1rem var(--type);min-width:30px;text-align:center;color:var(--accent)}
+.packing button{min-width:34px;height:40px;font-size:1.42rem;background:#191e1e}
+.packing span{margin-right:auto;line-height:1.17}
+.packing>div>div{display:flex;gap:6px;align-items:center;min-height:60px;border-bottom:var(--line);font-size:.94rem}
+.list-actions{justify-content:space-between;gap:12px;font-size:.95rem;position:sticky;bottom:0;background:#101618}
+.list-actions button{text-transform:uppercase;min-height:40px}
+/* A dashboard for the five moments of the siege */
+#siege{background:radial-gradient(ellipse at 60% 45%,#202e39,transparent 72%),#0a1014}
+.dash{isolation:isolate;position:relative;border-block:var(--line);clip-path:polygon(0 0,100% 0,100% 94%,97.5% 100%,0 100%)}
+.phase-views article{display:flex;align-items:flex-end;min-height:clamp(452px,35vw,640px);padding:20px 4% 4%;background:#0b0f10;position:relative;isolation:isolate}
+.phase-scene{position:absolute;inset:0 0 0 24%;z-index:-1}
+.phase-scene img,.phase-scene video{object-position:center}
+.phase-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b0f10,#0b0f10bb 23%,transparent 56%),linear-gradient(transparent 62%,#09101488)}
+.phase-copy{width:min(415px,47%);padding-top:162px}
+.phase-copy h3{font-size:clamp(1.8rem,2.8vw,3rem)}
+.phase-copy p{margin:16px 0;color:#e3e1dd;text-shadow:0 1px 5px #000}
+.dial{position:absolute;top:6%;left:3.6%;z-index:1;width:145px;text-align:center;font:700 1.22rem/1 var(--type);color:var(--orange)}
+.dial svg{width:100%;height:auto}
+.dial span,.dial small{position:absolute;inset:auto 0 7%}
+.dial small{bottom:-8%;font:var(--display);font-size:.8rem;color:var(--milk);letter-spacing:.1em;text-transform:uppercase}
+.needle{transform-origin:80px 75px;transition:transform .78s cubic-bezier(.27,1.3,.4,.96)}
+.forward{position:absolute;right:3.5%;bottom:8%;width:55px;aspect-ratio:1;border:1px solid #ffefd5aa;background:#0b111574}
+.steps{padding-top:19px}
+.steps button{position:relative;width:20%;justify-content:center;flex-direction:column;gap:9px;min-height:74px;color:#c3c4bc;padding:22px 4px 0}
+.steps button:before{content:'';position:absolute;inset:7px 0 auto;height:1px;background:#645e52}
+.steps button:after{content:'';position:absolute;width:9px;height:9px;top:2px;transform:rotate(45deg);border:1px solid #a48f72;background:#141719;transition:transform .32s}
+.steps .past:after,.steps .past:before{background:#ffad52}
+.steps button:hover,.steps button[aria-pressed=true]{color:var(--orange)}
+.steps [aria-pressed=true]:after{transform:rotate(45deg) scale(1.28);box-shadow:0 0 10px #ff983997;border-color:#ffc079}
+.steps small{font:700 .88rem var(--type)}
+/* Playable contact sheet */
+#images{background:#11181a}
+#images .section-head{display:flex}
+.reel{display:grid;grid-template-columns:65% auto;gap:2%}
+.rushes [data-zoom]{position:relative;display:block;width:100%;aspect-ratio:16/9}
+.rushes img{inset:0;width:100%;height:100%}
+.rushes b{position:absolute;right:12px;bottom:12px;background:#070a0ce6;width:42px;line-height:42px;font-size:1.25rem}
+.rushes figcaption{justify-content:space-between;padding-top:20px;gap:10px}
+.rushes small{color:var(--orange);font-family:var(--type)}
+.rushes h3{font-size:clamp(1.55rem,2.3vw,2.65rem)}
+.strip{display:grid;grid-template-columns:1fr 1fr;position:relative;gap:7px}
+.strip button{overflow:hidden;position:relative;background:#03080a;min-height:55px}
+.strip img{opacity:.62;transition:transform .4s,opacity .4s;width:100%;position:absolute;inset:0;height:100%;object-fit:cover}
+.strip span{position:absolute;bottom:4px;left:4px;padding:4px 7px;background:#05090bc9;font-size:.78rem}
+.strip button:is(:hover,[aria-pressed=true]) img{opacity:1}
+html:not(.still) .strip button:hover img{transform:scale(1.05)}
+.strip [aria-pressed=true]:after{content:'';position:absolute;inset:0;border:2px solid var(--orange)}
+.strip [aria-pressed=true] span{background:var(--orange);color:var(--ink)}
+
+/* Compact screens */
+@media(max-width:1180px){
+  nav{gap:15px}
+  .bar{gap:15px}
+  .menu span{font-size:.87rem}
+  .menu{gap:5px}
+  .bench{grid-template-columns:50% 46%;gap:4%}
+  .stock{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ingredients{grid-template-columns:1fr}
+  .work-paper{padding-inline:7%}
+  .map-body{display:block}
+  #map{max-width:670px}
+  .map-body>img{max-height:30vh;object-fit:contain;margin-bottom:18px}
+  .manifest{grid-template-columns:30% auto;gap:4%}
+}
+@media(max-width:1050px){
+  nav{display:none}
+  .where:not(:empty){display:inline-block;margin-left:6px;border-left:var(--line);padding-left:12px;color:var(--orange);font-size:.86rem}
+  .menu span{font-size:1rem}
+  .hero-end{bottom:65px}
+  .opening-actions{gap:15px}
+  .opening-actions .action{font-size:1rem}
+  .hero{min-height:clamp(670px,82svh,850px)}
+  .stock button{font-size:.8rem}
+  .spec h3{font-size:1.55rem}
+  .reel{grid-template-columns:100%;gap:24px}
+  .strip{display:flex;overflow-x:auto;scrollbar-color:#de9f57 #0003;scrollbar-width:thin;padding-block:4px 12px}
+  .strip button{flex:none;width:150px;aspect-ratio:16/9}
+  .strip button:focus-visible{outline-offset:-4px}
+}
+@media(max-width:880px){
+  .opening h1{max-width:60vw}
+  .opening-actions{flex-direction:column;align-items:start;gap:4px}
+  .opening{padding-bottom:115px}
+  .opening p{max-width:54vw;margin-block:22px}
+  .mode{margin-top:5px;width:50%}
+  .journal-end .pager{margin-left:0}
+  .index-content{display:block}
+  .index-preview{display:none}
+  .index-list a{min-height:clamp(60px,8.6svh,88px)}
+  .index-list img{display:block;width:75px;height:44px;object-fit:cover}
+  .index-list span{display:block;font:normal .92rem/1.1 Selawik;text-transform:none;color:#b9c1bb}
+  .manifest{display:block}
+  .roll{margin-top:20px}
+  .roster button{font-size:.86rem}
+  .bench{display:block}
+  .work-paper{margin:38px auto 0;padding:40px 7%}
+  .ingredients{grid-template-columns:repeat(2,1fr)}
+  .spec>img{max-width:100px}
+  .stock-nav{display:flex;justify-content:space-between;margin-bottom:8px}
+  [data-stock-back] svg{transform:rotate(180deg)}
+  .stock{display:flex;position:relative;overflow-x:auto;scrollbar-color:#de9f57 #0003;scrollbar-width:thin;padding-bottom:8px;scroll-behavior:smooth;scroll-snap-type:x proximity}
+  .stock button{flex:none;width:clamp(98px,25vw,120px);scroll-snap-align:center}
+  .stock button:focus-visible{outline-offset:-3px}
+  .phase-copy{width:63%}
+  .steps button{font-size:.9rem}
+  .packing{padding:18px;gap:2%}
+}
+@media(max-width:700px){
+  .bar{gap:11px}
+  .menu span{font-size:.85rem}
+  .where:not(:empty){display:none}
+  .menu svg{width:19px}
+  .hero{min-height:0;padding-top:clamp(210px,58vw,370px)}
+  .hero .scene{width:100%;height:clamp(335px,89vw,570px)}
+  .hero .scene img,.hero [data-loop]{object-position:62% center}
+  .hero:before{background:linear-gradient(transparent 25vw,#090e1080 57vw,var(--ink) max(86vw,328px))}
+  .opening{padding:0 0 16px}
+  .opening h1{max-width:min(100%,480px)}
+  .opening p{max-width:27em;margin-block:16px 21px}
+  .opening-actions{align-items:center}
+  .opening-actions .action{font-size:.92rem}
+  .try{font-size:.88rem}
+  .mode{width:100%;margin-top:4px}
+  .hero-end{position:relative;inset:auto;display:flex;align-items:center;flex-direction:column-reverse;gap:3px;margin-bottom:49px}
+  .takes{justify-items:center}
+  .takes .pager{gap:13px;width:100%;justify-content:space-between}
+  .takes .caption{display:block;font-size:.75rem;min-width:0;margin-right:auto}
+  .takes .count{display:none}
+  .thumbnails{margin-bottom:7px;gap:11px}
+  .thumbnails button{width:min(20.8vw,95px);aspect-ratio:1.62}
+  .go{font-size:.78rem}
+  .index-list{padding:5px 14px}
+  .index-list img{width:66px}
+  .index-list a{gap:11px}
+  .index-list span{display:none}
+  .journal-end{display:grid;grid-template-columns:auto auto;gap:14px}
+  .journal-end a{grid-column:span 2;text-align:center;padding:10px 0}
+  .journal-end .map-link{justify-content:end;font-size:.8rem;gap:6px}
+  .map-body{padding:18px}
+  .map-body p{font-size:.9rem}
+  .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .roster button{padding-block:11px;font-size:.77rem}
+  .roster button:last-child{grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:12px}
+  .roster button:last-child img{margin:0}
+  .roster img{width:31px;height:31px}
+  .duty{padding-top:18px;gap:14px}
+  .duty img{width:42px}
+  .duty h3{font-size:1.13rem}
+  .duty p{font-size:.96rem}
+  .filters button{padding-inline:10px;font-size:.8rem;height:40px}
+  .stock button{font-size:.78rem;min-height:94px;padding:8px 3px;overflow-wrap:anywhere;line-height:1.12}
+  .work-paper{margin-top:22px;padding-block:30px}
+  .filters{margin-bottom:8px}
+  .filters button[aria-pressed=true],#lab .picks button[aria-pressed=true]{clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%,0 5px)}
+  .stock img{max-width:54px}
+  .spec small,.ingredients span{font-size:.78rem}
+  .ingredients span{display:grid;grid-template-columns:auto 1fr}
+  .ingredients img{grid-row:span 2;width:32px;height:32px}
+  .recipe p{font-size:.93rem}
+  .bench-links{font-size:.86rem}
+  .bench-links button{gap:6px}
+  .bench-links img{width:19px}
+  #lab .picks{gap:0;justify-content:space-between}
+  #lab .picks button{font-size:.81rem;padding-inline:8px}
+  .studies article,.packing{display:block}
+  .studies article>div+div{margin-top:12px}
+  .packing>div+div{margin-top:30px}
+  .list-actions{padding:12px}
+  .list-actions button{font-size:.79rem}
+  .phase-views article{display:block;padding:0;min-height:0}
+  .phase-scene{position:relative;inset:auto;aspect-ratio:1.6}
+  .phase-scene:after{background:linear-gradient(transparent 55%,#0b0f10)}
+  .phase-copy{padding:0 6% 20px;width:auto;min-height:240px}
+  .phase-copy p{font-size:.94rem;min-height:6em}
+  .dial{top:0;left:2%;width:105px;background:radial-gradient(closest-side,#0b0f10ed 61%,#0b0f1000);font-size:.96rem;filter:drop-shadow(1px 3px 4px #000)}
+  .dial small{font-size:.69rem}
+  .forward{right:5%;bottom:22px;width:44px}
+  .steps button{font-size:clamp(.65rem,2.89vw,.9rem);letter-spacing:0;overflow-wrap:anywhere}
+  .steps button:first-child{font-size:0}
+  .steps button:first-child:after{top:2px}
+  .steps button:first-child small:after{display:block;margin-top:8px;content:"Avant";font:var(--display);font-size:clamp(.65rem,2.89vw,.9rem)}
+  :lang(en) .steps button:first-child small:after{content:"Set-up"}
+  .steps small{font-size:.78rem}
+  .steps button:first-child{gap:0}
+  #images .section-head{flex-wrap:wrap;gap:14px}
+  #images .pager{gap:13px}
+  .rushes h3{font-size:1.3rem}
+  .rushes .screen{font-size:.85rem;gap:5px;flex-shrink:0}
+  .rushes .screen svg{width:31px;height:31px}
+  .strip button{width:120px}
+  footer .motion{margin-left:0;font-size:.8rem}
+}
+@media(max-width:410px){
+  .menu span{font-size:.78rem}
+  .bar{gap:8px}
+  .bar .langs a{font-size:.79rem}
+  .bar .brand img{width:30px;height:30px}
+  .steam-nav{padding-left:6px;gap:4px}
+  .bench-links img,.map-link img{display:none}
+  .ingredients{grid-template-columns:1fr}
+  .ingredients span{display:flex}
+  .index-list img{width:52px}
+  .index-list strong{font-size:1.14rem}
+  .rushes figcaption{flex-wrap:wrap}
+  .finds img{width:42px}
+  #lab .picks button{font-size:.75rem;padding-inline:6px}
+}
+@media(max-width:345px){
+  .menu svg{display:none}
+  .steam-nav svg{width:1.1em}
+  .opening-actions .action{font-size:.84rem}
+}
+
+/* Motion always resolves to the same still layout. */
+@keyframes rise{from{opacity:0;transform:translateY(17px)}}
+@keyframes develop{from{opacity:.15;filter:brightness(.5)}}
+@keyframes insert{from{opacity:0;transform:translateY(-12px) rotate(1.75deg)}}
+@keyframes needle{from{rotate:-50deg}}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}22%{opacity:.8}54%{opacity:.28;transform:translate(39px,-45vh) rotate(75deg)}100%{opacity:0;transform:translate(-29px,-87vh) rotate(-82deg)}}
+@keyframes track{from{stroke-dashoffset:160}}
+@keyframes hint{50%{transform:translateY(5px)}}
+@keyframes slide{from{opacity:.22;clip-path:polygon(0 0,28% 0,10% 100%,0 100%)}to{opacity:1;clip-path:polygon(0 0,124% 0,100% 100%,0 100%)}}
+dialog[open],.studies:not([hidden]),.duty:not([hidden]),.recipe:not([hidden]),[data-zone]:not([hidden]),.result:not([hidden]),.arrived,.opening>*{animation:rise .52s cubic-bezier(.16,.76,.35,1) backwards}
+.opening p,.triptych article:nth-child(2) .arrived{animation-delay:.11s}
+.opening-actions,.triptych article:nth-child(3) .arrived{animation-delay:.19s}
+.opening .mode{animation-delay:.26s}
+.go span{animation:hint 2.2s ease-in-out infinite}
+.compass.arrived{animation:needle 1.1s cubic-bezier(.21,1.67,.51,1)}
+.trail.arrived path{animation:track 1.5s ease-out}
+.entry:not([hidden]){animation:insert .45s ease-out}
+.hero .scene:not([hidden]),.index-preview figure:not([hidden]),.rushes figure:not([hidden]),.encounter:not([hidden]),details[open] p{animation:develop .45s ease-out}
+.phase-views article:not([hidden]) .phase-scene{animation:slide .58s cubic-bezier(.14,.66,.23,1)}
+.phase-copy{animation:rise .4s ease-out}
+html.still,html.still *,html.still *:before,html.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+  html:not(.animate),html:not(.animate) *,html:not(.animate) *:before,html:not(.animate) *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style></head><body id="top"><svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="steamicon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="currentColor"></circle><g stroke="var(--logo,#151617)" fill="none"><path d="M1 17L11 21 21 11" stroke-width="4"></path><path d="M9 20L16 8 24 16 13 24Z" fill="var(--logo,#151617)"></path><circle cx="21" cy="11" r="5.6" fill="currentColor" stroke-width="2"></circle><circle cx="21" cy="11" r="3" fill="var(--logo,#151617)"></circle><circle cx="11" cy="21" r="4.3" stroke-width="1.7"></circle><path d="M1 17L11 21" stroke-width="4.2" stroke-linecap="round"></path></g></symbol><symbol id="play" viewBox="0 0 24 24"><path d="M5 2L22 12 5 22Z" fill="currentColor"></path></symbol><symbol id="arrow" viewBox="0 0 28 24"><path d="M2 12H25M16 3L25 12 16 21" stroke="currentColor" stroke-width="2.2" fill="none"></path></symbol><symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6" r="4"></circle><circle cx="3.5" cy="9" r="2.5"></circle><circle cx="20.5" cy="9" r="2.5"></circle><path d="M6 21V17a6 6 0 0112 0V21M0 19v-3a4 4 0 015-3L4 19M24 19v-3a4 4 0 00-5-3l1 6"></path></g></symbol></svg><a class="skip" href="#jeu">Skip to the game</a><header><div class="bar"><a class="brand" href="#jeu" aria-label="Rovehold"><img src="../jeu/insigne.png" alt="" width="56" height="56"></a><button class="menu" aria-haspopup="dialog" aria-controls="index" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h22M1 12h15M1 18h19"></path></svg><span>Chapters</span><small class="where" aria-hidden="true"></small></button><nav id="nav" aria-label="Quick links"><a href="#jeu">The game</a><a href="#journal">Places</a><a href="#bestiaire">Creatures</a><a href="#equipe">Crew</a><a href="#atelier">Workshop</a><a href="#siege">Siege</a><a href="#route">The road</a><a href="#images">Gameplay</a></nav><div class="langs"><a data-language href="../fr/" aria-label="Français" lang="fr">fr</a><a data-language href="../en/" aria-label="English" lang="en" aria-current="page">en</a></div><a class="action steam-nav" href="#steam"><svg><use href="#steamicon"></use></svg>Steam <span>↘</span></a></div><div class="progress"></div></header><dialog id="index" aria-label="Chapters"><div class="dialogtitle"><span>Rovehold <i>//</i> Chapters</span><button data-close aria-label="Close">×</button></div><div class="index-content"><div class="index-list"><a href="#jeu" data-link="0"><img src="../jeu/j2courseA-986.jpg" alt="" loading="lazy"><small>01</small><strong>The game</strong><span>Watch the trailer</span><svg><use href="#arrow"></use></svg></a><a href="#journal" data-link="1"><img src="../jeu/j2boisA-595.jpg" alt="" loading="lazy"><small>02</small><strong>Places</strong><span>Read the journal and map</span><svg><use href="#arrow"></use></svg></a><a href="#bestiaire" data-link="2"><img src="../jeu/pins153-751.jpg" alt="" loading="lazy"><small>03</small><strong>Creatures</strong><span>Learn their sounds</span><svg><use href="#arrow"></use></svg></a><a href="#equipe" data-link="3"><img src="../jeu/j2boisA-294.jpg" alt="" loading="lazy"><small>04</small><strong>Crew</strong><span>Meet the ten specialists</span><svg><use href="#arrow"></use></svg></a><a href="#atelier" data-link="4"><img src="../jeu/j2pieuxA-530.jpg" alt="" loading="lazy"><small>05</small><strong>Workshop</strong><span>Plan a supply run</span><svg><use href="#arrow"></use></svg></a><a href="#siege" data-link="5"><img src="../jeu/j2masseA-200.jpg" alt="" loading="lazy"><small>06</small><strong>Siege</strong><span>Hold out until departure</span><svg><use href="#arrow"></use></svg></a><a href="#route" data-link="6"><img src="../jeu/pompe.webp" alt="" loading="lazy"><small>07</small><strong>The road</strong><span>Risk one last detour</span><svg><use href="#arrow"></use></svg></a><a href="#images" data-link="7"><img src="../jeu/en-15.jpg" alt="" loading="lazy"><small>08</small><strong>Gameplay</strong><span>Explore gameplay scenes</span><svg><use href="#arrow"></use></svg></a><a href="#steam" data-link="8"><img src="../jeu/j2defenseA-137.jpg" alt="" loading="lazy"><small>09</small><strong>Steam</strong><span>Follow the PC release</span><svg><use href="#arrow"></use></svg></a></div><div class="index-preview" aria-hidden="true"><figure><img src="../jeu/j2courseA-986.jpg" alt="" loading="lazy"><figcaption><small class="tag">01 / 09</small>The game<em>Watch the trailer</em></figcaption></figure><figure hidden><img src="../jeu/j2boisA-595.jpg" alt="" loading="lazy"><figcaption><small class="tag">02 / 09</small>Places<em>Read the journal and map</em></figcaption></figure><figure hidden><img src="../jeu/pins153-751.jpg" alt="" loading="lazy"><figcaption><small class="tag">03 / 09</small>Creatures<em>Learn their sounds</em></figcaption></figure><figure hidden><img src="../jeu/j2boisA-294.jpg" alt="" loading="lazy"><figcaption><small class="tag">04 / 09</small>Crew<em>Meet the ten specialists</em></figcaption></figure><figure hidden><img src="../jeu/j2pieuxA-530.jpg" alt="" loading="lazy"><figcaption><small class="tag">05 / 09</small>Workshop<em>Plan a supply run</em></figcaption></figure><figure hidden><img src="../jeu/j2masseA-200.jpg" alt="" loading="lazy"><figcaption><small class="tag">06 / 09</small>Siege<em>Hold out until departure</em></figcaption></figure><figure hidden><img src="../jeu/pompe.webp" alt="" loading="lazy"><figcaption><small class="tag">07 / 09</small>The road<em>Risk one last detour</em></figcaption></figure><figure hidden><img src="../jeu/en-15.jpg" alt="" loading="lazy"><figcaption><small class="tag">08 / 09</small>Gameplay<em>Explore gameplay scenes</em></figcaption></figure><figure hidden><img src="../jeu/j2defenseA-137.jpg" alt="" loading="lazy"><figcaption><small class="tag">09 / 09</small>Steam<em>Follow the PC release</em></figcaption></figure></div></div></dialog><main><section class="hero" id="jeu" aria-label="Rovehold" data-switch><div class="scene" data-panel><img src="../jeu/j2courseA-986.jpg" alt="The chase" fetchpriority="high"><video data-loop="../jeu/j2courseA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="scene" data-panel hidden><img src="../jeu/j2brumeA-220.jpg" alt="The fuel run" fetchpriority="low"><video data-loop="../jeu/j2brumeA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="scene" data-panel hidden><img src="../jeu/j2boisA-294.jpg" alt="In the pines" fetchpriority="low"><video data-loop="../jeu/j2boisA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="scene" data-panel hidden><img src="../jeu/j2affutA-145.jpg" alt="Lying in wait" fetchpriority="low"><video data-loop="../jeu/j2affutA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="ash" aria-hidden="true"><i style="left:7%;--lag:-0s;--speed:10s"></i><i style="left:44%;--lag:-14s;--speed:11s"></i><i style="left:81%;--lag:-11s;--speed:12s"></i><i style="left:18%;--lag:-8s;--speed:13s"></i><i style="left:55%;--lag:-5s;--speed:14s"></i><i style="left:92%;--lag:-2s;--speed:15s"></i><i style="left:29%;--lag:-16s;--speed:16s"></i><i style="left:66%;--lag:-13s;--speed:17s"></i><i style="left:3%;--lag:-10s;--speed:18s"></i><i style="left:40%;--lag:-7s;--speed:10s"></i><i style="left:77%;--lag:-4s;--speed:11s"></i><i style="left:14%;--lag:-1s;--speed:12s"></i><i style="left:51%;--lag:-15s;--speed:13s"></i><i style="left:88%;--lag:-12s;--speed:14s"></i><i style="left:25%;--lag:-9s;--speed:15s"></i><i style="left:62%;--lag:-6s;--speed:16s"></i><i style="left:99%;--lag:-3s;--speed:17s"></i><i style="left:36%;--lag:-0s;--speed:18s"></i><i style="left:73%;--lag:-14s;--speed:10s"></i><i style="left:10%;--lag:-11s;--speed:11s"></i><i style="left:47%;--lag:-8s;--speed:12s"></i><i style="left:84%;--lag:-5s;--speed:13s"></i><i style="left:21%;--lag:-2s;--speed:14s"></i><i style="left:58%;--lag:-16s;--speed:15s"></i></div><div class="wrap opening"><h1><img src="../jeu/marque_nuit.png" alt="Rovehold"><span>Every stop brings them closer</span></h1><p>Two litres of fuel. A nearly empty pack. And something following you through the pines.</p><div class="opening-actions"><button class="action" data-film><svg><use href="#play"></use></svg>Watch the trailer<small>01:39</small></button><a class="try" href="#route">Choose my route <svg><use href="#arrow"></use></svg></a></div><div class="mode"><svg><use href="#people"></use></svg>Survival horror for 1–4 players, solo or co-op</div></div><div class="hero-end wrap"><a href="#journal" class="go"><span>↓</span>Follow the trail</a><div class="takes"><div class="thumbnails"><button data-pick aria-pressed="true" aria-label="The chase" title="The chase"><img src="../jeu/j2courseA-986.jpg" alt=""></button><button data-pick aria-pressed="false" aria-label="The fuel run" title="The fuel run"><img src="../jeu/j2brumeA-220.jpg" alt=""></button><button data-pick aria-pressed="false" aria-label="In the pines" title="In the pines"><img src="../jeu/j2boisA-294.jpg" alt=""></button><button data-pick aria-pressed="false" aria-label="Lying in wait" title="Lying in wait"><img src="../jeu/j2affutA-145.jpg" alt=""></button></div><div class="pager"><button class="motion" aria-pressed="false" aria-label="Reduce motion" title="Reduce motion"><span></span></button><span aria-live="polite" class="count"><b data-counter>01</b> / 04</span><span class="caption" data-label>The chase</span><span class="caption" data-label hidden>The fuel run</span><span class="caption" data-label hidden>In the pines</span><span class="caption" data-label hidden>Lying in wait</span><button data-prev aria-label="Previous scene"><svg><use href="#arrow"></use></svg></button><button data-next aria-label="Next scene"><svg><use href="#arrow"></use></svg></button></div></div></div></section><section id="journal" class="journal paper" data-switch><div class="wrap"><div class="journal-head"><h2 class="stamp">Field journal</h2><div class="places picks"><button data-pick aria-pressed="true">Sawmill</button><button data-pick aria-pressed="false">Village</button><button data-pick aria-pressed="false">Campsite</button><button data-pick aria-pressed="false">Tunnel</button></div></div><img src="../jeu/boussole.png" alt="" class="compass"><p class="journal-intro">You have enough fuel to leave. One last detour? The rarest finds are furthest from the refuge.</p><svg class="trail" viewBox="0 0 900 390" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 150 Q140 210 245 142 T410 155 C460 170 475 210 432 260 S552 372 662 328 S827 393 937 295" fill="none" stroke="#993821" stroke-width="4" stroke-dasharray="11 4"></path><circle cx="662" cy="328" r="9" stroke="#923b21" fill="none" stroke-width="3"></circle><circle cx="662" cy="328" r="4" fill="#923b21"></circle></svg><div aria-live="polite"><article data-panel class="entry"><button class="photo" data-zoom aria-label="Enlarge screenshot — Grand-Bois sawmill"><img class="shot" src="../jeu/enScie132-583.jpg" alt="Grand-Bois sawmill"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>Grand-Bois sawmill</span><b>↗</b></button><div class="notes"><small class="tag">Scout log 01 / 04</small><h3>Grand-Bois sawmill</h3><p>The warning is still there on the boards outside. Your torch picks out one machine at a time. Your partner heads up to the walkway. The footsteps are coming from below.</p><em>Not a sound.</em></div></article><article data-panel class="entry" hidden><button class="photo" data-zoom aria-label="Enlarge screenshot — The village"><img class="shot" src="../jeu/j2boisA-595.jpg" alt="The village"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>The village</span><b>↗</b></button><div class="notes"><small class="tag">Scout log 02 / 04</small><h3>The village</h3><p>The square leaves you exposed. Across the fountain, the grocery store opens onto the street. You could catch your breath in the barn. It would cost you the last few minutes of daylight.</p><em>We cross together.</em></div></article><article data-panel class="entry" hidden><button class="photo" data-zoom aria-label="Enlarge screenshot — Le Grand Pin campsite"><img class="shot" src="../jeu/j2boisA-2177.jpg" alt="Le Grand Pin campsite"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>Le Grand Pin campsite</span><b>↗</b></button><div class="notes"><small class="tag">Scout log 03 / 04</small><h3>Le Grand Pin campsite</h3><p>Caravans, a shower block, one big tent. A path skirts the pitches under cover. You need fuel for the cans. Something moves behind the canvas.</p><em>The canvas is still moving.</em></div></article><article data-panel class="entry" hidden><button class="photo" data-zoom aria-label="Enlarge screenshot — The tunnel"><img class="shot" src="../jeu/enGalerie171-676.jpg" alt="The tunnel"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>The tunnel</span><b>↗</b></button><div class="notes"><small class="tag">Scout log 04 / 04</small><h3>The tunnel</h3><p>A service passage runs alongside the road. Three stretches of darkness lie ahead. A shot might clear the way. It might also bring the others running.</p><em>Leave a way out.</em></div></article></div><div class="journal-end"><div class="pager"><button data-prev aria-label="Previous place"><svg><use href="#arrow"></use></svg></button><span class="count"><b data-counter>01</b> / 04</span><button data-next aria-label="Next place"><svg><use href="#arrow"></use></svg></button></div><button class="map-link" data-map><img src="../jeu/carte.svg" alt="">Explore map ↗</button><a href="#bestiaire">What’s following you? ↓</a></div></div></section><section id="bestiaire" class="bestiary"><div class="wrap section-head"><div><small class="tag">The creatures</small><h2>You’re not alone.</h2></div><p>You’ll hear them before you see them. Learn to recognise the three creatures stalking the woods.</p></div><div class="triptych"><article><img src="../jeu/pins153-751.jpg" alt="Prowler"><div class="beast-text"><small class="tag"><img src="../jeu/vue.svg" alt="">Sight</small><h3>Prowler</h3><b>It sees you.</b><p>Its head turns your way. Crouch and slip behind the trees before it gets a clear look.</p><button class="listen" aria-label="Prowler growl" aria-pressed="false"><span class="soundwave" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span>Listen</span><span hidden>Stop</span></button><audio preload="none" src="../jeu/rodeur_presence0.wav"></audio></div></article><article><img src="../jeu/sens.webp" alt="Stalker"><div class="beast-text"><small class="tag"><img src="../jeu/odorat.svg" alt="">Smell</small><h3>Stalker</h3><b>It follows your scent.</b><p>A sniff. Then another. If it only has your scent, find water and wash. Once it sees you and charges, it’s too late.</p><button class="listen" aria-label="Stalker sniff" aria-pressed="false"><span class="soundwave" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span>Listen</span><span hidden>Stop</span></button><audio preload="none" src="../jeu/traqueur_flair0.wav"></audio></div></article><article><img src="../jeu/massif.webp" alt="Brute"><div class="beast-text"><small class="tag"><img src="../jeu/bruit.svg" alt="">Hearing</small><h3>Brute</h3><b>It hears you.</b><p>A heavy footfall in the fog. Toss a stone away from your path. If it reaches the refuge during warm-up, it can stall the engine.</p><button class="listen" aria-label="Brute breathing" aria-pressed="false"><span class="soundwave" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span>Listen</span><span hidden>Stop</span></button><audio preload="none" src="../jeu/massif_souffle0.wav"></audio></div></article></div><div class="challenge wrap"><div><small class="tag">Sound check</small><h3>Who’s out there?</h3></div><button class="screen" data-quiz><svg><use href="#play"></use></svg>Play a mystery sound</button><div class="answers"><button disabled>Prowler</button><button disabled>Stalker</button><button disabled>Brute</button><p role="status" data-correct="Correct!" data-missed="Listen closely."></p></div></div></section><section id="equipe"><div class="crew wrap"><div class="crew-film"><img src="../jeu/j2boisA-294.jpg" alt="Two crew members in the pines"><button class="screen" data-film data-time="65.85"><svg><use href="#play"></use></svg>Watch a rescue <small>01:05</small></button></div><div class="crew-text"><small class="tag">1 to 4 players</small><h2>We go back together.</h2><p>One carries the fuel can. The other keeps their hands free. Share markers on the map and keep your voices down. Stray too far and your partner won’t hear you.</p><details><summary>Defend your refuge</summary><p>Craft tools and set up camp. Put up barricades, traps and floodlights before starting the engine. As it warms up, its noise draws creatures in waves.</p></details><details><summary>Ten roles to recruit</summary><p>The guard patrols the refuge. The medic uses your bandages to treat the wounded. Before you set off, think about who can protect the others.</p></details><details><summary>Two views of the danger</summary><p>Play in first person or switch to an over-the-shoulder view. Crouch, switch off your torch and save your ammunition. You might get through without a fight.</p></details><details><summary>What are map markers for?</summary><p>Mark a resource to gather, a creature to avoid or the way home. The other players see your markers on their maps.</p></details><details><summary>How do we stretch supplies?</summary><p>Allow food for each member at dawn, in the evening and on every journey. A cook helps supplies last longer.</p></details><details><summary>Can we win?</summary><p>Each stop is more dangerous. There’s no final destination. How long can you survive?</p></details><details><summary>What if you fall?</summary><p>Death is permanent in solo play. In co-op, the group can survive a casualty. If everyone dies or the refuge falls, the run ends. You’ll get a new map next time.</p></details></div></div><div class="manifest wrap" data-switch><div class="manifest-heading"><small class="tag">Recruits</small><h3>Who gets a seat?</h3><p>Pick a role to see what each recruit brings to the crew.</p><button class="screen" data-film data-time="41.4"><svg><use href="#play"></use></svg>Give an order</button></div><div class="roll"><div class="roster"><button data-pick aria-pressed="false"><img src="../jeu/metier_0.svg" alt="">Guard</button><button data-pick aria-pressed="false"><img src="../jeu/metier_1.svg" alt="">Mechanic</button><button data-pick aria-pressed="false"><img src="../jeu/metier_2.svg" alt="">Scout</button><button data-pick aria-pressed="true"><img src="../jeu/metier_3.svg" alt="">Medic</button><button data-pick aria-pressed="false"><img src="../jeu/metier_4.svg" alt="">Gatherer</button><button data-pick aria-pressed="false"><img src="../jeu/metier_5.svg" alt="">Researcher</button><button data-pick aria-pressed="false"><img src="../jeu/metier_6.svg" alt="">Shooter</button><button data-pick aria-pressed="false"><img src="../jeu/metier_7.svg" alt="">Cook</button><button data-pick aria-pressed="false"><img src="../jeu/metier_8.svg" alt="">Trapmaker</button><button data-pick aria-pressed="false"><img src="../jeu/metier_9.svg" alt="">Radio</button></div><div aria-live="polite"><div class="duty" data-panel hidden><img src="../jeu/metier_0.svg" alt=""><div><h3>Guard <i>/</i> Patrol</h3><p>Patrols and defends the surroundings.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_1.svg" alt=""><div><h3>Mechanic <i>/</i> Repair</h3><p>Repairs the refuge with your parts.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_2.svg" alt=""><div><h3>Scout <i>/</i> Scout</h3><p>Finds out what each place holds.</p></div></div><div class="duty" data-panel><img src="../jeu/metier_3.svg" alt=""><div><h3>Medic <i>/</i> Heal</h3><p>Heals with your bandages.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_4.svg" alt=""><div><h3>Gatherer <i>/</i> Gather</h3><p>Empties resources and brings it all to the locker.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_5.svg" alt=""><div><h3>Researcher <i>/</i> Research</h3><p>On board, doubles research speed or writes notebooks.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_6.svg" alt=""><div><h3>Shooter <i>/</i> Cover</h3><p>Kills creatures 16 m away. Climbs onto the roof when the engine runs.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_7.svg" alt=""><div><h3>Cook <i>/</i> Cook</h3><p>Stretches the food and lifts morale.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_8.svg" alt=""><div><h3>Trapmaker <i>/</i> Set traps</h3><p>Sets traps around the refuge.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_9.svg" alt=""><div><h3>Radio <i>/</i> Listen</h3><p>Picks up signals and announces the waves.</p></div></div></div></div></div></section><section id="atelier" class="workshop" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">43 recipes</small><h2>Before you set out.</h2></div><p>Choose your gear. Add items to your list to see what you need to bring back from your next run.</p></div><div class="bench"><div class="catalog"><div class="filters picks"><button data-filter="jetable" aria-pressed="true">Field gear</button><button data-filter="soin" aria-pressed="false">Care</button><button data-filter="arme" aria-pressed="false">Weapons</button><button data-filter="tenue" aria-pressed="false">Clothing</button><button data-filter="sac" aria-pressed="false">Packs</button><button data-filter="accessoire" aria-pressed="false">Accessories</button><button data-filter="matiere" aria-pressed="false">Ammo &amp; parts</button></div><div class="stock-nav pager"><button data-stock-back aria-label="Previous item"><svg><use href="#arrow"></use></svg></button><span class="count"><b data-slot></b> / <span data-size></span></span><button data-stock-next aria-label="Next item"><svg><use href="#arrow"></use></svg></button></div><div class="stock"><button data-pick data-kind="soin" title="Bandage" aria-pressed="false" hidden><img src="../jeu/bandage.png" alt=""><span>Bandage</span></button><button data-pick data-kind="soin" title="Hot meal" aria-pressed="false" hidden><img src="../jeu/ration.png" alt=""><span>Hot meal</span></button><button data-pick data-kind="matiere" title="Bolts" aria-pressed="false" hidden><img src="../jeu/carreau.png" alt=""><span>Bolts</span></button><button data-pick data-kind="matiere" title="Bullets" aria-pressed="false" hidden><img src="../jeu/balles.png" alt=""><span>Bullets</span></button><button data-pick data-kind="matiere" title="Shotgun shells" aria-pressed="false" hidden><img src="../jeu/cartouches.png" alt=""><span>Shotgun shells</span></button><button data-pick data-kind="matiere" title="Rifle rounds" aria-pressed="false" hidden><img src="../jeu/balles_longues.png" alt=""><span>Rifle rounds</span></button><button data-pick data-kind="matiere" title="Machine parts" aria-pressed="false" hidden><img src="../jeu/pieces.png" alt=""><span>Machine parts</span></button><button data-pick data-kind="soin" title="First aid kit" aria-pressed="false" hidden><img src="../jeu/trousse.png" alt=""><span>First aid kit</span></button><button data-pick data-kind="soin" title="Stimulant" aria-pressed="false" hidden><img src="../jeu/stimulant.png" alt=""><span>Stimulant</span></button><button data-pick data-kind="jetable" title="Noise lure" aria-pressed="true"><img src="../jeu/leurre.png" alt=""><span>Noise lure</span></button><button data-pick data-kind="jetable" title="Smoke bomb" aria-pressed="false"><img src="../jeu/fumigene.png" alt=""><span>Smoke bomb</span></button><button data-pick data-kind="jetable" title="Flare" aria-pressed="false"><img src="../jeu/fusee.png" alt=""><span>Flare</span></button><button data-pick data-kind="jetable" title="Firebomb" aria-pressed="false"><img src="../jeu/cocktail.png" alt=""><span>Firebomb</span></button><button data-pick data-kind="jetable" title="Jaw trap" aria-pressed="false"><img src="../jeu/piege.png" alt=""><span>Jaw trap</span></button><button data-pick data-kind="jetable" title="Tin can alarm" aria-pressed="false"><img src="../jeu/alarme.png" alt=""><span>Tin can alarm</span></button><button data-pick data-kind="jetable" title="Work lamp" aria-pressed="false"><img src="../jeu/lanterne.png" alt=""><span>Work lamp</span></button><button data-pick data-kind="jetable" title="Camp stew" aria-pressed="false"><img src="../jeu/popote.png" alt=""><span>Camp stew</span></button><button data-pick data-kind="jetable" title="Gas bomb" aria-pressed="false"><img src="../jeu/bombe.png" alt=""><span>Gas bomb</span></button><button data-pick data-kind="jetable" title="Rigged barrel" aria-pressed="false"><img src="../jeu/baril.png" alt=""><span>Rigged barrel</span></button><button data-pick data-kind="matiere" title="Treated steel" aria-pressed="false" hidden><img src="../jeu/alliage.png" alt=""><span>Treated steel</span></button><button data-pick data-kind="arme" title="Hatchet" aria-pressed="false" hidden><img src="../jeu/hachette.png" alt=""><span>Hatchet</span></button><button data-pick data-kind="arme" title="Pry bar" aria-pressed="false" hidden><img src="../jeu/barre.png" alt=""><span>Pry bar</span></button><button data-pick data-kind="arme" title="Machete" aria-pressed="false" hidden><img src="../jeu/machette.png" alt=""><span>Machete</span></button><button data-pick data-kind="arme" title="Spiked club" aria-pressed="false" hidden><img src="../jeu/masse.png" alt=""><span>Spiked club</span></button><button data-pick data-kind="arme" title="Fire axe" aria-pressed="false" hidden><img src="../jeu/pompier.png" alt=""><span>Fire axe</span></button><button data-pick data-kind="arme" title="Steel maul" aria-pressed="false" hidden><img src="../jeu/abordage.png" alt=""><span>Steel maul</span></button><button data-pick data-kind="arme" title="Brute blade" aria-pressed="false" hidden><img src="../jeu/lame.png" alt=""><span>Brute blade</span></button><button data-pick data-kind="arme" title="Pistol" aria-pressed="false" hidden><img src="../jeu/pistolet.png" alt=""><span>Pistol</span></button><button data-pick data-kind="arme" title="Pump shotgun" aria-pressed="false" hidden><img src="../jeu/fusil.png" alt=""><span>Pump shotgun</span></button><button data-pick data-kind="arme" title="Rifle" aria-pressed="false" hidden><img src="../jeu/carabine.png" alt=""><span>Rifle</span></button><button data-pick data-kind="tenue" title="Lined jacket" aria-pressed="false" hidden><img src="../jeu/doublee.png" alt=""><span>Lined jacket</span></button><button data-pick data-kind="tenue" title="Felted outfit" aria-pressed="false" hidden><img src="../jeu/feutree.png" alt=""><span>Felted outfit</span></button><button data-pick data-kind="tenue" title="Camouflage outfit" aria-pressed="false" hidden><img src="../jeu/camouflage.png" alt=""><span>Camouflage outfit</span></button><button data-pick data-kind="tenue" title="Reinforced leather" aria-pressed="false" hidden><img src="../jeu/cuir.png" alt=""><span>Reinforced leather</span></button><button data-pick data-kind="tenue" title="Horn armor" aria-pressed="false" hidden><img src="../jeu/plaques.png" alt=""><span>Horn armor</span></button><button data-pick data-kind="sac" title="Backpack" aria-pressed="false" hidden><img src="../jeu/sac_dos.png" alt=""><span>Backpack</span></button><button data-pick data-kind="sac" title="Expedition pack" aria-pressed="false" hidden><img src="../jeu/sac_marche.png" alt=""><span>Expedition pack</span></button><button data-pick data-kind="sac" title="Carrying harness" aria-pressed="false" hidden><img src="../jeu/harnais.png" alt=""><span>Carrying harness</span></button><button data-pick data-kind="accessoire" title="Felt soles" aria-pressed="false" hidden><img src="../jeu/semelles.png" alt=""><span>Felt soles</span></button><button data-pick data-kind="accessoire" title="Weighted gloves" aria-pressed="false" hidden><img src="../jeu/gants.png" alt=""><span>Weighted gloves</span></button><button data-pick data-kind="accessoire" title="Rescue armband" aria-pressed="false" hidden><img src="../jeu/brassard.png" alt=""><span>Rescue armband</span></button><button data-pick data-kind="accessoire" title="Trail compass" aria-pressed="false" hidden><img src="../jeu/compas.png" alt=""><span>Trail compass</span></button><button data-pick data-kind="accessoire" title="Crowbar" aria-pressed="false" hidden><img src="../jeu/pied.png" alt=""><span>Crowbar</span></button></div></div><div class="work-paper" aria-live="polite"><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/bandage.png" alt=""><div><small>In the field / 2 s </small><h3>Bandage</h3></div></div><p>Closes a wound. A third of your health.</p><div class="ingredients"><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Cloth</span><span data-resource="herbes" data-qty="1"><img src="../jeu/herbes.png" alt=""><b>1 ×</b> Healing herbs</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/ration.png" alt=""><div><small>Kitchen / 3 s </small><h3>Hot meal</h3></div></div><p>A little health, all your stamina.</p><div class="ingredients"><span data-resource="vivres" data-qty="2"><img src="../jeu/vivres.png" alt=""><b>2 ×</b> Food</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/carreau.png" alt=""><div><small>In the field / 2.6 s </small><h3>6 × Bolts</h3></div></div><p>For the crossbows at the openings, once the armory is built.</p><div class="ingredients"><span data-resource="bois" data-qty="1"><img src="../jeu/bois.png" alt=""><b>1 ×</b> Wood</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/balles.png" alt=""><div><small>Workbench / 3 s </small><h3>4 × Bullets</h3></div></div><p>Nine millimeter, for the pistol.</p><div class="ingredients"><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Scrap</span></div><button class="prereq" data-study="Incendiaries">Research needed / Incendiaries ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/cartouches.png" alt=""><div><small>Workbench / 3 s </small><h3>3 × Shotgun shells</h3></div></div><p>Nine heavy pellets each, for the pump shotgun.</p><div class="ingredients"><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Scrap</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Cloth</span></div><button class="prereq" data-study="Incendiaries">Research needed / Incendiaries ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/balles_longues.png" alt=""><div><small>Workbench / 3.5 s  / Workshop 1</small><h3>5 × Rifle rounds</h3></div></div><p>Long and fast, for the rifle. They have a long range.</p><div class="ingredients"><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Scrap</span></div><button class="prereq" data-study="Incendiaries">Research needed / Incendiaries ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pieces.png" alt=""><div><small>Workbench / 3 s </small><h3>Machine parts</h3></div></div><p>To repair and equip the refuge.</p><div class="ingredients"><span data-resource="ferraille" data-qty="3"><img src="../jeu/ferraille.png" alt=""><b>3 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/trousse.png" alt=""><div><small>Workbench / 3.5 s </small><h3>First aid kit</h3></div></div><p>Heals almost everything.</p><div class="ingredients"><span data-resource="tissu" data-qty="2"><img src="../jeu/tissu.png" alt=""><b>2 ×</b> Cloth</span><span data-resource="herbes" data-qty="2"><img src="../jeu/herbes.png" alt=""><b>2 ×</b> Healing herbs</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span></div><button class="prereq" data-study="First aid">Research needed / First aid ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/stimulant.png" alt=""><div><small>Lab / 4 s </small><h3>2 × Stimulants</h3></div></div><p>Twenty seconds of unlimited stamina.</p><div class="ingredients"><span data-resource="glande" data-qty="1"><img src="../jeu/glande.png" alt=""><b>1 ×</b> Stalker gland</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span><span data-resource="herbes" data-qty="2"><img src="../jeu/herbes.png" alt=""><b>2 ×</b> Healing herbs</span></div><button class="prereq" data-study="Pharmacy">Research needed / Pharmacy ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel><div class="spec"><img src="../jeu/leurre.png" alt=""><div><small>Workbench / 3 s </small><h3>Noise lure</h3></div></div><p>Fourteen seconds of noise, far from you.</p><div class="ingredients"><span data-resource="composants" data-qty="1"><img src="../jeu/composants.png" alt=""><b>1 ×</b> Component</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Scrap</span></div><button class="prereq" data-study="Lures">Research needed / Lures ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/fumigene.png" alt=""><div><small>Workbench / 3 s </small><h3>2 × Smoke bombs</h3></div></div><p>A wall of smoke to vanish behind.</p><div class="ingredients"><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Cloth</span></div><button class="prereq" data-study="Lures">Research needed / Lures ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/fusee.png" alt=""><div><small>Workbench / 2.5 s </small><h3>Flare</h3></div></div><p>Lights up the area for 20 seconds.</p><div class="ingredients"><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/cocktail.png" alt=""><div><small>Workbench / 2.5 s </small><h3>Firebomb</h3></div></div><p>A pool of fire for nine seconds.</p><div class="ingredients"><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Cloth</span></div><button class="prereq" data-study="Incendiaries">Research needed / Incendiaries ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/piege.png" alt=""><div><small>Workbench / 4 s </small><h3>Jaw trap</h3></div></div><p>Holds and wounds the first creature.</p><div class="ingredients"><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Scrap</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Mechanical part</span></div><button class="prereq" data-study="Trapping">Research needed / Trapping ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/alarme.png" alt=""><div><small>In the field / 2.6 s </small><h3>2 × Tin can alarms</h3></div></div><p>A wire and some cans. Warns the whole team.</p><div class="ingredients"><span data-resource="cable" data-qty="1"><img src="../jeu/cable.png" alt=""><b>1 ×</b> Cable</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/lanterne.png" alt=""><div><small>Workbench / 3.5 s </small><h3>Work lamp</h3></div></div><p>Lights nine meters for four minutes.</p><div class="ingredients"><span data-resource="cable" data-qty="1"><img src="../jeu/cable.png" alt=""><b>1 ×</b> Cable</span><span data-resource="composants" data-qty="1"><img src="../jeu/composants.png" alt=""><b>1 ×</b> Component</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/popote.png" alt=""><div><small>In the field / 3.2 s </small><h3>Camp stew</h3></div></div><p>A hot meal for anyone nearby. The smell carries.</p><div class="ingredients"><span data-resource="vivres" data-qty="4"><img src="../jeu/vivres.png" alt=""><b>4 ×</b> Food</span><span data-resource="herbes" data-qty="1"><img src="../jeu/herbes.png" alt=""><b>1 ×</b> Healing herbs</span><span data-resource="gaz" data-qty="1"><img src="../jeu/gaz.png" alt=""><b>1 ×</b> Gas canister</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/bombe.png" alt=""><div><small>Workbench / 4 s </small><h3>Gas bomb</h3></div></div><p>Blasts everything within four meters, you included.</p><div class="ingredients"><span data-resource="gaz" data-qty="2"><img src="../jeu/gaz.png" alt=""><b>2 ×</b> Gas canister</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Scrap</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Cloth</span></div><button class="prereq" data-study="Incendiaries">Research needed / Incendiaries ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/baril.png" alt=""><div><small>Workbench / 4.5 s </small><h3>Rigged barrel</h3></div></div><p>Shoot it and it blows up.</p><div class="ingredients"><span data-resource="gaz" data-qty="2"><img src="../jeu/gaz.png" alt=""><b>2 ×</b> Gas canister</span><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Scrap</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span></div><button class="prereq" data-study="Incendiaries">Research needed / Incendiaries ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/alliage.png" alt=""><div><small>Workbench / 5 s  / Workshop 2</small><h3>Treated steel</h3></div></div><p>A light metal that nothing bends.</p><div class="ingredients"><span data-resource="ferraille" data-qty="6"><img src="../jeu/ferraille.png" alt=""><b>6 ×</b> Scrap</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span></div><button class="prereq" data-study="Alloys">Research needed / Alloys ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/hachette.png" alt=""><div><small>Workbench / 4.5 s </small><h3>Hatchet</h3></div></div><p>Two heavy blows on one target.</p><div class="ingredients"><span data-resource="bois" data-qty="2"><img src="../jeu/bois.png" alt=""><b>2 ×</b> Wood</span><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/barre.png" alt=""><div><small>Workbench / 5 s </small><h3>Pry bar</h3></div></div><p>Long and heavy, it keeps them at bay.</p><div class="ingredients"><span data-resource="ferraille" data-qty="8"><img src="../jeu/ferraille.png" alt=""><b>8 ×</b> Scrap</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Mechanical part</span></div><button class="prereq" data-study="Heavy weapons">Research needed / Heavy weapons ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/machette.png" alt=""><div><small>Workbench / 5 s </small><h3>Machete</h3></div></div><p>Quick strikes that cost little stamina.</p><div class="ingredients"><span data-resource="ferraille" data-qty="6"><img src="../jeu/ferraille.png" alt=""><b>6 ×</b> Scrap</span><span data-resource="tissu" data-qty="2"><img src="../jeu/tissu.png" alt=""><b>2 ×</b> Cloth</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Mechanical part</span></div><button class="prereq" data-study="Sharpening">Research needed / Sharpening ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/masse.png" alt=""><div><small>Workbench / 6 s  / Workshop 1</small><h3>Spiked club</h3></div></div><p>Knocks down what it does not kill.</p><div class="ingredients"><span data-resource="bois" data-qty="4"><img src="../jeu/bois.png" alt=""><b>4 ×</b> Wood</span><span data-resource="ferraille" data-qty="10"><img src="../jeu/ferraille.png" alt=""><b>10 ×</b> Scrap</span><span data-resource="pieces" data-qty="3"><img src="../jeu/pieces.png" alt=""><b>3 ×</b> Machine parts</span></div><button class="prereq" data-study="Heavy weapons">Research needed / Heavy weapons ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pompier.png" alt=""><div><small>Workbench / 6 s  / Workshop 1</small><h3>Fire axe</h3></div></div><p>One blow is often enough.</p><div class="ingredients"><span data-resource="bois" data-qty="4"><img src="../jeu/bois.png" alt=""><b>4 ×</b> Wood</span><span data-resource="ferraille" data-qty="10"><img src="../jeu/ferraille.png" alt=""><b>10 ×</b> Scrap</span><span data-resource="composants" data-qty="2"><img src="../jeu/composants.png" alt=""><b>2 ×</b> Components</span></div><button class="prereq" data-study="Sharpening">Research needed / Sharpening ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/abordage.png" alt=""><div><small>Workbench / 7 s  / Workshop 2</small><h3>Steel maul</h3></div></div><p>Shatters a Brute’s plates.</p><div class="ingredients"><span data-resource="alliage" data-qty="5"><img src="../jeu/alliage.png" alt=""><b>5 ×</b> Treated steel</span><span data-resource="pieces" data-qty="4"><img src="../jeu/pieces.png" alt=""><b>4 ×</b> Machine parts</span><span data-resource="plaque" data-qty="1"><img src="../jeu/plaque.png" alt=""><b>1 ×</b> Brute plate</span></div><button class="prereq" data-study="Alloys">Research needed / Alloys ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/lame.png" alt=""><div><small>Workbench / 7 s  / Workshop 2</small><h3>Brute blade</h3></div></div><p>Carved from horn. Nothing withstands it.</p><div class="ingredients"><span data-resource="plaque" data-qty="4"><img src="../jeu/plaque.png" alt=""><b>4 ×</b> Brute plate</span><span data-resource="alliage" data-qty="3"><img src="../jeu/alliage.png" alt=""><b>3 ×</b> Treated steel</span><span data-resource="glande" data-qty="2"><img src="../jeu/glande.png" alt=""><b>2 ×</b> Stalker gland</span></div><button class="prereq" data-study="Anatomy">Research needed / Anatomy ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pistolet.png" alt=""><div><small>Workbench / 5.5 s </small><h3>Pistol</h3></div></div><p>Eight bullets. Every shot can be heard from very far away.</p><div class="ingredients"><span data-resource="grippe" data-qty="1"><img src="../jeu/grippe.png" alt=""><b>1 ×</b> Seized pistol</span><span data-resource="pieces" data-qty="2"><img src="../jeu/pieces.png" alt=""><b>2 ×</b> Machine parts</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/fusil.png" alt=""><div><small>Workbench / 6.5 s </small><h3>Pump shotgun</h3></div></div><p>Devastating up close, useless at range. Loaded one shell at a time.</p><div class="ingredients"><span data-resource="fusil_grippe" data-qty="1"><img src="../jeu/fusil_grippe.png" alt=""><b>1 ×</b> Seized shotgun</span><span data-resource="pieces" data-qty="3"><img src="../jeu/pieces.png" alt=""><b>3 ×</b> Machine parts</span><span data-resource="bois" data-qty="2"><img src="../jeu/bois.png" alt=""><b>2 ×</b> Wood</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/carabine.png" alt=""><div><small>Workbench / 7 s  / Workshop 1</small><h3>Rifle</h3></div></div><p>Accurate and powerful, even at thirty meters.</p><div class="ingredients"><span data-resource="carabine_grippee" data-qty="1"><img src="../jeu/carabine_grippee.png" alt=""><b>1 ×</b> Seized rifle</span><span data-resource="pieces" data-qty="4"><img src="../jeu/pieces.png" alt=""><b>4 ×</b> Machine parts</span><span data-resource="bois" data-qty="2"><img src="../jeu/bois.png" alt=""><b>2 ×</b> Wood</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/doublee.png" alt=""><div><small>Workbench / 4 s </small><h3>Lined jacket</h3></div></div><p>Cuts damage taken by 12%.</p><div class="ingredients"><span data-resource="tissu" data-qty="6"><img src="../jeu/tissu.png" alt=""><b>6 ×</b> Cloth</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/feutree.png" alt=""><div><small>Workbench / 5 s </small><h3>Felted outfit</h3></div></div><p>Your steps carry a third less far.</p><div class="ingredients"><span data-resource="tissu" data-qty="10"><img src="../jeu/tissu.png" alt=""><b>10 ×</b> Cloth</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Chemical</span></div><button class="prereq" data-study="Stealth">Research needed / Stealth ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/camouflage.png" alt=""><div><small>Workbench / 5 s </small><h3>Camouflage outfit</h3></div></div><p>Creatures must be a quarter closer to see you.</p><div class="ingredients"><span data-resource="tissu" data-qty="8"><img src="../jeu/tissu.png" alt=""><b>8 ×</b> Cloth</span><span data-resource="herbes" data-qty="6"><img src="../jeu/herbes.png" alt=""><b>6 ×</b> Healing herbs</span></div><button class="prereq" data-study="Stealth">Research needed / Stealth ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/cuir.png" alt=""><div><small>Workbench / 5.5 s  / Workshop 1</small><h3>Reinforced leather</h3></div></div><p>Cuts damage taken by 22%.</p><div class="ingredients"><span data-resource="tissu" data-qty="10"><img src="../jeu/tissu.png" alt=""><b>10 ×</b> Cloth</span><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Scrap</span><span data-resource="glande" data-qty="1"><img src="../jeu/glande.png" alt=""><b>1 ×</b> Stalker gland</span></div><button class="prereq" data-study="Framework">Research needed / Framework ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/plaques.png" alt=""><div><small>Workbench / 7 s  / Workshop 2</small><h3>Horn armor</h3></div></div><p>Cuts damage taken by 36%.</p><div class="ingredients"><span data-resource="plaque" data-qty="4"><img src="../jeu/plaque.png" alt=""><b>4 ×</b> Brute plate</span><span data-resource="tissu" data-qty="8"><img src="../jeu/tissu.png" alt=""><b>8 ×</b> Cloth</span><span data-resource="alliage" data-qty="2"><img src="../jeu/alliage.png" alt=""><b>2 ×</b> Treated steel</span></div><button class="prereq" data-study="Anatomy">Research needed / Anatomy ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/sac_dos.png" alt=""><div><small>Workbench / 4.5 s </small><h3>Backpack</h3></div></div><p>Twelve slots.</p><div class="ingredients"><span data-resource="tissu" data-qty="8"><img src="../jeu/tissu.png" alt=""><b>8 ×</b> Cloth</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Scrap</span></div><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/sac_marche.png" alt=""><div><small>Workbench / 5.5 s  / Workshop 1</small><h3>Expedition pack</h3></div></div><p>Sixteen slots.</p><div class="ingredients"><span data-resource="tissu" data-qty="14"><img src="../jeu/tissu.png" alt=""><b>14 ×</b> Cloth</span><span data-resource="pieces" data-qty="3"><img src="../jeu/pieces.png" alt=""><b>3 ×</b> Machine parts</span><span data-resource="composants" data-qty="1"><img src="../jeu/composants.png" alt=""><b>1 ×</b> Component</span></div><button class="prereq" data-study="Load bearing">Research needed / Load bearing ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/harnais.png" alt=""><div><small>Workbench / 6.5 s  / Workshop 2</small><h3>Carrying harness</h3></div></div><p>Twenty slots.</p><div class="ingredients"><span data-resource="tissu" data-qty="16"><img src="../jeu/tissu.png" alt=""><b>16 ×</b> Cloth</span><span data-resource="alliage" data-qty="3"><img src="../jeu/alliage.png" alt=""><b>3 ×</b> Treated steel</span><span data-resource="composants" data-qty="2"><img src="../jeu/composants.png" alt=""><b>2 ×</b> Components</span></div><button class="prereq" data-study="Load bearing">Research needed / Load bearing ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/semelles.png" alt=""><div><small>Workbench / 3.5 s </small><h3>Felt soles</h3></div></div><p>Footstep noise down 25%.</p><div class="ingredients"><span data-resource="tissu" data-qty="5"><img src="../jeu/tissu.png" alt=""><b>5 ×</b> Cloth</span><span data-resource="herbes" data-qty="1"><img src="../jeu/herbes.png" alt=""><b>1 ×</b> Healing herbs</span></div><button class="prereq" data-study="Stealth">Research needed / Stealth ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/gants.png" alt=""><div><small>Workbench / 3.5 s </small><h3>Weighted gloves</h3></div></div><p>Hits 15% harder, bare hands 30%.</p><div class="ingredients"><span data-resource="tissu" data-qty="3"><img src="../jeu/tissu.png" alt=""><b>3 ×</b> Cloth</span><span data-resource="ferraille" data-qty="5"><img src="../jeu/ferraille.png" alt=""><b>5 ×</b> Scrap</span></div><button class="prereq" data-study="Heavy weapons">Research needed / Heavy weapons ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/brassard.png" alt=""><div><small>Workbench / 3.5 s </small><h3>Rescue armband</h3></div></div><p>Healing is one and a half times faster.</p><div class="ingredients"><span data-resource="tissu" data-qty="4"><img src="../jeu/tissu.png" alt=""><b>4 ×</b> Cloth</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Chemicals</span></div><button class="prereq" data-study="First aid">Research needed / First aid ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/compas.png" alt=""><div><small>Workbench / 4.5 s  / Workshop 1</small><h3>Trail compass</h3></div></div><p>Points to loot and resources nearby.</p><div class="ingredients"><span data-resource="composants" data-qty="3"><img src="../jeu/composants.png" alt=""><b>3 ×</b> Components</span><span data-resource="pieces" data-qty="2"><img src="../jeu/pieces.png" alt=""><b>2 ×</b> Machine parts</span></div><button class="prereq" data-study="Tracking">Research needed / Tracking ↗</button><button class="action add" data-add>＋ Add to my list</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pied.png" alt=""><div><small>Workbench / 4 s </small><h3>Crowbar</h3></div></div><p>Furniture, trunks and wrecks give way a third faster.</p><div class="ingredients"><span data-resource="ferraille" data-qty="6"><img src="../jeu/ferraille.png" alt=""><b>6 ×</b> Scrap</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Mechanical part</span></div><button class="action add" data-add>＋ Add to my list</button></article></div></div><div class="bench-links"><button data-lab><img src="../jeu/labo.svg" alt="">Research <span>↗</span></button><button data-list><img src="../jeu/sac.svg" alt="">Supply list <b class="total" aria-live="polite">0</b> ↗</button></div></div></section><dialog id="shopping" aria-label="Supply list"><div class="dialogtitle"><span>Rovehold <i>//</i> Supply list</span><button data-close aria-label="Close">×</button></div><p class="empty">Add an item from the workshop to calculate what to collect.</p><div class="packing" hidden><div><h3>To craft</h3><div data-line hidden><img src="../jeu/bandage.png" alt=""><span>Bandage</span><button data-minus aria-label="Remove a batch of Bandage">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Bandage">+</button></div><div data-line hidden><img src="../jeu/ration.png" alt=""><span>Hot meal</span><button data-minus aria-label="Remove a batch of Hot meal">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Hot meal">+</button></div><div data-line hidden><img src="../jeu/carreau.png" alt=""><span>Bolts</span><button data-minus aria-label="Remove a batch of Bolts">−</button><output data-batch="6">0</output><button data-plus aria-label="Add a batch of Bolts">+</button></div><div data-line hidden><img src="../jeu/balles.png" alt=""><span>Bullets</span><button data-minus aria-label="Remove a batch of Bullets">−</button><output data-batch="4">0</output><button data-plus aria-label="Add a batch of Bullets">+</button></div><div data-line hidden><img src="../jeu/cartouches.png" alt=""><span>Shotgun shells</span><button data-minus aria-label="Remove a batch of Shotgun shells">−</button><output data-batch="3">0</output><button data-plus aria-label="Add a batch of Shotgun shells">+</button></div><div data-line hidden><img src="../jeu/balles_longues.png" alt=""><span>Rifle rounds</span><button data-minus aria-label="Remove a batch of Rifle rounds">−</button><output data-batch="5">0</output><button data-plus aria-label="Add a batch of Rifle rounds">+</button></div><div data-line hidden><img src="../jeu/pieces.png" alt=""><span>Machine parts</span><button data-minus aria-label="Remove a batch of Machine parts">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Machine parts">+</button></div><div data-line hidden><img src="../jeu/trousse.png" alt=""><span>First aid kit</span><button data-minus aria-label="Remove a batch of First aid kit">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of First aid kit">+</button></div><div data-line hidden><img src="../jeu/stimulant.png" alt=""><span>Stimulant</span><button data-minus aria-label="Remove a batch of Stimulant">−</button><output data-batch="2">0</output><button data-plus aria-label="Add a batch of Stimulant">+</button></div><div data-line hidden><img src="../jeu/leurre.png" alt=""><span>Noise lure</span><button data-minus aria-label="Remove a batch of Noise lure">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Noise lure">+</button></div><div data-line hidden><img src="../jeu/fumigene.png" alt=""><span>Smoke bomb</span><button data-minus aria-label="Remove a batch of Smoke bomb">−</button><output data-batch="2">0</output><button data-plus aria-label="Add a batch of Smoke bomb">+</button></div><div data-line hidden><img src="../jeu/fusee.png" alt=""><span>Flare</span><button data-minus aria-label="Remove a batch of Flare">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Flare">+</button></div><div data-line hidden><img src="../jeu/cocktail.png" alt=""><span>Firebomb</span><button data-minus aria-label="Remove a batch of Firebomb">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Firebomb">+</button></div><div data-line hidden><img src="../jeu/piege.png" alt=""><span>Jaw trap</span><button data-minus aria-label="Remove a batch of Jaw trap">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Jaw trap">+</button></div><div data-line hidden><img src="../jeu/alarme.png" alt=""><span>Tin can alarm</span><button data-minus aria-label="Remove a batch of Tin can alarm">−</button><output data-batch="2">0</output><button data-plus aria-label="Add a batch of Tin can alarm">+</button></div><div data-line hidden><img src="../jeu/lanterne.png" alt=""><span>Work lamp</span><button data-minus aria-label="Remove a batch of Work lamp">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Work lamp">+</button></div><div data-line hidden><img src="../jeu/popote.png" alt=""><span>Camp stew</span><button data-minus aria-label="Remove a batch of Camp stew">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Camp stew">+</button></div><div data-line hidden><img src="../jeu/bombe.png" alt=""><span>Gas bomb</span><button data-minus aria-label="Remove a batch of Gas bomb">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Gas bomb">+</button></div><div data-line hidden><img src="../jeu/baril.png" alt=""><span>Rigged barrel</span><button data-minus aria-label="Remove a batch of Rigged barrel">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Rigged barrel">+</button></div><div data-line hidden><img src="../jeu/alliage.png" alt=""><span>Treated steel</span><button data-minus aria-label="Remove a batch of Treated steel">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Treated steel">+</button></div><div data-line hidden><img src="../jeu/hachette.png" alt=""><span>Hatchet</span><button data-minus aria-label="Remove a batch of Hatchet">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Hatchet">+</button></div><div data-line hidden><img src="../jeu/barre.png" alt=""><span>Pry bar</span><button data-minus aria-label="Remove a batch of Pry bar">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Pry bar">+</button></div><div data-line hidden><img src="../jeu/machette.png" alt=""><span>Machete</span><button data-minus aria-label="Remove a batch of Machete">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Machete">+</button></div><div data-line hidden><img src="../jeu/masse.png" alt=""><span>Spiked club</span><button data-minus aria-label="Remove a batch of Spiked club">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Spiked club">+</button></div><div data-line hidden><img src="../jeu/pompier.png" alt=""><span>Fire axe</span><button data-minus aria-label="Remove a batch of Fire axe">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Fire axe">+</button></div><div data-line hidden><img src="../jeu/abordage.png" alt=""><span>Steel maul</span><button data-minus aria-label="Remove a batch of Steel maul">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Steel maul">+</button></div><div data-line hidden><img src="../jeu/lame.png" alt=""><span>Brute blade</span><button data-minus aria-label="Remove a batch of Brute blade">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Brute blade">+</button></div><div data-line hidden><img src="../jeu/pistolet.png" alt=""><span>Pistol</span><button data-minus aria-label="Remove a batch of Pistol">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Pistol">+</button></div><div data-line hidden><img src="../jeu/fusil.png" alt=""><span>Pump shotgun</span><button data-minus aria-label="Remove a batch of Pump shotgun">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Pump shotgun">+</button></div><div data-line hidden><img src="../jeu/carabine.png" alt=""><span>Rifle</span><button data-minus aria-label="Remove a batch of Rifle">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Rifle">+</button></div><div data-line hidden><img src="../jeu/doublee.png" alt=""><span>Lined jacket</span><button data-minus aria-label="Remove a batch of Lined jacket">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Lined jacket">+</button></div><div data-line hidden><img src="../jeu/feutree.png" alt=""><span>Felted outfit</span><button data-minus aria-label="Remove a batch of Felted outfit">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Felted outfit">+</button></div><div data-line hidden><img src="../jeu/camouflage.png" alt=""><span>Camouflage outfit</span><button data-minus aria-label="Remove a batch of Camouflage outfit">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Camouflage outfit">+</button></div><div data-line hidden><img src="../jeu/cuir.png" alt=""><span>Reinforced leather</span><button data-minus aria-label="Remove a batch of Reinforced leather">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Reinforced leather">+</button></div><div data-line hidden><img src="../jeu/plaques.png" alt=""><span>Horn armor</span><button data-minus aria-label="Remove a batch of Horn armor">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Horn armor">+</button></div><div data-line hidden><img src="../jeu/sac_dos.png" alt=""><span>Backpack</span><button data-minus aria-label="Remove a batch of Backpack">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Backpack">+</button></div><div data-line hidden><img src="../jeu/sac_marche.png" alt=""><span>Expedition pack</span><button data-minus aria-label="Remove a batch of Expedition pack">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Expedition pack">+</button></div><div data-line hidden><img src="../jeu/harnais.png" alt=""><span>Carrying harness</span><button data-minus aria-label="Remove a batch of Carrying harness">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Carrying harness">+</button></div><div data-line hidden><img src="../jeu/semelles.png" alt=""><span>Felt soles</span><button data-minus aria-label="Remove a batch of Felt soles">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Felt soles">+</button></div><div data-line hidden><img src="../jeu/gants.png" alt=""><span>Weighted gloves</span><button data-minus aria-label="Remove a batch of Weighted gloves">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Weighted gloves">+</button></div><div data-line hidden><img src="../jeu/brassard.png" alt=""><span>Rescue armband</span><button data-minus aria-label="Remove a batch of Rescue armband">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Rescue armband">+</button></div><div data-line hidden><img src="../jeu/compas.png" alt=""><span>Trail compass</span><button data-minus aria-label="Remove a batch of Trail compass">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Trail compass">+</button></div><div data-line hidden><img src="../jeu/pied.png" alt=""><span>Crowbar</span><button data-minus aria-label="Remove a batch of Crowbar">−</button><output data-batch="1">0</output><button data-plus aria-label="Add a batch of Crowbar">+</button></div></div><div><h3>To collect</h3><div data-sum="tissu" hidden><img src="../jeu/tissu.png" alt=""><span>Cloth</span><output>0</output></div><div data-sum="herbes" hidden><img src="../jeu/herbes.png" alt=""><span>Healing herbs</span><output>0</output></div><div data-sum="vivres" hidden><img src="../jeu/vivres.png" alt=""><span>Food</span><output>0</output></div><div data-sum="bois" hidden><img src="../jeu/bois.png" alt=""><span>Wood</span><output>0</output></div><div data-sum="ferraille" hidden><img src="../jeu/ferraille.png" alt=""><span>Scrap</span><output>0</output></div><div data-sum="produits" hidden><img src="../jeu/produits.png" alt=""><span>Chemicals</span><output>0</output></div><div data-sum="glande" hidden><img src="../jeu/glande.png" alt=""><span>Stalker gland</span><output>0</output></div><div data-sum="composants" hidden><img src="../jeu/composants.png" alt=""><span>Components</span><output>0</output></div><div data-sum="pieces" hidden><img src="../jeu/pieces.png" alt=""><span>Machine parts</span><output>0</output></div><div data-sum="cable" hidden><img src="../jeu/cable.png" alt=""><span>Cable</span><output>0</output></div><div data-sum="gaz" hidden><img src="../jeu/gaz.png" alt=""><span>Gas canister</span><output>0</output></div><div data-sum="alliage" hidden><img src="../jeu/alliage.png" alt=""><span>Treated steel</span><output>0</output></div><div data-sum="plaque" hidden><img src="../jeu/plaque.png" alt=""><span>Brute plate</span><output>0</output></div><div data-sum="grippe" hidden><img src="../jeu/grippe.png" alt=""><span>Seized pistol</span><output>0</output></div><div data-sum="fusil_grippe" hidden><img src="../jeu/fusil_grippe.png" alt=""><span>Seized shotgun</span><output>0</output></div><div data-sum="carabine_grippee" hidden><img src="../jeu/carabine_grippee.png" alt=""><span>Seized rifle</span><output>0</output></div></div></div><div class="list-actions"><button data-return>← Back to workshop</button><button data-clear hidden>Clear list</button></div></dialog><dialog id="lab" aria-label="Research" data-switch><div class="dialogtitle"><span>Rovehold <i>//</i> Research</span><button data-close aria-label="Close">×</button></div><div class="picks"><button data-pick aria-pressed="true">Survival</button><button data-pick aria-pressed="false">Weapons</button><button data-pick aria-pressed="false">Refuge</button><button data-pick aria-pressed="false">Terrain</button></div><div class="studies" data-panel><article data-title="First aid"><div><strong>First aid</strong><p>Bandages +10 HP. Kits and armbands.</p></div><div><small>Basic research / 60 s</small><p>2 × Field notebooks, 1 × Sample</p></div></article><article data-title="Botany"><div><strong>Botany</strong><p>Foraging +1. Unlocks the full kitchen.</p></div><div><small>Basic research / 80 s</small><p>3 × Field notebooks, 4 × Healing herbs</p><em>After First aid</em></div></article><article data-title="Training"><div><strong>Training</strong><p>Stamina +25 for every player.</p></div><div><small>Lab 1 / 110 s</small><p>4 × Field notebooks, 3 × Samples</p><em>After First aid</em></div></article><article data-title="Pharmacy"><div><strong>Pharmacy</strong><p>Stimulants. Greenhouse. Full onboard infirmary.</p></div><div><small>Lab 1 / 140 s</small><p>6 × Field notebooks, 1 × Stalker gland, 3 × Chemicals</p><em>After Botany</em></div></article><article data-title="Composure"><div><strong>Composure</strong><p>Below 30% health, damage taken −30%.</p></div><div><small>Lab 2 / 180 s</small><p>8 × Field notebooks, 3 × Stalker gland</p><em>After Training, Pharmacy</em></div></article></div><div class="studies" data-panel hidden><article data-title="Heavy weapons"><div><strong>Heavy weapons</strong><p>Pry bar, weighted gloves, spiked club.</p></div><div><small>Basic research / 60 s</small><p>2 × Field notebooks, 3 × Scrap</p></div></article><article data-title="Sharpening"><div><strong>Sharpening</strong><p>Machete and fire axe. Blades +8%.</p></div><div><small>Basic research / 80 s</small><p>3 × Field notebooks, 4 × Scrap</p></div></article><article data-title="Incendiaries"><div><strong>Incendiaries</strong><p>Firebombs, gas bombs, rigged barrels and bullets. Fires last 3 s longer.</p></div><div><small>Lab 1 / 100 s</small><p>4 × Field notebooks, 3 × Chemicals</p><em>After Heavy weapons</em></div></article><article data-title="Alloys"><div><strong>Alloys</strong><p>Treated steel and steel maul.</p></div><div><small>Lab 1 / 150 s</small><p>7 × Field notebooks, 1 × Treated steel, 2 × Components</p><em>After Heavy weapons, Sharpening</em></div></article><article data-title="Anatomy"><div><strong>Anatomy</strong><p>Horn blade and armor. Damage +15%.</p></div><div><small>Lab 2 / 190 s</small><p>8 × Field notebooks, 8 × Samples, 1 × Brute plate</p><em>After Alloys</em></div></article></div><div class="studies" data-panel hidden><article data-title="Framework"><div><strong>Framework</strong><p>Barricades, plating II, reinforced leather.</p></div><div><small>Basic research / 60 s</small><p>2 × Field notebooks, 4 × Wood</p></div></article><article data-title="Mechanics"><div><strong>Mechanics</strong><p>Armory. Better workshop, fuel tank and exhaust.</p></div><div><small>Basic research / 80 s</small><p>3 × Field notebooks, 3 × Machine parts</p></div></article><article data-title="Electricity"><div><strong>Electricity</strong><p>Radio, floodlights II, electrified wire.</p></div><div><small>Lab 1 / 110 s</small><p>5 × Field notebooks, 3 × Components</p><em>After Mechanics</em></div></article><article data-title="Trapping"><div><strong>Trapping</strong><p>Barbed wire, jaw traps.</p></div><div><small>Lab 1 / 140 s</small><p>6 × Field notebooks, 6 × Scrap, 2 × Components</p><em>After Framework</em></div></article><article data-title="Fortress"><div><strong>Fortress</strong><p>Plating III, barricades III, forge.</p></div><div><small>Lab 2 / 200 s</small><p>9 × Field notebooks, 3 × Treated steel</p><em>After Electricity, Trapping</em></div></article></div><div class="studies" data-panel hidden><article data-title="Load bearing"><div><strong>Load bearing</strong><p>Large packs. Locker II and III.</p></div><div><small>Basic research / 60 s</small><p>2 × Field notebooks, 3 × Cloth</p></div></article><article data-title="Stealth"><div><strong>Stealth</strong><p>Felt soles, stealth outfits. Footstep noise −12%.</p></div><div><small>Basic research / 80 s</small><p>3 × Field notebooks, 4 × Cloth</p></div></article><article data-title="Lures"><div><strong>Lures</strong><p>Noise lures and smoke bombs.</p></div><div><small>Basic research / 90 s</small><p>3 × Field notebooks, 1 × Component</p><em>After Stealth</em></div></article><article data-title="Tracking"><div><strong>Tracking</strong><p>Walking compass, pointing to the nearest harvest.</p></div><div><small>Lab 1 / 120 s</small><p>5 × Field notebooks, 4 × Samples</p><em>After Stealth</em></div></article><article data-title="Mapmaking"><div><strong>Mapmaking</strong><p>Trips cost 2 L less.</p></div><div><small>Lab 2 / 170 s</small><p>8 × Field notebooks, 4 × Components</p><em>After Tracking, Load bearing</em></div></article></div></dialog><section id="siege" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">The siege</small><h2>Wave after wave.</h2></div><p>Warm up the engine. Each wave marker shows when another group starts heading for you.</p></div><div class="dash"><div class="dial"><svg viewBox="0 0 160 126" aria-hidden="true"><path d="M25 115a68 68 0 1 1 110 0" fill="none" stroke="#fff1cd55"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-126 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-119.7 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-113.4 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-107.1 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-100.8 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-94.5 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-88.2 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-81.9 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-75.6 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-69.30000000000001 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-63 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-56.7 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-50.400000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-44.10000000000001 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-37.8 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-31.5 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-25.200000000000003 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-18.900000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-12.600000000000009 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-6.299999999999997 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(0 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(6.299999999999983 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(12.599999999999994 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(18.900000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(25.19999999999999 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(31.5 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(37.79999999999998 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(44.099999999999994 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(50.400000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(56.69999999999999 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(63 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(69.29999999999998 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(75.6 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(81.9 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(88.19999999999999 80 75)"></path><path d="M80 18V32" stroke="#f56938" stroke-width="2.5" transform="rotate(94.5 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(100.79999999999998 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(107.1 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(113.4 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(119.69999999999999 80 75)"></path><path d="M80 18V32" stroke="#f56938" stroke-width="2.5" transform="rotate(126 80 75)"></path><path class="needle" d="M77 84L80 12L83 84Z" fill="#ff8047"></path><circle cx="80" cy="75" r="6" fill="#ffca86"></circle></svg><span><b data-heat>0</b> %</span><small>Warm-up</small></div><div class="phase-views" aria-live="polite"><article data-panel data-heat-value="0"><div class="phase-scene"><img src="../jeu/j2pieuxA-750.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2pieuxA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Leave a way in.</h3><p>Put up barricades and set traps. Leave a path for the ones carrying fuel. As soon as the engine turns over, the noise travels through the trees.</p><button class="screen" data-film data-time="56.66"><svg><use href="#play"></use></svg>Watch gameplay</button></div></article><article data-panel data-heat-value="5" hidden><div class="phase-scene"><img src="../jeu/j2masseA-200.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2masseA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Here they come.</h3><p>The first wave sets off almost immediately. Leave gaps between shots and you might hear footsteps on the side nobody’s watching.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Watch gameplay</button></div></article><article data-panel data-heat-value="34" hidden><div class="phase-scene"><img src="../jeu/j2defenseA-510.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2defenseA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Hold the line.</h3><p>A trap snaps shut on the first one through. While you hold off the rest, the mechanic can patch up the refuge, then the barricades.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Watch gameplay</button></div></article><article data-panel data-heat-value="64" hidden><div class="phase-scene"><img src="../jeu/en-78.jpg" alt="" loading="lazy"></div><div class="phase-copy"><h3>Keep it off the engine.</h3><p>From your third stop on, a Brute can join this wave. If it stalls the engine, restarting won’t take you back to wave one.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Watch gameplay</button></div></article><article data-panel data-heat-value="100" hidden><div class="phase-scene"><img src="../jeu/j2passageA-393.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2passageA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Everyone aboard.</h3><p>The engine is warm. More waves may be coming. Who’s still out there? From the cab, you have a few seconds to do a head count before you leave.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Watch gameplay</button></div></article></div><button class="forward" data-next aria-label="Next stage"><svg><use href="#arrow"></use></svg></button></div><div class="steps"><button data-pick aria-pressed="true"><small>0 %</small>Set-up</button><button data-pick aria-pressed="false"><small>5 %</small>Wave 1</button><button data-pick aria-pressed="false"><small>34 %</small>Wave 2</button><button data-pick aria-pressed="false"><small>64 %</small>Wave 3</button><button data-pick aria-pressed="false"><small>100 %</small>Escape</button></div></div></section><section id="route" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">Your turn</small><h2>Which road will you take?</h2></div><p>You have 20 litres. Pick a road, then decide what to do along the way. These three encounters come from the game.</p></div><div class="route-picks picks"><button data-pick aria-pressed="false"><small>Quiet</small>Windy Pass <strong>16 L</strong></button><button data-pick aria-pressed="true"><small>Lost convoy</small>The highway <strong>14 L</strong></button><button data-pick aria-pressed="false"><small>Pack</small>The old county road <strong>12 L</strong></button></div><div aria-live="polite"><div class="encounter" data-panel hidden><img src="../jeu/barrage.webp" alt=""><div class="options"><small class="tag">On the road / 4 L left</small><h3>Cars across the road</h3><p>Four cars block the road, doors open. Someone put them there.</p><div class="choices"><button data-choice><b>01</b>Push through with the truck<span>›</span></button><button data-choice><b>02</b>Search them, then clear the way<span>›</span></button><button data-choice><b>03</b>Cut across the fields<span>›</span></button></div><div class="result" hidden><strong>Metal buckles, the way opens.</strong><p>Refuge −12, Scrap +4</p><div class="fuel"><meter min="0" max="24" value="4" aria-label="Tank"></meter>4 L on arrival</div><button data-reset>↺ Try another choice</button></div><div class="result" hidden><strong>Full trunks. And screams, behind you.</strong><p>Parts +2, Cloth +3, Wave 50 s earlier</p><div class="fuel"><meter min="0" max="24" value="4" aria-label="Tank"></meter>4 L on arrival</div><button data-reset>↺ Try another choice</button></div><div class="result" hidden><strong>The wheels slip, but nobody saw you.</strong><p>Fuel −3 L</p><div class="fuel"><meter min="0" max="24" value="1" aria-label="Tank"></meter>1 L on arrival</div><button data-reset>↺ Try another choice</button></div></div></div><div class="encounter" data-panel><img src="../jeu/pompe.webp" alt=""><div class="options"><small class="tag">On the road / 6 L left</small><h3>A pump still standing</h3><p>Station closed, shutter down. The tank sounds hollow, but not quite.</p><div class="choices"><button data-choice><b>01</b>Pump it to the last drop<span>›</span></button><button data-choice><b>02</b>Fill a single can<span>›</span></button><button data-choice><b>03</b>Break into the shop<span>›</span></button></div><div class="result" hidden><strong>Six liters, and one hell of a racket.</strong><p>Fuel +6 L, Wave 70 s earlier</p><div class="fuel"><meter min="0" max="24" value="12" aria-label="Tank"></meter>12 L on arrival</div><button data-reset>↺ Try another choice</button></div><div class="result" hidden><strong>Two liters, without a sound.</strong><p>Fuel +2 L</p><div class="fuel"><meter min="0" max="24" value="8" aria-label="Tank"></meter>8 L on arrival</div><button data-reset>↺ Try another choice</button></div><div class="result" hidden><strong>The shutter gives. So does the glass.</strong><p>Health −10, Food +3, Chemicals +2</p><div class="fuel"><meter min="0" max="24" value="6" aria-label="Tank"></meter>6 L on arrival</div><button data-reset>↺ Try another choice</button></div></div></div><div class="encounter" data-panel hidden><img src="../jeu/horde.webp" alt=""><div class="options"><small class="tag">On the road / 8 L left</small><h3>They are crossing the road</h3><p>Dozens of figures drift through the headlights, in no hurry.</p><div class="choices"><button data-choice><b>01</b>Cut the engine and wait<span>›</span></button><button data-choice><b>02</b>Floor it<span>›</span></button><button data-choice><b>03</b>Back away quietly<span>›</span></button></div><div class="result" hidden><strong>An hour without a word. The last one finally passes.</strong><p>Morale −8</p><div class="fuel"><meter min="0" max="24" value="8" aria-label="Tank"></meter>8 L on arrival</div><button data-reset>↺ Try another choice</button></div><div class="result" hidden><strong>The bull bar does its job.</strong><p>Refuge −16, Samples +4</p><div class="fuel"><meter min="0" max="24" value="8" aria-label="Tank"></meter>8 L on arrival</div><button data-reset>↺ Try another choice</button></div><div class="result" hidden><strong>Not one of them turned its head.</strong><p>Fuel −3 L</p><div class="fuel"><meter min="0" max="24" value="5" aria-label="Tank"></meter>5 L on arrival</div><button data-reset>↺ Try another choice</button></div></div></div></div></div></section><section id="images" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">Gameplay</small><h2>Out in the field.</h2></div><div class="pager"><span class="count"><b data-counter>01</b> / 12</span><button data-prev aria-label="Previous"><svg><use href="#arrow"></use></svg></button><button data-next aria-label="Next"><svg><use href="#arrow"></use></svg></button></div></div><div class="reel"><div class="rushes" aria-live="polite"><figure data-panel hidden><button data-zoom aria-label="Enlarge / The first can"><img class="shot" loading="lazy" src="../jeu/en-4.jpg" alt="The first can"><b>↗</b></button><figcaption><div><small>00:04</small><h3>The first can</h3></div><button class="screen" data-film data-time="4"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / The map"><img class="shot" loading="lazy" src="../jeu/en-12.jpg" alt="The map"><b>↗</b></button><figcaption><div><small>00:12</small><h3>The map</h3></div><button class="screen" data-film data-time="12"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel><button data-zoom aria-label="Enlarge / Outside the sawmill"><img class="shot" loading="lazy" src="../jeu/en-15.jpg" alt="Outside the sawmill"><b>↗</b></button><figcaption><div><small>00:15</small><h3>Outside the sawmill</h3></div><button class="screen" data-film data-time="15"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / Gathering wood"><img class="shot" loading="lazy" src="../jeu/en-21.jpg" alt="Gathering wood"><b>↗</b></button><figcaption><div><small>00:21</small><h3>Gathering wood</h3></div><button class="screen" data-film data-time="21"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / Close combat"><img class="shot" loading="lazy" src="../jeu/en-24.jpg" alt="Close combat"><b>↗</b></button><figcaption><div><small>00:24</small><h3>Close combat</h3></div><button class="screen" data-film data-time="24"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / Searching the cupboards"><img class="shot" loading="lazy" src="../jeu/en-30.jpg" alt="Searching the cupboards"><b>↗</b></button><figcaption><div><small>00:30</small><h3>Searching the cupboards</h3></div><button class="screen" data-film data-time="30"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / In the tunnel"><img class="shot" loading="lazy" src="../jeu/en-39.jpg" alt="In the tunnel"><b>↗</b></button><figcaption><div><small>00:39</small><h3>In the tunnel</h3></div><button class="screen" data-film data-time="39"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / Giving orders"><img class="shot" loading="lazy" src="../jeu/en-42.jpg" alt="Giving orders"><b>↗</b></button><figcaption><div><small>00:42</small><h3>Giving orders</h3></div><button class="screen" data-film data-time="42"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / The workbench"><img class="shot" loading="lazy" src="../jeu/en-45.jpg" alt="The workbench"><b>↗</b></button><figcaption><div><small>00:45</small><h3>The workbench</h3></div><button class="screen" data-film data-time="45"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / Rescuing a teammate"><img class="shot" loading="lazy" src="../jeu/en-66.jpg" alt="Rescuing a teammate"><b>↗</b></button><figcaption><div><small>01:06</small><h3>Rescuing a teammate</h3></div><button class="screen" data-film data-time="66"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / From the roof"><img class="shot" loading="lazy" src="../jeu/en-78.jpg" alt="From the roof"><b>↗</b></button><figcaption><div><small>01:18</small><h3>From the roof</h3></div><button class="screen" data-film data-time="78"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Enlarge / The last few seconds"><img class="shot" loading="lazy" src="../jeu/en-87.jpg" alt="The last few seconds"><b>↗</b></button><figcaption><div><small>01:27</small><h3>The last few seconds</h3></div><button class="screen" data-film data-time="87"><svg><use href="#play"></use></svg>Play scene</button></figcaption></figure></div><div class="strip"><button data-pick aria-pressed="false" aria-label="The first can" title="The first can"><img loading="lazy" src="../jeu/en-4.jpg" alt=""><span>00:04</span></button><button data-pick aria-pressed="false" aria-label="The map" title="The map"><img loading="lazy" src="../jeu/en-12.jpg" alt=""><span>00:12</span></button><button data-pick aria-pressed="true" aria-label="Outside the sawmill" title="Outside the sawmill"><img loading="lazy" src="../jeu/en-15.jpg" alt=""><span>00:15</span></button><button data-pick aria-pressed="false" aria-label="Gathering wood" title="Gathering wood"><img loading="lazy" src="../jeu/en-21.jpg" alt=""><span>00:21</span></button><button data-pick aria-pressed="false" aria-label="Close combat" title="Close combat"><img loading="lazy" src="../jeu/en-24.jpg" alt=""><span>00:24</span></button><button data-pick aria-pressed="false" aria-label="Searching the cupboards" title="Searching the cupboards"><img loading="lazy" src="../jeu/en-30.jpg" alt=""><span>00:30</span></button><button data-pick aria-pressed="false" aria-label="In the tunnel" title="In the tunnel"><img loading="lazy" src="../jeu/en-39.jpg" alt=""><span>00:39</span></button><button data-pick aria-pressed="false" aria-label="Giving orders" title="Giving orders"><img loading="lazy" src="../jeu/en-42.jpg" alt=""><span>00:42</span></button><button data-pick aria-pressed="false" aria-label="The workbench" title="The workbench"><img loading="lazy" src="../jeu/en-45.jpg" alt=""><span>00:45</span></button><button data-pick aria-pressed="false" aria-label="Rescuing a teammate" title="Rescuing a teammate"><img loading="lazy" src="../jeu/en-66.jpg" alt=""><span>01:06</span></button><button data-pick aria-pressed="false" aria-label="From the roof" title="From the roof"><img loading="lazy" src="../jeu/en-78.jpg" alt=""><span>01:18</span></button><button data-pick aria-pressed="false" aria-label="The last few seconds" title="The last few seconds"><img loading="lazy" src="../jeu/en-87.jpg" alt=""><span>01:27</span></button></div></div></div></section><section id="steam"><img class="scene" src="../jeu/j2defenseA-137.jpg" alt=""><div class="wrap"><div class="steamword"><svg><use href="#steamicon"></use></svg>STEAM</div><h2>Ready to move on?</h2><p>Rovehold is in development for PC.</p><p class="coming">Wishlisting will be available when the Steam page opens.</p><button class="screen" data-film><svg><use href="#play"></use></svg>Watch gameplay</button></div></section></main><footer class="wrap"><p>© 2026 Aurélien ALTARRIBA</p><button class="motion" aria-pressed="false">Reduce motion<span></span></button><button data-credits>Credits</button><a href="#top">Back to top ↑</a></footer><dialog id="map" aria-label="The map"><div class="dialogtitle"><span>Rovehold <i>//</i> The map</span><button data-close aria-label="Close">×</button></div><div class="map-body"><img src="../jeu/en-12.jpg" loading="lazy" alt="An expedition map from Rovehold"><div><h3>How far will you go?</h3><p>Each stop has its own map. Move away from the refuge to see what you could find. The creatures get more dangerous too.</p><label for="distance">Distance from refuge <output for="distance">90 m</output></label><input id="distance" type="range" min="0" max="372" value="90"><div class="marks"><button data-distance="0">0 m</button><button data-distance="90">90 m</button><button data-distance="195">195 m</button><button data-distance="300">300 m</button></div><div aria-live="polite"><div data-zone="0" hidden><div class="tag">Surroundings</div><div class="finds"><figure><img src="../jeu/herbes.png" alt=""><figcaption>Healing herbs</figcaption></figure><figure><img src="../jeu/tissu.png" alt=""><figcaption>Cloth</figcaption></figure><figure><img src="../jeu/hachette.png" alt=""><figcaption>Hatchet</figcaption></figure></div></div><div data-zone="90"><div class="tag">Forest edge</div><div class="finds"><figure><img src="../jeu/composants.png" alt=""><figcaption>Components</figcaption></figure><figure><img src="../jeu/fumigene.png" alt=""><figcaption>Smoke bomb</figcaption></figure><figure><img src="../jeu/machette.png" alt=""><figcaption>Machete</figcaption></figure></div></div><div data-zone="195" hidden><div class="tag">Deep woods</div><div class="finds"><figure><img src="../jeu/alliage.png" alt=""><figcaption>Treated steel</figcaption></figure><figure><img src="../jeu/carabine.png" alt=""><figcaption>Rifle</figcaption></figure><figure><img src="../jeu/compas.png" alt=""><figcaption>Trail compass</figcaption></figure></div></div><div data-zone="300" hidden><div class="tag">Far reaches</div><div class="finds"><figure><img src="../jeu/lame.png" alt=""><figcaption>Brute blade</figcaption></figure><figure><img src="../jeu/plaques.png" alt=""><figcaption>Horn armor</figcaption></figure><figure><img src="../jeu/harnais.png" alt=""><figcaption>Carrying harness</figcaption></figure></div></div></div></div></div></dialog><dialog id="film" aria-label="Gameplay video"><div class="dialogtitle"><span>Rovehold <i>//</i> Gameplay</span><button data-close aria-label="Close">×</button></div><video src="../jeu/en.mp4" poster="../jeu/j2brumeA-220.jpg" controls playsinline preload="none"></video><div class="chapters"><button data-seek="0">The expedition</button><button data-seek="14.4">Sawmill</button><button data-seek="31.65">The hunt</button><button data-seek="44.64">The workshop</button><button data-seek="56.66">Departure</button><button data-seek="82.76">The assault</button></div></dialog><dialog id="image" aria-label="Game screenshot"><div class="dialogtitle"><span></span><button data-close aria-label="Close">×</button></div><img alt=""></dialog><dialog id="credits" aria-label="Credits"><div class="dialogtitle"><span>Rovehold <i>//</i> Credits</span><button data-close aria-label="Close">×</button></div><p>A game by Aurélien ALTARRIBA (Naliore), developed with the help of artificial intelligence.</p><p>Images from the game and sequences filmed in its engine, version 1.10.6. The journal entries were written for this site.</p><p>Creature sounds — giddster, nayahnaidoo, Karma-Ron (CC0).<br>The Last Refuge — Aurélien ALTARRIBA.<br>Eyes In The Void — <a href="https://www.scottbuckley.com.au/library/eyes-in-the-void/" target="_blank" rel="noopener">Scott Buckley</a> (CC BY 4.0).</p><p><a href="../jeu/Notices.txt" target="_blank" rel="noopener">Full game credits (FR) ↗</a><br><a href="../jeu/LICENCES.txt" target="_blank" rel="noopener">Font licences ↗</a></p></dialog><p role="status" id="error" hidden>This media cannot be played here.</p><script>(() => {
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector))
+  const one = (selector, root = document) => root.querySelector(selector)
+  const menu = one('.menu')
+  const index = one('#index')
+  const links = all('[data-link]')
+  const previews = all('.index-preview figure')
+  function preview(n) {
+    previews.forEach((f,i)=>{ f.hidden = i!==n })
+  }
+  links.forEach((a,i)=>{
+    a.addEventListener('mouseenter',()=>preview(i))
+    a.addEventListener('focus',()=>preview(i))
+    a.addEventListener('click',()=>index.close())
+  })
+  menu.addEventListener('click',()=>{
+    menu.setAttribute('aria-expanded','true')
+    openModal(index)
+    preview(Math.max(0, links.findIndex(a=>a.hasAttribute('aria-current'))))
+  })
+  index.addEventListener('close',()=>menu.setAttribute('aria-expanded','false'))
+
+  // Keep the currently visible chapter and open panels across languages, also under file://.
+  const switches = all('[data-switch]')
+  const query = new URLSearchParams(location.search)
+  const saved = query.get('view')?.split(',') ?? []
+  const facts = all('details')
+  const journal = query.get('open')?.split(',') ?? []
+  facts.forEach((detail, n) => { detail.open = journal.includes(String(n)) })
+  switches.forEach((root, k) => {
+    const panels = all('[data-panel]', root)
+    const buttons = all('[data-pick]', root)
+    const labels = all('[data-label]', root)
+    let index = panels.findIndex(panel => !panel.hidden)
+    function show(i) {
+      index = (i + panels.length) % panels.length
+      panels.forEach((panel, n) => { panel.hidden = n !== index })
+      labels.forEach((label, n) => { label.hidden = n !== index })
+      buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === index)))
+      const counter = one('[data-counter]', root)
+      if (counter) counter.textContent = String(index + 1).padStart(2, '0')
+      root.dataset.index = index
+      root.dispatchEvent(new CustomEvent('selected',{bubbles:true}))
+    }
+    one('[data-prev]', root)?.addEventListener('click', () => show(index - 1))
+    one('[data-next]', root)?.addEventListener('click', () => show(index + 1))
+    buttons.forEach((b, n) => b.addEventListener('click', () => show(n)))
+    const restore = Number(saved[k])
+    show(Number.isInteger(restore) && panels[restore] ? restore : index)
+    root.addEventListener('keydown', e=>{
+      if (!e.target.matches('[data-pick],[data-prev],[data-next]') || !['ArrowLeft','ArrowRight'].includes(e.key)) return
+      e.preventDefault()
+      const dir = e.key==='ArrowRight' ? 1 : -1
+      const step = buttons.filter(b=>!b.hidden)
+      if (step.length) {
+        const next = step[(step.indexOf(buttons[index])+dir+step.length)%step.length]
+        next.click()
+        if (e.target.matches('[data-pick]')) next.focus({preventScroll:true})
+      } else show(index+dir)
+    })
+    if (one('[data-next]',root)) {
+      let start
+      root.addEventListener('touchstart', e=>{
+        start = e.touches.length===1 && !e.target.closest('.strip, input') ? e.touches[0] : null
+      }, {passive:true})
+      root.addEventListener('touchend', e=>{
+        if (!start) return
+        const dx = e.changedTouches[0].clientX - start.clientX
+        const dy = e.changedTouches[0].clientY - start.clientY
+        const next = dx>0 ? one('[data-prev]',root) : one('[data-next]',root)
+        if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6) {
+          if (next) next.click()
+          else show(index-1)
+        }
+        start=null
+      })
+    }
+  })
+  all('[data-language]').forEach(a => {
+    if (location.protocol === 'file:') a.href += 'index.html'
+    a.addEventListener('click', () => {
+      const current = all('main section').filter(s => s.getBoundingClientRect().top < innerHeight * .42).pop()
+      const target = new URL(a.href)
+      target.searchParams.set('view', switches.map(el => el.dataset.index).join(','))
+      const read = facts.map((d, n) => d.open ? n : null).filter(i => i !== null)
+      const decisions = all('.encounter').map(e => all('.result',e).findIndex(r => !r.hidden))
+      if (read.length) target.searchParams.set('open',read.join(','))
+      if (decisions.some(n => n !== -1)) target.searchParams.set('choices',decisions.join(','))
+      target.searchParams.set('bag', bag.join('.').replace(/(\.0)+$/,''))
+      target.searchParams.set('m',distance.value)
+      target.hash = current?.id ?? 'top'
+      a.href = target.href
+    })
+  })
+
+  const previous = query.get('choices')?.split(',') ?? []
+  all('.encounter').forEach((section, index) => {
+    const list = one('.choices', section)
+    const choices = all('[data-choice]', section)
+    const results = all('.result', section)
+    choices.forEach((button, n) => {
+      const reset = one('[data-reset]', results[n])
+      if (previous[index] === String(n)) {
+        list.hidden = true
+        results[n].hidden = false
+      }
+      button.addEventListener('click', () => {
+        list.hidden = true
+        results[n].hidden = false
+        reset.focus({ preventScroll: true })
+      })
+      reset.addEventListener('click', () => {
+        results[n].hidden = true
+        list.hidden = false
+        button.focus({ preventScroll: true })
+      })
+    })
+  })
+
+  const film = one('#film')
+  const video = one('video',film)
+  const image = one('#image')
+  let timer
+  function report(error) {
+    if (error.name === 'AbortError') return
+    const warn = one('#error')
+    warn.hidden = false
+    clearTimeout(timer)
+    timer = setTimeout(() => { warn.hidden = true }, 4000)
+  }
+  function quiet() {
+    quizAudio.pause()
+    for (const a of all('audio,#film video')) a.pause()
+  }
+  function openModal(dialog) {
+    quiet()
+    dialog.showModal()
+    document.dispatchEvent(new Event('overlay'))
+  }
+  function playFilm(at) {
+    if (!film.open) openModal(film)
+    video.currentTime = Number(at) || 0
+    video.play().catch(report)
+  }
+  all('[data-film]').forEach(b => b.addEventListener('click', () => playFilm(b.dataset.time)))
+  all('[data-seek]').forEach(b => b.addEventListener('click', () => playFilm(b.dataset.seek)))
+  all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    const photo = one('.shot', b)
+    const full = one('img', image)
+    full.src = photo.src
+    full.alt = photo.alt
+    one('span', image).textContent = photo.alt
+    openModal(image)
+  }))
+  one('[data-credits]').addEventListener('click', () => openModal(one('#credits')))
+  all('dialog').forEach(d => {
+    one('[data-close]', d).addEventListener('click', () => d.close())
+    d.addEventListener('close', ()=>{
+      quiet()
+      document.dispatchEvent(new Event('overlay'))
+    })
+    d.addEventListener('click', e => {
+      if (e.target === d) {
+        const box = d.getBoundingClientRect()
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) d.close()
+      }
+    })
+  })
+  const distance = one('#distance')
+  const zones = all('[data-zone]')
+  const marks = all('[data-distance]')
+  function area() {
+    const n = zones.findLastIndex(z=>Number(z.dataset.zone)<=distance.valueAsNumber)
+    one('#map output').textContent = distance.value+' m'
+    zones.forEach((z,i)=>{
+      z.hidden=i!==n
+      marks[i].setAttribute('aria-pressed',String(i===n))
+    })
+  }
+  if (query.has('m')) distance.value = query.get('m')
+  distance.addEventListener('input',area)
+  marks.forEach(b=>b.addEventListener('click',()=>{
+    distance.value = b.dataset.distance
+    area()
+  }))
+  area()
+  one('[data-map]').addEventListener('click',()=>openModal(one('#map')))
+  // A recipe is counted in batches. The output shows total items, including ammunition.
+  const cards = all('.recipe')
+  const items = all('.stock button')
+  const filters = all('[data-filter]')
+  const shopping = one('#shopping')
+  const batch = query.get('bag')?.split('.') ?? []
+  const bag = cards.map((_,i)=>/^\d{1,2}$/.test(batch[i]) ? Number(batch[i]) : 0)
+  function filter(kind) {
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===kind)))
+    items.forEach(item=>{ item.hidden=item.dataset.kind!==kind })
+  }
+  filter(items.find(b=>b.getAttribute('aria-pressed')==='true').dataset.kind)
+  const stock=one('.stock')
+  function slot() {
+    const group=items.filter(b=>!b.hidden)
+    const item=group.find(b=>b.getAttribute('aria-pressed')==='true')
+    one('[data-slot]').textContent=String(group.indexOf(item)+1).padStart(2,'0')
+    one('[data-size]').textContent=String(group.length).padStart(2,'0')
+    if (stock.scrollWidth>stock.clientWidth) stock.scrollTo({left:item.offsetLeft-(stock.clientWidth-item.clientWidth)/2})
+  }
+  one('#atelier').addEventListener('selected',slot)
+  addEventListener('resize',slot)
+  slot()
+  function selectOffset(step) {
+    const group=items.filter(b=>!b.hidden)
+    const n=group.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+    group[(n+step+group.length)%group.length].click()
+  }
+  one('[data-stock-back]').addEventListener('click',()=>selectOffset(-1))
+  one('[data-stock-next]').addEventListener('click',()=>selectOffset(1))
+  filters.forEach(b=>b.addEventListener('click',()=>{
+    filter(b.dataset.filter)
+    if (!items.some(i=>!i.hidden && i.getAttribute('aria-pressed')==='true')) items.find(i=>!i.hidden).click()
+  }))
+  const lines=all('[data-line]')
+  const extra=all('[data-add]')
+  function calculate() {
+    const sums = new Map()
+    let count=0
+    cards.forEach((card,i)=>{
+      const line = lines[i]
+      const output=one('output',line)
+      line.hidden = !bag[i]
+      extra[i].disabled = one('[data-plus]',line).disabled = bag[i]>=99
+      if (!bag[i]) return
+      count+=bag[i]*Number(output.dataset.batch)
+      output.value=bag[i]*Number(output.dataset.batch)
+      all('[data-resource]',card).forEach(el=>{
+        const {resource,qty}=el.dataset
+        sums.set(resource,(sums.get(resource)||0)+qty*bag[i])
+      })
+    })
+    all('[data-sum]').forEach(line=>{
+      const value=sums.get(line.dataset.sum)
+      line.hidden=!value
+      one('output',line).value=value||0
+    })
+    one('.empty').hidden=count>0
+    one('[data-clear]').hidden=one('.packing').hidden=!count
+    one('.total').textContent=count
+  }
+  calculate()
+  lines.forEach((line,i)=>{
+    function change(amount) {
+      bag[i]=Math.max(0,Math.min(99,bag[i]+amount))
+      calculate()
+    }
+    one('[data-plus]',line).addEventListener('click',()=>change(1))
+    one('[data-minus]',line).addEventListener('click',()=>{
+      change(-1)
+      if(!bag[i]) (one('[data-line]:not([hidden]) [data-minus]')||one('[data-return]')).focus()
+    })
+    extra[i].addEventListener('click',()=>{
+      change(1)
+      openModal(shopping)
+    })
+  })
+  one('[data-clear]').addEventListener('click',()=>{
+    bag.fill(0)
+    calculate()
+    one('[data-return]').focus()
+  })
+  one('[data-list]').addEventListener('click',()=>openModal(shopping))
+  one('[data-return]').addEventListener('click',()=>shopping.close())
+  const lab=one('#lab')
+  all('[data-lab],[data-study]').forEach(b=>b.addEventListener('click',()=>{
+    const row=all('[data-title]').find(r=>r.dataset.title===b.dataset.study)
+    all('[data-title]').forEach(r=>r.classList.toggle('highlight',r===row))
+    if (row) all('[data-pick]',lab)[all('[data-panel]',lab).indexOf(row.parentElement)].click()
+    openModal(lab)
+    lab.scrollTop=0
+    row?.scrollIntoView({block:'nearest',behavior:'instant'})
+  }))
+  const answers = all('.answers button')
+  const response = one('.answers p')
+  const quizAudio = new Audio()
+  quizAudio.volume = 0.6
+  let answer = -1
+  one('[data-quiz]').addEventListener('click', () => {
+    quiet()
+    // Let visitors replay the same call until they make a choice.
+    if (answers[0].disabled) {
+      answer = Math.floor(Math.random() * answers.length)
+      quizAudio.src = all('.beast-text audio')[answer].src
+    }
+    response.textContent = ''
+    answers.forEach(b => { b.disabled = false })
+    quizAudio.currentTime = 0
+    quizAudio.play().catch(report)
+  })
+  answers.forEach((b, n) => b.addEventListener('click', () => {
+    response.textContent = (n === answer ? response.dataset.correct : response.dataset.missed)
+      + ' ' + all('.listen')[answer].getAttribute('aria-label') + '.'
+    answers.forEach(node => { node.disabled = true })
+    one('[data-quiz]').focus({ preventScroll:true })
+  }))
+  all('.listen').forEach(button => {
+    const audio = button.nextElementSibling
+    const [, label, stop] = all('span', button)
+    audio.volume = 0.6
+    const update = () => {
+      label.hidden = !audio.paused
+      stop.hidden = audio.paused
+      button.setAttribute('aria-pressed', String(!audio.paused))
+    }
+    audio.addEventListener('play', update)
+    audio.addEventListener('pause', update)
+    button.addEventListener('click', () => {
+      const start = audio.paused
+      quiet()
+      if (start) {
+        audio.currentTime = 0
+        audio.play().catch(report)
+      }
+    })
+  })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quiet() })
+})()
+;
+(() => {
+  const all = selector => [...document.querySelectorAll(selector)]
+  const one = selector => document.querySelector(selector)
+  const root = document.documentElement
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  const key = 'rovehold-reduced'
+  const controls = all('.motion')
+  let reduce = preference.matches || Boolean(navigator.connection?.saveData)
+  try {
+    const saved = localStorage.getItem(key)
+    if (saved!==null && !preference.matches) reduce = saved==='true'
+  } catch { /* Local files may have no storage access. */ }
+
+  // Read only once per frame. Native anchor links and scrolling remain in control.
+  const sections=all('main section')
+  const links=all('header a[href^="#"],[data-link]')
+  const bar=one('.progress')
+  let scheduled=false, active
+  function read() {
+    scheduled=false
+    const end=root.scrollHeight-innerHeight
+    const current=scrollY>=end-2 ? sections.at(-1) :
+      sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.42).pop() || sections[0]
+    if (active!==current.id) {
+      active=current.id
+      one('.where').textContent=active==='jeu' ? '' : one('[data-link][href="#'+active+'"] strong').textContent
+      links.forEach(a=>{
+        if (a.hash==='#'+active) a.setAttribute('aria-current','location')
+        else a.removeAttribute('aria-current')
+      })
+    }
+    bar.style.transform='scaleX('+ Math.min(1,Math.max(0,scrollY/end)) +')'
+  }
+  function schedule() {
+    if (!scheduled) requestAnimationFrame(read)
+    scheduled=true
+  }
+  addEventListener('scroll',schedule,{passive:true})
+  addEventListener('resize',schedule)
+  new ResizeObserver(schedule).observe(document.body)
+  read()
+
+  // Load footage only for a visible shot. Return to the still between plays.
+  const media=all('[data-loop]')
+  const visible=new Set()
+  const delays=new Map()
+  function allowed(v) {
+    return !reduce && !document.hidden && !one('dialog[open]') && visible.has(v) && !v.closest('[hidden]')
+  }
+  function playLater(v,delay) {
+    if (delays.has(v) || (!v.paused && !v.ended)) return
+    delays.set(v,setTimeout(()=>{
+      delays.delete(v)
+      if (!allowed(v)) return
+      if (!v.src) v.src=v.dataset.loop
+      v.muted=true
+      v.play().catch(()=>v.classList.remove('playing'))
+    },delay))
+  }
+  function update() {
+    for (const v of media) {
+      if (allowed(v)) playLater(v, v.dataset.loop.includes('course')?1700:450)
+      else {
+        clearTimeout(delays.get(v))
+        delays.delete(v)
+        v.pause()
+        v.classList.remove('playing')
+      }
+    }
+  }
+  const inView=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if (isIntersecting) visible.add(target)
+      else visible.delete(target)
+    })
+    update()
+  },{threshold:.08})
+  media.forEach(v=>{
+    inView.observe(v)
+    v.onplaying=()=>v.classList.toggle('playing',allowed(v))
+    v.onended=()=>{
+      v.classList.remove('playing')
+      if (allowed(v)) playLater(v,3200)
+    }
+  })
+  document.addEventListener('visibilitychange',update)
+  document.addEventListener('overlay',update)
+  function apply() {
+    root.classList.toggle('still',reduce)
+    root.classList.toggle('animate',!reduce)
+    controls.forEach(button=>button.setAttribute('aria-pressed',String(reduce)))
+    update()
+  }
+  controls.forEach(button=>button.addEventListener('click',()=>{
+    reduce=!reduce
+    try { localStorage.setItem(key,String(reduce)) } catch {}
+    apply()
+  }))
+  preference.addEventListener('change',()=>{reduce=preference.matches;apply()})
+  apply()
+  // Trigger short entrances once. Content is visible even without JavaScript.
+  const appear=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if (!entry.isIntersecting) return
+    appear.unobserve(entry.target)
+    if (!reduce) entry.target.classList.add('arrived')
+  }),{threshold:.08})
+  all('.section-head,.manifest-heading,.roll,.journal-head,.compass,.crew-text,.crew-film,.beast-text,.bench,.dash,#steam .wrap,.journal .trail').forEach(el=>appear.observe(el))
+
+  function sync() {
+    const heat=Number(one('#siege [data-panel]:not([hidden])').dataset.heatValue)
+    one('[data-heat]').textContent=heat
+    one('.needle').style.transform='rotate('+(heat*2.52-126)+'deg)'
+    all('.steps button').forEach((b,i)=>b.classList.toggle('past',i<=Number(one('#siege').dataset.index)))
+    const strip=one('.strip')
+    const pick=one('.strip [aria-pressed="true"]')
+    if (strip.scrollWidth>strip.clientWidth) strip.scrollTo({
+      left:pick.offsetLeft-(strip.clientWidth-pick.clientWidth)/2,behavior:reduce?'instant':'smooth',
+    })
+    update()
+  }
+  document.addEventListener('selected',sync)
+  addEventListener('resize',sync)
+  sync()
+  const film=one('#film video')
+  film.addEventListener('timeupdate',()=>{
+    const chapters=all('[data-seek]')
+    const pos=chapters.findLastIndex(c=>Number(c.dataset.seek)<=film.currentTime)
+    chapters.forEach((c,i)=>c.classList.toggle('current',i===pos))
+  })
+})()
+</script></body></html>

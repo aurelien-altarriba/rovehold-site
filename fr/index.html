@@ -1,0 +1,1167 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1012"><meta name="description" content="À pied sous les pins, fouillez les lieux abandonnés et échappez aux créatures de Rovehold. Un jeu de survie et d’horreur en solo ou en coopération jusqu’à quatre."><title>Rovehold — Chaque arrêt les rapproche</title><link rel="icon" href="../jeu/insigne.png"><style>@font-face{font-family:Barlow;src:url(../jeu/BarlowSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Kalam;src:url(../jeu/Kalam-Regular.ttf);font-display:swap}
+@font-face{font-family:Selawik;src:url(../jeu/selawk.ttf);font-display:swap}
+@font-face{font-family:CourierPrime;src:url(../jeu/CourierPrime-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#090e10;--milk:#f3e8d2;--orange:#ffab4d;--red:#96371f;--hair:#dbc39942;--dim:#b9beb9;--heading:Barlow,'Arial Narrow',sans-serif;--type:CourierPrime,monospace;scroll-behavior:smooth;--bar:68px;background:var(--ink);color:var(--milk);font:17px/1.53 Selawik,Arial,sans-serif}
+body,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+img,video{display:block;max-width:100%}
+button,a{color:inherit;cursor:pointer;text-decoration:none;transition:color .18s,background-color .18s,transform .18s}
+button{border:none;background:none;padding:0;font:inherit}
+button:hover,a:hover,summary:hover{color:var(--orange)}
+:focus-visible{outline:3px solid #50d7ff;outline-offset:4px}
+::selection{background:#ffad52;color:#15161a}
+h1,h2,h3,.bar,.action,.screen,.pager,.go,.tag,summary,.picks,.listen,footer,.chapters,.dialogtitle,.journal-end,.result button{font:700 1rem/1.1 var(--heading);text-transform:uppercase;letter-spacing:.035em}
+h2{font-size:clamp(2.4rem,4.7vw,5.2rem);line-height:.96;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:clamp(1.7rem,2.7vw,3rem);letter-spacing:-.01em;line-height:1}
+svg:not(.trail){width:1.35em;height:1.35em;vertical-align:middle;flex-shrink:0}
+body>svg:not(.trail){width:0;height:0}
+.wrap{width:min(87%,1380px);margin-inline:auto;position:relative}
+.tag{color:var(--orange);display:flex;align-items:center;gap:.7em;font-size:.88rem;letter-spacing:.14em;margin-bottom:15px}
+.tag:before{content:'';width:15px;height:13px;border-inline:5px solid currentColor;box-sizing:border-box;transform:skewX(-23deg)}
+.skip{position:fixed;left:1em;top:-150%;background:var(--ink);padding:1em;z-index:10}
+.skip:focus{top:0}
+header{position:sticky;top:0;background:#080d0ffc;z-index:8;box-shadow:0 1px 0 #f1c78833}
+.bar,nav,.langs,.action,.screen,.pager,.mode,.go,.dialogtitle,footer,.listen,.steamword,.journal-end{display:flex;align-items:center}
+.bar{margin:auto;max-width:1800px;padding-inline:4%;gap:clamp(16px,3vw,60px);height:68px}
+.brand img{width:45px;height:45px}
+nav{height:100%;gap:clamp(16px,2.4vw,47px)}
+nav a{font-size:.96rem;letter-spacing:.065em;white-space:nowrap;position:relative}
+nav a[aria-current]:after,nav a:hover:after{content:'';position:absolute;inset:auto 0 -12px;height:2px;background:var(--orange)}
+.langs{margin-left:auto;gap:12px}
+.langs a{font-size:.88rem;color:#c5c6c1}
+.langs a[aria-current],.langs a:hover{color:var(--orange)}
+.langs a+a{border-left:1px solid #75746d;padding-left:12px}
+.menu{display:none}
+.action{position:relative;width:fit-content;gap:15px;min-height:56px;font-size:1.13rem;letter-spacing:.04em;color:#150f07;padding:12px 48px 12px 23px;background:linear-gradient(110deg,#ffb962,#f49636);clip-path:polygon(9px 0,100% 0,calc(100% - 19px) 100%,0 100%,0 9px)}
+.action:after{content:'';position:absolute;right:17px;top:-10%;height:120%;width:5px;transform:skewX(-19deg);border-inline:4px solid var(--ink)}
+.action small{font-size:.72em;border-left:1px solid #6b391c88;padding-left:14px}
+.action:hover{color:#060808;background:#ffd18e;transform:translateY(-2px)}
+.steam-nav{min-height:42px;font-size:.98rem;gap:10px;padding:8px 41px 8px 19px}
+.steam-nav svg{--logo:#ffac4f}
+.steam-nav span{font-size:1.1em}
+.hero,#steam{position:relative;isolation:isolate;overflow:hidden}
+.hero{min-height:clamp(635px,50vw,930px);display:flex;align-items:center;background:#111a20}
+.scene,.hero:before,#steam:after{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .scene{left:auto;width:88%;object-position:68% 48%}
+.hero:before,#steam:after{content:'';z-index:-1;background:linear-gradient(90deg,#090e10 0%,#090e10 12%,#090e10e8 21%,#090e1070 46%,transparent 68%),linear-gradient(0deg,#070d10 0%,#070d103d 27%,transparent 62%,#09101466)}
+.opening{padding-block:52px 114px;pointer-events:none}
+.opening button{pointer-events:all}
+h1{max-width:min(47vw,750px);width:100%;margin-left:-.6vw}
+h1 span{display:flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(.85rem,1.3vw,1.4rem)/1.4 var(--heading);letter-spacing:.18em;margin:14px 1.4% 0;color:#ebdcbc}
+h1 span:after,h1 span:before{content:'';height:1px;background:#d18c48;flex:1}
+.opening p{max-width:min(29rem,40vw);color:#e4e6df;font-size:clamp(1.1rem,1.5vw,1.44rem);margin:2rem 0 1.8rem;line-height:1.42;text-wrap:balance}
+.mode{gap:.65em;margin-top:1.25rem;font-size:.93rem;text-shadow:0 1px 4px #000}
+.mode svg{color:#d8b88b}
+.hero-end{position:absolute;inset:auto 0 72px;display:flex;justify-content:space-between}
+.go{gap:15px;font-size:.84rem;letter-spacing:.13em}
+.go span{color:var(--orange);font:normal 1.45rem Arial}
+.pager{gap:18px;font-size:.92rem;letter-spacing:.06em}
+.pager button{height:40px;width:40px;display:grid;place-items:center;border:1px solid #f3e8d260}
+.pager button+button{margin-left:-10px}
+.pager button:hover{border-color:var(--orange)}
+[data-prev] svg{transform:rotate(180deg)}
+.count{font-family:var(--type);font-size:.9rem}
+.count b{color:var(--orange)}
+.caption{min-width:9em}
+.paper{position:relative;z-index:1;margin-block:-50px;color:#221f19;background:url(../jeu/carte.png) center/auto 100% no-repeat;filter:drop-shadow(0 13px 15px #0007)}
+.journal{padding:clamp(88px,8vw,144px) 0 clamp(80px,7vw,122px);overflow:clip}
+.journal .wrap{isolation:isolate}
+.journal-head{display:flex;align-items:center;gap:6%;position:relative;z-index:1}
+.stamp{display:inline-block;font-size:clamp(1.7rem,3vw,3rem);color:#231c16;border:3px solid;padding:7px 14px;letter-spacing:.01em;transform:rotate(-4deg);line-height:1;mix-blend-mode:multiply;box-shadow:inset 0 0 0 2px #dfbe8844;white-space:nowrap}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{text-transform:inherit;height:44px;padding:6px 15px;letter-spacing:.03em}
+.picks button[aria-pressed=true]{color:#181612;background:var(--orange);clip-path:polygon(7px 0,100% 0,calc(100% - 10px) 100%,0 100%,0 7px)}
+.places{gap:3px}
+.places button{font-size:1.06rem}
+.places button:hover,.journal a:hover,.journal button:hover{color:#972c16}
+.places button[aria-pressed=true]{background:#30261d;color:#fae8c8}
+.compass{position:absolute;right:-3%;width:12%;top:-10%;transform:rotate(16deg);mix-blend-mode:multiply}
+.journal-intro{max-width:79%;font:700 1.03rem/1.45 var(--type);margin-top:32px;text-wrap:pretty;text-shadow:0 0 8px #f6e1bf}
+.trail{position:absolute;inset:0 -7%;width:114%;height:100%;z-index:-1;opacity:.8}
+.entry{display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center;margin-top:1%}
+.photo{position:relative;aspect-ratio:1040/640;width:100%;transform:rotate(-4deg);isolation:isolate;color:#211912;filter:drop-shadow(3px 4px 5px #27120691)}
+.photo:hover{transform:rotate(-2deg) scale(1.025)}
+.shot{position:absolute;left:4%;top:7%;width:92%;height:79%;object-fit:cover;background:#070909}
+.frame{width:100%;height:100%;position:absolute;inset:0}
+.tape{width:28%;position:absolute;left:34%;top:-2%;transform:rotate(7deg)}
+.photo span,.photo b{position:absolute;bottom:5.2%;font:clamp(1rem,1.55vw,1.7rem)/1 Kalam,cursive;left:7%}
+.photo b{left:auto;right:7%;font-family:Arial}
+.notes{padding-block:30px 56px;position:relative}
+.notes:before{content:'';position:absolute;inset:-1em -2em 0;z-index:-1;background:radial-gradient(ellipse,#f1ddb9ee 5%,#f1ddb9b0 52%,transparent 73%)}
+.notes .tag{color:#812c19}
+.notes h3{font-size:clamp(2rem,3.6vw,4.2rem);text-wrap:balance}
+.notes p{font:700 clamp(1rem,1.27vw,1.25rem)/1.42 var(--type);max-width:46ch;margin-top:18px}
+.notes em{display:inline-block;color:#582515;position:relative;transform:rotate(-3deg);font:clamp(1.5rem,2vw,2.3rem)/1.15 Kalam,cursive;margin-top:20px}
+.notes em:after{position:absolute;content:'';height:4px;bottom:0;left:-3px;width:103%;background:var(--red);clip-path:polygon(0 30%,86% 0,100% 52%,28% 100%,2% 94%)}
+.journal-end{justify-content:space-between;margin-top:16px}
+.journal-end .pager{width:48%;justify-content:center}
+.journal-end button{border-color:#34261b99}
+.journal-end .count b{color:#852c1d}
+.journal-end a{font-size:.92rem;letter-spacing:.08em}
+.bestiary{padding-top:clamp(94px,9vw,164px);background:linear-gradient(#050c10aa 0%,#080e10 51%),url(../jeu/j2masseA-468.jpg) center top /100% auto no-repeat}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:5%;padding-bottom:40px}
+.section-head p{max-width:min(38%,450px);color:#d3d4ce}
+.triptych{display:flex;background:#b9783b;overflow:hidden;border-block:1px solid #443831}
+.triptych article{width:37.5%;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(570px,42vw,810px);padding:17vw 5% 52px;background:#080d10}
+.triptych article:first-child{padding-left:6.5%;width:36%;clip-path:polygon(0 0,100% 0,calc(100% - 5vw) 100%,0 100%)}
+.triptych article:nth-child(2){width:calc(38% - 4px);margin-inline:calc(-5% + 2px);clip-path:polygon(5vw 0,100% 0,calc(100% - 5vw) 100%,0 100%)}
+.triptych article:last-child{width:36%;clip-path:polygon(5vw 0,100% 0,100% 100%,0 100%);padding-right:6.5%}
+.triptych article>img{width:100%;height:51%;inset:0;position:absolute;z-index:-2;object-fit:cover;object-position:52% 56%}
+.triptych article:nth-child(2)>img{object-position:63.5% center}
+.triptych article:last-child>img{object-position:48% center}
+.triptych article:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080d10 49%,#080d10c2 55%,transparent 68%)}
+.beast-text{max-width:380px;margin-inline:auto;width:100%}
+.beast-text h3{font-size:clamp(2rem,3.65vw,4.3rem)}
+.beast-text .tag{margin-bottom:8px}
+.beast-text b{font:1.35rem/1.15 Kalam,cursive;color:#e3c592;display:block;margin:10px 0}
+.beast-text p{color:#c3c6c3;min-height:6.4em;font-size:.97rem}
+.listen{gap:12px;color:var(--orange);font-size:.92rem;letter-spacing:.075em;min-height:44px}
+.listen:hover,.listen[aria-pressed=true]{color:white}
+.soundwave{display:flex;gap:3px;align-items:center}
+.soundwave i{width:2px;background:currentColor}
+.challenge{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:38px 0 50px}
+.challenge .tag{margin-bottom:8px}
+.answers{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.answers button{font:700 .95rem var(--heading);text-transform:uppercase;min-height:44px;padding:8px 14px;border:1px solid var(--hair)}
+.answers button:disabled{opacity:.55;color:inherit;cursor:default}
+.answers button:not(:disabled){border-color:var(--orange)}
+.answers p{position:absolute;top:calc(100% + 6px);color:var(--orange);font-size:.87rem}
+.listen[aria-pressed=true] i{animation:pulse .45s ease-in-out infinite alternate}
+.listen[aria-pressed=true] i:nth-child(2n){animation-delay:-.26s}
+@keyframes pulse{to{transform:scaleY(.28)}}
+
+#equipe{padding:clamp(72px,7vw,125px) 0;background:linear-gradient(125deg,#201e19,#111515 56%,#12191a)}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.crew-film{position:relative;isolation:isolate;overflow:hidden;height:100%;min-height:475px;clip-path:polygon(0 0,100% 0,100% 96%,96% 100%,0 100%)}
+.crew-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% center;z-index:-1}
+.crew-film:after{content:'';position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#070c0ed9);z-index:-1}
+.crew-film .screen{position:absolute;bottom:32px;left:6%}
+.screen{gap:12px;min-height:45px}
+.screen svg{width:37px;height:37px;padding:8px;border:1px solid currentColor;border-radius:50%;color:var(--orange)}
+.screen small{font:700 .78rem var(--type);opacity:.84}
+.crew-text>p,.crew-text details p,.options p{color:#d5d4cb}
+.crew-text>p{margin:24px 0}
+details{border-top:1px solid var(--hair)}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;list-style:none;padding:17px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--orange);float:right;font-size:1.35rem;line-height:.75}
+details[open] summary:after{content:'−'}
+.crew-text details p{font-size:.95rem;margin-bottom:18px}
+#route{padding:clamp(60px,7vw,110px) 0;background:radial-gradient(ellipse at 68% 48%,#23211e,transparent 58%)}
+.route-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.route-picks button{text-align:left;height:auto;position:relative;padding:16px 76px 16px 23px;font-size:clamp(1rem,1.42vw,1.34rem);background:#22292a;clip-path:polygon(7px 0,100% 0,calc(100% - 10px) 100%,0 100%,0 7px)}
+.route-picks small{display:block;font:700 .74rem var(--type);margin-bottom:5px;letter-spacing:.07em;color:var(--orange)}
+.route-picks [aria-pressed=true] small{color:#4b301a}
+.route-picks strong{position:absolute;right:26px;top:50%;transform:translateY(-50%)}
+.picks button:focus-visible,.action:focus-visible{outline-offset:-5px}
+.encounter{position:relative;isolation:isolate;min-height:475px;display:flex;align-items:center;padding:4%;border-block:1px solid var(--hair);margin-top:9px}
+.encounter img{position:absolute;inset:0 auto 0 0;z-index:-2;width:65%;height:100%;object-fit:cover}
+.encounter:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 26%,#111618ee 58%,#111618 65%)}
+.options{width:44%;margin-left:auto}
+.options>p{margin:18px 0 22px}
+.choices{border-top:1px solid var(--hair)}
+.choices button{width:100%;display:flex;gap:16px;align-items:center;text-align:left;padding-block:12px;border-bottom:1px solid var(--hair);font-size:1rem}
+.choices b,.choices span{color:var(--orange);font:700 1rem var(--type)}
+.choices span{margin-left:auto;font:1.4rem/1 Arial}
+.result{border-top:1px solid var(--hair);padding-top:18px;min-height:158px}
+.result strong{font:1.35rem/1.1 Kalam}
+.result p{color:var(--orange);margin-top:12px;font-size:.95rem}
+.result button{margin-top:20px;min-height:38px}
+.fuel{display:flex;align-items:center;gap:12px;margin-top:8px;font:700 .88rem var(--type)}
+.fuel meter{width:38%;height:19px}
+.fuel meter::-webkit-meter-bar{border:0;border-radius:0;background:#373d3b}
+.fuel meter::-webkit-meter-optimum-value{background:var(--orange)}
+#steam{padding:clamp(58px,7vw,120px) 0;min-height:400px;border-top:1px solid var(--hair);display:flex;align-items:center}
+#steam .scene{left:auto;width:66%;object-position:65% 58%}
+#steam:after{background:linear-gradient(90deg,#090e10 15%,#090e10 34%,#090e1099 48%,transparent 73%),linear-gradient(0deg,#090e10 0%,transparent 45%)}
+.steamword{font:700 1.65rem Arial;letter-spacing:.08em;gap:10px;color:white;margin-bottom:24px}
+#steam h2{margin-bottom:20px}
+#steam p{max-width:44%}
+.coming{color:#c6c8c0}
+#steam button,#steam .action{margin-top:24px}
+footer{padding-block:26px;gap:32px;border-top:1px solid var(--hair)}
+footer p{font:normal .87rem Selawik;letter-spacing:0;text-transform:none;color:#bcbcba}
+footer button{margin-left:auto;text-transform:uppercase}
+footer button,footer a{font-size:.87rem}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#101618;color:var(--milk);border:1px solid var(--hair);width:min(92vw,130vh,1350px);max-width:96vw;max-height:93dvh;padding:0}
+dialog::backdrop{background:#000d}
+.dialogtitle{padding:6px 20px;justify-content:space-between;gap:12px}
+.dialogtitle i{color:var(--orange);font-style:normal}
+.dialogtitle button{font:2rem/1 Arial;min-width:42px;height:42px}
+#film video,#image img{width:100%;max-height:70vh;object-fit:contain;background:#000;aspect-ratio:16/9}
+.chapters{display:flex;justify-content:space-evenly;flex-wrap:wrap;padding:6px 12px;gap:3px 15px}
+.chapters button{font-size:.86rem;text-transform:uppercase;min-height:42px}
+#credits{max-width:min(92vw,640px);padding:20px}
+#credits p{margin:16px 20px}
+#credits a{color:var(--orange);text-decoration:underline}
+#error{position:fixed;bottom:25px;left:5%;right:5%;color:white;background:#7d301d;text-align:center;padding:12px}
+@media(min-width:1900px){
+  .paper{background-size:cover}
+  .triptych article{padding-top:350px}
+}
+@media(max-width:1100px){
+  :root{font-size:16px}
+  .wrap{width:90%}
+  .bar{padding-inline:3%;gap:21px}
+  .places button{font-size:.94rem;padding-inline:12px}
+  .compass{width:10%;right:-2%}
+  .entry{gap:4%;grid-template-columns:48% 48%}
+  .triptych article{padding:230px 4% 32px}
+  .beast-text p{min-height:7.6em}
+  .crew{gap:4%}
+  .route-picks button{padding-left:12px;padding-right:61px}
+  .route-picks strong{right:18px}
+  .options{width:49%}
+}
+@media(max-width:880px){
+  :root{--bar:57px}
+  .bar{height:57px;gap:16px}
+  .brand img{width:36px;height:36px}
+  .menu{display:flex;gap:9px;text-transform:uppercase;min-height:44px;align-items:center}
+  .menu span{color:var(--orange);font-family:Arial}
+  nav{display:none}
+  .hero .scene{width:100%}
+  h1{max-width:56vw}
+  .opening p{max-width:43vw}
+  .journal-head{flex-wrap:wrap;gap:32px}
+  .compass{top:-3%;width:110px;right:0}
+  .journal-intro{max-width:100%;margin-top:18px}
+  .challenge{flex-wrap:wrap}
+  .answers button{padding-inline:10px}
+  .notes p{font-size:.95rem}
+  .trail{opacity:.33}
+  .section-head p{max-width:46%}
+  .triptych article{min-height:540px;padding-top:219px}
+  .triptych article:first-child{padding-left:4%}
+  .triptych article:last-child{padding-right:4%}
+  .beast-text p{min-height:9.5em}
+  .beast-text h3{font-size:1.8rem}
+  .crew{grid-template-columns:43% 53%}
+  .route-picks button{padding:15px 44px 15px 10px;font-size:.9rem}
+  .route-picks strong{right:15px}
+}
+@media(max-width:700px){
+  .wrap{width:89%}
+  .bar{gap:12px}
+  .langs{gap:7px}
+  .langs a+a{padding-left:7px}
+  .menu{font-size:.86rem;gap:5px}
+  .steam-nav{padding:8px 25px 8px 10px;font-size:.85rem;gap:6px;min-height:36px}
+  .steam-nav:after{right:12px;border-width:3px}
+  .steam-nav span,.caption{display:none}
+  .hero{min-height:0;display:block;padding-top:clamp(195px,55vw,315px)}
+  .hero .scene{height:clamp(310px,83vw,505px);object-position:63% center}
+  .hero:before{background:linear-gradient(transparent 25%,#090e10bc 43%,var(--ink) 53%)}
+  .opening{padding:0 0 26px;text-align:center}
+  h1{max-width:490px;margin:auto}
+  h1 span{font-size:clamp(.65rem,2.7vw,.88rem);letter-spacing:.15em;margin-top:8px;gap:6px}
+  .opening p{font-size:1rem;max-width:26em;margin:19px auto 23px}
+  .opening button{margin-inline:auto;font-size:.94rem;min-height:49px;gap:10px;padding-left:13px;padding-right:37px}
+  .action small{padding-left:9px}
+  .mode{justify-content:center;max-width:94%;margin:16px auto 0;font-size:.86rem;line-height:1.35}
+  .hero-end{position:relative;inset:auto;margin-bottom:61px;align-items:center}
+  .go{font-size:.74rem;gap:7px;letter-spacing:.07em}
+  .pager{gap:12px}
+  .pager button{width:37px;height:37px}
+  .journal{padding:84px 0 88px}
+  .compass{width:22%;top:-2%}
+  .journal-head{gap:18px}
+  .stamp{font-size:clamp(1.25rem,6.6vw,2rem);padding:6px 10px}
+  .places{width:100%;justify-content:space-between;gap:0}
+  .journal-intro{font-size:.94rem;margin-bottom:20px}
+  .places button{padding-inline:7px;font-size:clamp(.74rem,3.55vw,1rem)}
+  .entry{display:flex;flex-direction:column;gap:0}
+  .photo{width:min(100%,490px);margin-top:6px}
+  .photo span{font-size:4vw}
+  .notes{padding:26px 0 12px}
+  .notes .tag{font-size:.78rem;margin-bottom:9px}
+  .notes p{font-size:1rem;margin-top:14px}
+  .notes em{font-size:1.45rem}
+  .journal-end{margin-top:19px}
+  .journal-end a{font-size:.75rem}
+  .journal-end .pager{justify-content:start;width:auto}
+  .section-head{display:block;padding-bottom:24px}
+  .section-head p{max-width:100%;margin-top:18px}
+  .triptych{display:block;background:transparent}
+  .triptych article:nth-child(n){display:flex;justify-content:center;clip-path:none;width:100%;margin:0;min-height:300px;padding:25px 5.5% 25px 42%;border-top:1px solid #d5aa656b}
+  .triptych article>img{width:55%;height:100%;object-position:61% center}
+  .triptych article:nth-child(2)>img{object-position:64% center}
+  .triptych article:last-child>img{object-position:51% center}
+  .triptych article:after{background:linear-gradient(90deg,transparent 27%,#080d10aa 41%,#080d10 55%)}
+  .beast-text{margin:0;text-shadow:0 2px 6px #000}
+  .beast-text p{min-height:0;font-size:.93rem;color:#e3e1da}
+  .beast-text b{font-size:1.18rem;line-height:1.1}
+  .beast-text h3{font-size:1.85rem}
+  .listen{margin-top:12px}
+  .challenge{padding-bottom:72px;display:grid;gap:16px;justify-content:start}
+  .answers button{padding-inline:8px;font-size:.86rem}
+  .crew{display:flex;flex-direction:column;align-items:stretch;gap:32px}
+  .crew-film{min-height:0;aspect-ratio:1.6}
+  .crew-film .screen{bottom:12px}
+  .crew-text>p{margin-block:18px}
+  #equipe{padding-block:50px}
+  .route-picks{display:flex;flex-direction:column;gap:4px}
+  .route-picks button{padding:12px 46px 12px 12px;min-height:47px;font-size:.95rem}
+  .route-picks small{display:none}
+  .encounter{padding:0;display:block}
+  .encounter img{width:100%;position:relative;aspect-ratio:2/1}
+  .encounter:before{background:linear-gradient(transparent 0,#111618 12vw);top:calc(44.5vw - 12vw)}
+  .options{width:auto;padding:6%}
+  #steam{padding:0 0 48px;display:block}
+  #steam .scene{position:relative;width:100%;aspect-ratio:16/9}
+  #steam:after{background:linear-gradient(transparent 24vw,#090e10 56vw)}
+  #steam .wrap{margin-top:-36px}
+  #steam p{max-width:100%}
+  .steamword{margin-bottom:16px;font-size:1.35rem}
+  footer{flex-wrap:wrap;gap:15px;justify-content:space-between}
+  footer p{width:100%}
+  footer button{margin:0}
+  .chapters button{font-size:.77rem}
+}
+
+/* Chapters and reading progress */
+:root{--accent:#ffad52;--line:1px solid var(--hair);--display:700 1rem/1.1 var(--heading)}
+.where,.stock-nav{display:none}
+main section, main :is(button,a,summary){scroll-margin-top:var(--bar)}
+header{background:#080d0ff2;backdrop-filter:blur(16px)}
+.bar{gap:clamp(16px,2.1vw,38px);padding-inline:3%}
+.menu{display:flex;gap:10px;font:var(--display);align-items:center;text-transform:uppercase;min-height:44px}
+.menu span{font:inherit;color:inherit;letter-spacing:.045em}
+.menu svg,nav [aria-current],.chapters .current{color:var(--orange)}
+nav{gap:clamp(16px,1.8vw,40px);padding-left:2.1vw;position:relative}
+nav:before{content:'';position:absolute;left:0;height:36%;width:1px;background:var(--hair)}
+nav a{font-size:clamp(.85rem,1.08vw,1.04rem);letter-spacing:.04em}
+.progress{position:absolute;height:2px;inset:auto 0 0;background:var(--accent);transform-origin:left;transform:scaleX(0);box-shadow:0 0 16px #f4932f80}
+.skip{z-index:9}
+dialog{overscroll-behavior:contain}
+dialog::backdrop{background:#030707d6;backdrop-filter:blur(8px)}
+.dialogtitle{position:sticky;top:0;z-index:3;background:#101618;border-bottom:var(--line)}
+#index{width:min(1170px,93vw);background:#0b0f10}
+.index-content{display:grid;grid-template-columns:47% auto}
+.index-list{padding:10px 24px 20px}
+.index-list a{display:flex;align-items:center;gap:16px;min-height:clamp(46px,7.3vh,76px);border-bottom:var(--line);font:var(--display);text-transform:uppercase}
+.index-list a:last-child{border:0}
+.index-list small,.index-list svg{font:700 .88rem var(--type);color:var(--orange)}
+.index-list svg{margin-left:auto;transition:transform .25s}
+.index-list a:hover svg{transform:translateX(6px)}
+.index-list strong{font-size:clamp(1.3rem,2.35vw,2.4rem);line-height:1}
+.index-list [aria-current]{color:var(--accent)}
+.index-list span,.index-list img{display:none}
+.index-preview,.index-preview figure{position:relative;height:100%}
+.index-preview figure{isolation:isolate}
+.index-preview img,.index-preview figure:after{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-1}
+.index-preview figure:after{content:'';background:linear-gradient(transparent 27%,#06090a22 48%,#06090a)}
+.index-preview figcaption{position:absolute;inset:auto 7% 7%;font:700 clamp(2.5rem,5vw,4.7rem)/.95 var(--heading);text-transform:uppercase}
+.index-preview em{display:block;color:#ffca81;font:1.55rem/1.2 Kalam;text-transform:none;margin-top:16px}
+/* Opening film and moving contact sheet */
+.hero{min-height:clamp(730px,87svh,1080px)}
+.hero .scene{width:93%}
+.hero .scene img,[data-loop],.phase-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+[data-loop]{opacity:0;pointer-events:none;transition:opacity .52s}
+[data-loop].playing{opacity:1}
+.hero:before{background:linear-gradient(90deg,#080e11 7%,#080e11db 19%,#080e1166 46%,#080e1100 70%),linear-gradient(0deg,#070d10 0%,#070d108c 18%,transparent 55%,#08111838)}
+.ash{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.ash i{position:absolute;top:100%;width:2px;height:4px;background:#ffc379;border-radius:60%;box-shadow:0 0 9px 2px #fa742d70;animation:drift var(--speed) var(--lag) infinite linear;opacity:0}
+.ash i:nth-child(3n){width:1px;height:2px;background:#ffeccf}
+.opening{padding-block:52px 150px}
+.opening h1{max-width:min(48vw,780px)}
+.opening-actions,.try,.thumbnails,.motion,.map-link,.bench-links,.bench-links button,.steps,.steps button,.rushes figcaption,.duty,.spec,.ingredients span,.finds,.list-actions{display:flex;align-items:center}
+.opening-actions{gap:26px;flex-wrap:wrap}
+.try{gap:10px;pointer-events:auto;font:var(--display);text-transform:uppercase;min-height:45px;letter-spacing:.03em;text-shadow:0 1px 5px #000}
+.try svg{width:22px;color:var(--orange);transition:transform .22s}
+.try:hover svg{transform:translateX(6px)}
+.hero-end{align-items:flex-end;bottom:80px}
+.go{min-height:44px}
+.thumbnails{gap:7px;margin-bottom:12px}
+.thumbnails button{width:clamp(78px,6.6vw,120px);aspect-ratio:1.7;position:relative;overflow:hidden;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);background:#a5917436}
+.thumbnails button+button{margin-left:-8px}
+.thumbnails img{width:100%;height:100%;object-fit:cover;opacity:.63;transition:.3s}
+.thumbnails button:is([aria-pressed=true],:hover) img{opacity:1}
+html:not(.still) .thumbnails button:hover img{transform:scale(1.08)}
+.thumbnails button:is([aria-pressed=true],:focus-visible):after{content:'';position:absolute;inset:auto 0 0;height:4px;background:var(--accent)}
+.thumbnails button:focus-visible{outline-offset:-6px}
+.takes{display:grid;justify-items:end}
+.takes .pager{gap:14px}
+.takes .caption{min-width:7.8em;text-shadow:0 1px 4px #000}
+.motion{gap:10px}
+.motion span{display:inline-block;width:10px;height:13px;border-inline:3px solid currentColor}
+.motion[aria-pressed=true] span{border:7px solid transparent;border-left:11px solid var(--orange);border-right:0}
+footer .motion{min-height:44px}
+/* Journal, creature calls and roles */
+.map-link{gap:10px;text-transform:uppercase;font:var(--display);min-height:44px}
+.map-link img{width:24px;filter:brightness(.2)}
+.journal-end .pager{width:auto;margin-left:14%}
+.map-body{display:grid;grid-template-columns:56% auto;align-items:center;gap:3%;padding:3%}
+.map-body>img{width:100%}
+.map-body p,.manifest-heading p{margin-block:14px;color:#d4d7cf}
+.map-body label,.marks,.prereq,.filters,.ingredients,.spec small,.list-actions,.studies small,.bench-links,.steps button,.rushes small,.strip span{font:var(--display);letter-spacing:.04em;text-transform:uppercase}
+.map-body label{display:flex;justify-content:space-between;margin-top:23px}
+.map-body output,.marks [aria-pressed=true]{color:var(--accent)}
+#distance{width:100%;accent-color:var(--orange);cursor:ew-resize;height:26px;margin:6px 0 0}
+.marks{display:flex;justify-content:space-between;margin-bottom:15px}
+.marks button{font-size:.87rem;min-height:36px}
+.finds{justify-content:space-between;align-items:start;gap:10px;text-align:center}
+.finds figure{flex:1;font-size:.87rem}
+.finds img{width:68px;margin:auto}
+.beast-text .tag:before{display:none}
+.beast-text .tag img{width:25px;height:25px}
+.triptych article>img{transition:transform .85s,filter .85s}
+.triptych article:is(:hover,:focus-within)>img{transform:scale(1.055);filter:brightness(1.2)}
+.crew-film{max-height:680px}
+.manifest{display:grid;grid-template-columns:32% auto;align-items:center;gap:7%;border-top:var(--line);padding-top:clamp(36px,4vw,85px);margin-top:clamp(48px,5vw,85px)}
+.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.roster button{padding:16px 2px 12px;background:#ffffff06;color:#d5d2c8;font:var(--display);text-transform:uppercase;font-size:clamp(.77rem,1.06vw,1.05rem)}
+.roster button:hover,.stock button:hover{background:#fadaaa17;color:white}
+.roster button[aria-pressed=true],.stock button[aria-pressed=true]{background:linear-gradient(0deg,#ff9d3530,#ffb95d0e);color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.roster img{height:42px;width:42px;margin:0 auto 10px;transition:transform .25s}
+.roster button:hover img{transform:translateY(-4px)}
+.duty{gap:22px;min-height:115px;padding:24px 0 0}
+.duty img{width:58px}
+.duty h3{font-size:1.35rem}
+.duty i{font-style:normal;color:var(--orange);margin-inline:5px}
+.duty p{color:#d5d4cb;margin-top:5px}
+
+/* Inventory and research */
+.workshop,#images,#siege{padding:clamp(60px,6.8vw,130px) 0}
+.workshop{background:linear-gradient(90deg,#090e10 8%,#0b1111ed 39%,#0a0e10bb),url(../jeu/j2pieuxA-530.jpg) center/cover}
+.bench{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center}
+.catalog{align-self:start}
+.filters{gap:4px;margin-bottom:16px}
+.filters button{font-size:.87rem;background:#1f2729}
+.stock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.stock button{background:linear-gradient(130deg,#283031a6,#141b1ce6);padding:10px 3px 14px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;line-height:1.04;font-size:.86rem}
+.stock img{width:min(69%,76px);filter:drop-shadow(3px 6px 6px #0009);transition:transform .3s}
+.stock button:hover img{transform:translateY(-3px) rotate(5deg)}
+.work-paper{filter:drop-shadow(3px 10px 12px #0006);position:relative;isolation:isolate;color:#211e18;padding:8% 9% 9%}
+.work-paper:before{content:'';position:absolute;inset:0;background:linear-gradient(#efdcbaba,#efdcbac9),url(../jeu/carte.png) center/cover;clip-path:polygon(0 1%,5% 0,7% 1%,30% 0,36% 1%,73% 0,98% 1%,99% 7%,98% 21%,100% 59%,99% 98%,88% 100%,40% 98%,12% 100%,2% 99%,0 74%,1% 25%);z-index:-1;transform:rotate(1deg)}
+.work-paper:after{content:'';position:absolute;width:34%;background:url(../jeu/ruban.png) center/contain no-repeat;inset:-5% 32% auto;height:12%;transform:rotate(4deg)}
+.spec{gap:5%}
+.spec>img{width:26%;filter:drop-shadow(2px 6px 4px #39220c6b)}
+.spec small{color:#74311e;font-size:.88rem}
+.spec h3{margin-top:7px;font-size:clamp(1.7rem,2.4vw,2.8rem)}
+.recipe p{margin-block:14px;font:700 1rem/1.35 var(--type)}
+.ingredients{border-block:1px dashed #62442a82;display:grid;grid-template-columns:1fr 1fr;padding-block:12px;gap:8px}
+.ingredients span{font-size:.88rem;gap:6px;letter-spacing:0}
+.ingredients b{white-space:nowrap}
+.ingredients img{width:40px;height:40px}
+.prereq{margin-top:10px;color:#742918;font-size:.87rem;min-height:32px;text-align:left}
+.prereq:hover{color:#291809;text-decoration:underline}
+.add{margin-top:14px;min-height:45px;padding:12px 25px 12px 15px;font-size:1rem;background:#23261f;color:var(--milk)}
+.add:after{display:none}
+.add:hover{background:#76381b;color:white}
+.add:disabled{opacity:.6;cursor:default}
+.bench-links{margin-top:36px;border-block:var(--line);justify-content:space-between;gap:10px}
+.bench-links button{gap:12px;min-height:70px;text-transform:uppercase}
+.bench-links img{width:24px}
+.bench-links b{background:var(--accent);color:#110f0b;padding:4px 8px;min-width:28px}
+#lab,#shopping{max-width:920px}
+#lab .picks{padding:16px 3%}
+.studies{padding:0 3% 3%}
+.studies article,.packing{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:var(--line);padding:16px}
+.studies strong{font:var(--display);font-size:1.2rem}
+.studies .highlight{background:#e8a34e22;box-shadow:inset 4px 0 var(--orange)}
+.studies p{color:#c8cbc5;font-size:.91rem}
+.studies em{font-size:.83rem;color:#debd9b}
+.studies small{color:var(--orange);font-size:.9rem}
+.empty,.packing,.list-actions{padding:24px}
+.packing{border:0}
+.packing h3{font-size:1.55rem;margin-bottom:15px}
+.packing img{width:42px}
+.packing output{font:700 1rem var(--type);min-width:30px;text-align:center;color:var(--accent)}
+.packing button{min-width:34px;height:40px;font-size:1.42rem;background:#191e1e}
+.packing span{margin-right:auto;line-height:1.17}
+.packing>div>div{display:flex;gap:6px;align-items:center;min-height:60px;border-bottom:var(--line);font-size:.94rem}
+.list-actions{justify-content:space-between;gap:12px;font-size:.95rem;position:sticky;bottom:0;background:#101618}
+.list-actions button{text-transform:uppercase;min-height:40px}
+/* A dashboard for the five moments of the siege */
+#siege{background:radial-gradient(ellipse at 60% 45%,#202e39,transparent 72%),#0a1014}
+.dash{isolation:isolate;position:relative;border-block:var(--line);clip-path:polygon(0 0,100% 0,100% 94%,97.5% 100%,0 100%)}
+.phase-views article{display:flex;align-items:flex-end;min-height:clamp(452px,35vw,640px);padding:20px 4% 4%;background:#0b0f10;position:relative;isolation:isolate}
+.phase-scene{position:absolute;inset:0 0 0 24%;z-index:-1}
+.phase-scene img,.phase-scene video{object-position:center}
+.phase-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b0f10,#0b0f10bb 23%,transparent 56%),linear-gradient(transparent 62%,#09101488)}
+.phase-copy{width:min(415px,47%);padding-top:162px}
+.phase-copy h3{font-size:clamp(1.8rem,2.8vw,3rem)}
+.phase-copy p{margin:16px 0;color:#e3e1dd;text-shadow:0 1px 5px #000}
+.dial{position:absolute;top:6%;left:3.6%;z-index:1;width:145px;text-align:center;font:700 1.22rem/1 var(--type);color:var(--orange)}
+.dial svg{width:100%;height:auto}
+.dial span,.dial small{position:absolute;inset:auto 0 7%}
+.dial small{bottom:-8%;font:var(--display);font-size:.8rem;color:var(--milk);letter-spacing:.1em;text-transform:uppercase}
+.needle{transform-origin:80px 75px;transition:transform .78s cubic-bezier(.27,1.3,.4,.96)}
+.forward{position:absolute;right:3.5%;bottom:8%;width:55px;aspect-ratio:1;border:1px solid #ffefd5aa;background:#0b111574}
+.steps{padding-top:19px}
+.steps button{position:relative;width:20%;justify-content:center;flex-direction:column;gap:9px;min-height:74px;color:#c3c4bc;padding:22px 4px 0}
+.steps button:before{content:'';position:absolute;inset:7px 0 auto;height:1px;background:#645e52}
+.steps button:after{content:'';position:absolute;width:9px;height:9px;top:2px;transform:rotate(45deg);border:1px solid #a48f72;background:#141719;transition:transform .32s}
+.steps .past:after,.steps .past:before{background:#ffad52}
+.steps button:hover,.steps button[aria-pressed=true]{color:var(--orange)}
+.steps [aria-pressed=true]:after{transform:rotate(45deg) scale(1.28);box-shadow:0 0 10px #ff983997;border-color:#ffc079}
+.steps small{font:700 .88rem var(--type)}
+/* Playable contact sheet */
+#images{background:#11181a}
+#images .section-head{display:flex}
+.reel{display:grid;grid-template-columns:65% auto;gap:2%}
+.rushes [data-zoom]{position:relative;display:block;width:100%;aspect-ratio:16/9}
+.rushes img{inset:0;width:100%;height:100%}
+.rushes b{position:absolute;right:12px;bottom:12px;background:#070a0ce6;width:42px;line-height:42px;font-size:1.25rem}
+.rushes figcaption{justify-content:space-between;padding-top:20px;gap:10px}
+.rushes small{color:var(--orange);font-family:var(--type)}
+.rushes h3{font-size:clamp(1.55rem,2.3vw,2.65rem)}
+.strip{display:grid;grid-template-columns:1fr 1fr;position:relative;gap:7px}
+.strip button{overflow:hidden;position:relative;background:#03080a;min-height:55px}
+.strip img{opacity:.62;transition:transform .4s,opacity .4s;width:100%;position:absolute;inset:0;height:100%;object-fit:cover}
+.strip span{position:absolute;bottom:4px;left:4px;padding:4px 7px;background:#05090bc9;font-size:.78rem}
+.strip button:is(:hover,[aria-pressed=true]) img{opacity:1}
+html:not(.still) .strip button:hover img{transform:scale(1.05)}
+.strip [aria-pressed=true]:after{content:'';position:absolute;inset:0;border:2px solid var(--orange)}
+.strip [aria-pressed=true] span{background:var(--orange);color:var(--ink)}
+
+/* Compact screens */
+@media(max-width:1180px){
+  nav{gap:15px}
+  .bar{gap:15px}
+  .menu span{font-size:.87rem}
+  .menu{gap:5px}
+  .bench{grid-template-columns:50% 46%;gap:4%}
+  .stock{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ingredients{grid-template-columns:1fr}
+  .work-paper{padding-inline:7%}
+  .map-body{display:block}
+  #map{max-width:670px}
+  .map-body>img{max-height:30vh;object-fit:contain;margin-bottom:18px}
+  .manifest{grid-template-columns:30% auto;gap:4%}
+}
+@media(max-width:1050px){
+  nav{display:none}
+  .where:not(:empty){display:inline-block;margin-left:6px;border-left:var(--line);padding-left:12px;color:var(--orange);font-size:.86rem}
+  .menu span{font-size:1rem}
+  .hero-end{bottom:65px}
+  .opening-actions{gap:15px}
+  .opening-actions .action{font-size:1rem}
+  .hero{min-height:clamp(670px,82svh,850px)}
+  .stock button{font-size:.8rem}
+  .spec h3{font-size:1.55rem}
+  .reel{grid-template-columns:100%;gap:24px}
+  .strip{display:flex;overflow-x:auto;scrollbar-color:#de9f57 #0003;scrollbar-width:thin;padding-block:4px 12px}
+  .strip button{flex:none;width:150px;aspect-ratio:16/9}
+  .strip button:focus-visible{outline-offset:-4px}
+}
+@media(max-width:880px){
+  .opening h1{max-width:60vw}
+  .opening-actions{flex-direction:column;align-items:start;gap:4px}
+  .opening{padding-bottom:115px}
+  .opening p{max-width:54vw;margin-block:22px}
+  .mode{margin-top:5px;width:50%}
+  .journal-end .pager{margin-left:0}
+  .index-content{display:block}
+  .index-preview{display:none}
+  .index-list a{min-height:clamp(60px,8.6svh,88px)}
+  .index-list img{display:block;width:75px;height:44px;object-fit:cover}
+  .index-list span{display:block;font:normal .92rem/1.1 Selawik;text-transform:none;color:#b9c1bb}
+  .manifest{display:block}
+  .roll{margin-top:20px}
+  .roster button{font-size:.86rem}
+  .bench{display:block}
+  .work-paper{margin:38px auto 0;padding:40px 7%}
+  .ingredients{grid-template-columns:repeat(2,1fr)}
+  .spec>img{max-width:100px}
+  .stock-nav{display:flex;justify-content:space-between;margin-bottom:8px}
+  [data-stock-back] svg{transform:rotate(180deg)}
+  .stock{display:flex;position:relative;overflow-x:auto;scrollbar-color:#de9f57 #0003;scrollbar-width:thin;padding-bottom:8px;scroll-behavior:smooth;scroll-snap-type:x proximity}
+  .stock button{flex:none;width:clamp(98px,25vw,120px);scroll-snap-align:center}
+  .stock button:focus-visible{outline-offset:-3px}
+  .phase-copy{width:63%}
+  .steps button{font-size:.9rem}
+  .packing{padding:18px;gap:2%}
+}
+@media(max-width:700px){
+  .bar{gap:11px}
+  .menu span{font-size:.85rem}
+  .where:not(:empty){display:none}
+  .menu svg{width:19px}
+  .hero{min-height:0;padding-top:clamp(210px,58vw,370px)}
+  .hero .scene{width:100%;height:clamp(335px,89vw,570px)}
+  .hero .scene img,.hero [data-loop]{object-position:62% center}
+  .hero:before{background:linear-gradient(transparent 25vw,#090e1080 57vw,var(--ink) max(86vw,328px))}
+  .opening{padding:0 0 16px}
+  .opening h1{max-width:min(100%,480px)}
+  .opening p{max-width:27em;margin-block:16px 21px}
+  .opening-actions{align-items:center}
+  .opening-actions .action{font-size:.92rem}
+  .try{font-size:.88rem}
+  .mode{width:100%;margin-top:4px}
+  .hero-end{position:relative;inset:auto;display:flex;align-items:center;flex-direction:column-reverse;gap:3px;margin-bottom:49px}
+  .takes{justify-items:center}
+  .takes .pager{gap:13px;width:100%;justify-content:space-between}
+  .takes .caption{display:block;font-size:.75rem;min-width:0;margin-right:auto}
+  .takes .count{display:none}
+  .thumbnails{margin-bottom:7px;gap:11px}
+  .thumbnails button{width:min(20.8vw,95px);aspect-ratio:1.62}
+  .go{font-size:.78rem}
+  .index-list{padding:5px 14px}
+  .index-list img{width:66px}
+  .index-list a{gap:11px}
+  .index-list span{display:none}
+  .journal-end{display:grid;grid-template-columns:auto auto;gap:14px}
+  .journal-end a{grid-column:span 2;text-align:center;padding:10px 0}
+  .journal-end .map-link{justify-content:end;font-size:.8rem;gap:6px}
+  .map-body{padding:18px}
+  .map-body p{font-size:.9rem}
+  .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .roster button{padding-block:11px;font-size:.77rem}
+  .roster button:last-child{grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:12px}
+  .roster button:last-child img{margin:0}
+  .roster img{width:31px;height:31px}
+  .duty{padding-top:18px;gap:14px}
+  .duty img{width:42px}
+  .duty h3{font-size:1.13rem}
+  .duty p{font-size:.96rem}
+  .filters button{padding-inline:10px;font-size:.8rem;height:40px}
+  .stock button{font-size:.78rem;min-height:94px;padding:8px 3px;overflow-wrap:anywhere;line-height:1.12}
+  .work-paper{margin-top:22px;padding-block:30px}
+  .filters{margin-bottom:8px}
+  .filters button[aria-pressed=true],#lab .picks button[aria-pressed=true]{clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%,0 5px)}
+  .stock img{max-width:54px}
+  .spec small,.ingredients span{font-size:.78rem}
+  .ingredients span{display:grid;grid-template-columns:auto 1fr}
+  .ingredients img{grid-row:span 2;width:32px;height:32px}
+  .recipe p{font-size:.93rem}
+  .bench-links{font-size:.86rem}
+  .bench-links button{gap:6px}
+  .bench-links img{width:19px}
+  #lab .picks{gap:0;justify-content:space-between}
+  #lab .picks button{font-size:.81rem;padding-inline:8px}
+  .studies article,.packing{display:block}
+  .studies article>div+div{margin-top:12px}
+  .packing>div+div{margin-top:30px}
+  .list-actions{padding:12px}
+  .list-actions button{font-size:.79rem}
+  .phase-views article{display:block;padding:0;min-height:0}
+  .phase-scene{position:relative;inset:auto;aspect-ratio:1.6}
+  .phase-scene:after{background:linear-gradient(transparent 55%,#0b0f10)}
+  .phase-copy{padding:0 6% 20px;width:auto;min-height:240px}
+  .phase-copy p{font-size:.94rem;min-height:6em}
+  .dial{top:0;left:2%;width:105px;background:radial-gradient(closest-side,#0b0f10ed 61%,#0b0f1000);font-size:.96rem;filter:drop-shadow(1px 3px 4px #000)}
+  .dial small{font-size:.69rem}
+  .forward{right:5%;bottom:22px;width:44px}
+  .steps button{font-size:clamp(.65rem,2.89vw,.9rem);letter-spacing:0;overflow-wrap:anywhere}
+  .steps button:first-child{font-size:0}
+  .steps button:first-child:after{top:2px}
+  .steps button:first-child small:after{display:block;margin-top:8px;content:"Avant";font:var(--display);font-size:clamp(.65rem,2.89vw,.9rem)}
+  :lang(en) .steps button:first-child small:after{content:"Set-up"}
+  .steps small{font-size:.78rem}
+  .steps button:first-child{gap:0}
+  #images .section-head{flex-wrap:wrap;gap:14px}
+  #images .pager{gap:13px}
+  .rushes h3{font-size:1.3rem}
+  .rushes .screen{font-size:.85rem;gap:5px;flex-shrink:0}
+  .rushes .screen svg{width:31px;height:31px}
+  .strip button{width:120px}
+  footer .motion{margin-left:0;font-size:.8rem}
+}
+@media(max-width:410px){
+  .menu span{font-size:.78rem}
+  .bar{gap:8px}
+  .bar .langs a{font-size:.79rem}
+  .bar .brand img{width:30px;height:30px}
+  .steam-nav{padding-left:6px;gap:4px}
+  .bench-links img,.map-link img{display:none}
+  .ingredients{grid-template-columns:1fr}
+  .ingredients span{display:flex}
+  .index-list img{width:52px}
+  .index-list strong{font-size:1.14rem}
+  .rushes figcaption{flex-wrap:wrap}
+  .finds img{width:42px}
+  #lab .picks button{font-size:.75rem;padding-inline:6px}
+}
+@media(max-width:345px){
+  .menu svg{display:none}
+  .steam-nav svg{width:1.1em}
+  .opening-actions .action{font-size:.84rem}
+}
+
+/* Motion always resolves to the same still layout. */
+@keyframes rise{from{opacity:0;transform:translateY(17px)}}
+@keyframes develop{from{opacity:.15;filter:brightness(.5)}}
+@keyframes insert{from{opacity:0;transform:translateY(-12px) rotate(1.75deg)}}
+@keyframes needle{from{rotate:-50deg}}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}22%{opacity:.8}54%{opacity:.28;transform:translate(39px,-45vh) rotate(75deg)}100%{opacity:0;transform:translate(-29px,-87vh) rotate(-82deg)}}
+@keyframes track{from{stroke-dashoffset:160}}
+@keyframes hint{50%{transform:translateY(5px)}}
+@keyframes slide{from{opacity:.22;clip-path:polygon(0 0,28% 0,10% 100%,0 100%)}to{opacity:1;clip-path:polygon(0 0,124% 0,100% 100%,0 100%)}}
+dialog[open],.studies:not([hidden]),.duty:not([hidden]),.recipe:not([hidden]),[data-zone]:not([hidden]),.result:not([hidden]),.arrived,.opening>*{animation:rise .52s cubic-bezier(.16,.76,.35,1) backwards}
+.opening p,.triptych article:nth-child(2) .arrived{animation-delay:.11s}
+.opening-actions,.triptych article:nth-child(3) .arrived{animation-delay:.19s}
+.opening .mode{animation-delay:.26s}
+.go span{animation:hint 2.2s ease-in-out infinite}
+.compass.arrived{animation:needle 1.1s cubic-bezier(.21,1.67,.51,1)}
+.trail.arrived path{animation:track 1.5s ease-out}
+.entry:not([hidden]){animation:insert .45s ease-out}
+.hero .scene:not([hidden]),.index-preview figure:not([hidden]),.rushes figure:not([hidden]),.encounter:not([hidden]),details[open] p{animation:develop .45s ease-out}
+.phase-views article:not([hidden]) .phase-scene{animation:slide .58s cubic-bezier(.14,.66,.23,1)}
+.phase-copy{animation:rise .4s ease-out}
+html.still,html.still *,html.still *:before,html.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+  html:not(.animate),html:not(.animate) *,html:not(.animate) *:before,html:not(.animate) *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style></head><body id="top"><svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="steamicon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="currentColor"></circle><g stroke="var(--logo,#151617)" fill="none"><path d="M1 17L11 21 21 11" stroke-width="4"></path><path d="M9 20L16 8 24 16 13 24Z" fill="var(--logo,#151617)"></path><circle cx="21" cy="11" r="5.6" fill="currentColor" stroke-width="2"></circle><circle cx="21" cy="11" r="3" fill="var(--logo,#151617)"></circle><circle cx="11" cy="21" r="4.3" stroke-width="1.7"></circle><path d="M1 17L11 21" stroke-width="4.2" stroke-linecap="round"></path></g></symbol><symbol id="play" viewBox="0 0 24 24"><path d="M5 2L22 12 5 22Z" fill="currentColor"></path></symbol><symbol id="arrow" viewBox="0 0 28 24"><path d="M2 12H25M16 3L25 12 16 21" stroke="currentColor" stroke-width="2.2" fill="none"></path></symbol><symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6" r="4"></circle><circle cx="3.5" cy="9" r="2.5"></circle><circle cx="20.5" cy="9" r="2.5"></circle><path d="M6 21V17a6 6 0 0112 0V21M0 19v-3a4 4 0 015-3L4 19M24 19v-3a4 4 0 00-5-3l1 6"></path></g></symbol></svg><a class="skip" href="#jeu">Aller au jeu</a><header><div class="bar"><a class="brand" href="#jeu" aria-label="Rovehold"><img src="../jeu/insigne.png" alt="" width="56" height="56"></a><button class="menu" aria-haspopup="dialog" aria-controls="index" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h22M1 12h15M1 18h19"></path></svg><span>Sommaire</span><small class="where" aria-hidden="true"></small></button><nav id="nav" aria-label="Accès rapides"><a href="#jeu">Le jeu</a><a href="#journal">Les lieux</a><a href="#bestiaire">Créatures</a><a href="#equipe">Équipage</a><a href="#atelier">Atelier</a><a href="#siege">Le siège</a><a href="#route">La route</a><a href="#images">En jeu</a></nav><div class="langs"><a data-language href="../fr/" aria-label="Français" lang="fr" aria-current="page">fr</a><a data-language href="../en/" aria-label="English" lang="en">en</a></div><a class="action steam-nav" href="#steam"><svg><use href="#steamicon"></use></svg>Steam <span>↘</span></a></div><div class="progress"></div></header><dialog id="index" aria-label="Sommaire"><div class="dialogtitle"><span>Rovehold <i>//</i> Sommaire</span><button data-close aria-label="Fermer">×</button></div><div class="index-content"><div class="index-list"><a href="#jeu" data-link="0"><img src="../jeu/j2courseA-986.jpg" alt="" loading="lazy"><small>01</small><strong>Le jeu</strong><span>Voir la bande-annonce</span><svg><use href="#arrow"></use></svg></a><a href="#journal" data-link="1"><img src="../jeu/j2boisA-595.jpg" alt="" loading="lazy"><small>02</small><strong>Les lieux</strong><span>Parcourir le journal et la carte</span><svg><use href="#arrow"></use></svg></a><a href="#bestiaire" data-link="2"><img src="../jeu/pins153-751.jpg" alt="" loading="lazy"><small>03</small><strong>Créatures</strong><span>Les reconnaître à l’oreille</span><svg><use href="#arrow"></use></svg></a><a href="#equipe" data-link="3"><img src="../jeu/j2boisA-294.jpg" alt="" loading="lazy"><small>04</small><strong>Équipage</strong><span>Découvrir les dix métiers</span><svg><use href="#arrow"></use></svg></a><a href="#atelier" data-link="4"><img src="../jeu/j2pieuxA-530.jpg" alt="" loading="lazy"><small>05</small><strong>Atelier</strong><span>Préparer sa liste de collecte</span><svg><use href="#arrow"></use></svg></a><a href="#siege" data-link="5"><img src="../jeu/j2masseA-200.jpg" alt="" loading="lazy"><small>06</small><strong>Le siège</strong><span>Tenir jusqu’au départ</span><svg><use href="#arrow"></use></svg></a><a href="#route" data-link="6"><img src="../jeu/pompe.webp" alt="" loading="lazy"><small>07</small><strong>La route</strong><span>Tenter un dernier détour</span><svg><use href="#arrow"></use></svg></a><a href="#images" data-link="7"><img src="../jeu/fr-15.jpg" alt="" loading="lazy"><small>08</small><strong>En jeu</strong><span>Explorer les scènes de jeu</span><svg><use href="#arrow"></use></svg></a><a href="#steam" data-link="8"><img src="../jeu/j2defenseA-137.jpg" alt="" loading="lazy"><small>09</small><strong>Steam</strong><span>Suivre la sortie sur PC</span><svg><use href="#arrow"></use></svg></a></div><div class="index-preview" aria-hidden="true"><figure><img src="../jeu/j2courseA-986.jpg" alt="" loading="lazy"><figcaption><small class="tag">01 / 09</small>Le jeu<em>Voir la bande-annonce</em></figcaption></figure><figure hidden><img src="../jeu/j2boisA-595.jpg" alt="" loading="lazy"><figcaption><small class="tag">02 / 09</small>Les lieux<em>Parcourir le journal et la carte</em></figcaption></figure><figure hidden><img src="../jeu/pins153-751.jpg" alt="" loading="lazy"><figcaption><small class="tag">03 / 09</small>Créatures<em>Les reconnaître à l’oreille</em></figcaption></figure><figure hidden><img src="../jeu/j2boisA-294.jpg" alt="" loading="lazy"><figcaption><small class="tag">04 / 09</small>Équipage<em>Découvrir les dix métiers</em></figcaption></figure><figure hidden><img src="../jeu/j2pieuxA-530.jpg" alt="" loading="lazy"><figcaption><small class="tag">05 / 09</small>Atelier<em>Préparer sa liste de collecte</em></figcaption></figure><figure hidden><img src="../jeu/j2masseA-200.jpg" alt="" loading="lazy"><figcaption><small class="tag">06 / 09</small>Le siège<em>Tenir jusqu’au départ</em></figcaption></figure><figure hidden><img src="../jeu/pompe.webp" alt="" loading="lazy"><figcaption><small class="tag">07 / 09</small>La route<em>Tenter un dernier détour</em></figcaption></figure><figure hidden><img src="../jeu/fr-15.jpg" alt="" loading="lazy"><figcaption><small class="tag">08 / 09</small>En jeu<em>Explorer les scènes de jeu</em></figcaption></figure><figure hidden><img src="../jeu/j2defenseA-137.jpg" alt="" loading="lazy"><figcaption><small class="tag">09 / 09</small>Steam<em>Suivre la sortie sur PC</em></figcaption></figure></div></div></dialog><main><section class="hero" id="jeu" aria-label="Rovehold" data-switch><div class="scene" data-panel><img src="../jeu/j2courseA-986.jpg" alt="La poursuite" fetchpriority="high"><video data-loop="../jeu/j2courseA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="scene" data-panel hidden><img src="../jeu/j2brumeA-220.jpg" alt="Le plein" fetchpriority="low"><video data-loop="../jeu/j2brumeA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="scene" data-panel hidden><img src="../jeu/j2boisA-294.jpg" alt="Sous les pins" fetchpriority="low"><video data-loop="../jeu/j2boisA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="scene" data-panel hidden><img src="../jeu/j2affutA-145.jpg" alt="À l’affût" fetchpriority="low"><video data-loop="../jeu/j2affutA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="ash" aria-hidden="true"><i style="left:7%;--lag:-0s;--speed:10s"></i><i style="left:44%;--lag:-14s;--speed:11s"></i><i style="left:81%;--lag:-11s;--speed:12s"></i><i style="left:18%;--lag:-8s;--speed:13s"></i><i style="left:55%;--lag:-5s;--speed:14s"></i><i style="left:92%;--lag:-2s;--speed:15s"></i><i style="left:29%;--lag:-16s;--speed:16s"></i><i style="left:66%;--lag:-13s;--speed:17s"></i><i style="left:3%;--lag:-10s;--speed:18s"></i><i style="left:40%;--lag:-7s;--speed:10s"></i><i style="left:77%;--lag:-4s;--speed:11s"></i><i style="left:14%;--lag:-1s;--speed:12s"></i><i style="left:51%;--lag:-15s;--speed:13s"></i><i style="left:88%;--lag:-12s;--speed:14s"></i><i style="left:25%;--lag:-9s;--speed:15s"></i><i style="left:62%;--lag:-6s;--speed:16s"></i><i style="left:99%;--lag:-3s;--speed:17s"></i><i style="left:36%;--lag:-0s;--speed:18s"></i><i style="left:73%;--lag:-14s;--speed:10s"></i><i style="left:10%;--lag:-11s;--speed:11s"></i><i style="left:47%;--lag:-8s;--speed:12s"></i><i style="left:84%;--lag:-5s;--speed:13s"></i><i style="left:21%;--lag:-2s;--speed:14s"></i><i style="left:58%;--lag:-16s;--speed:15s"></i></div><div class="wrap opening"><h1><img src="../jeu/marque_nuit.png" alt="Rovehold"><span>Chaque arrêt les rapproche</span></h1><p>Deux litres d’essence. Un sac presque vide. Et quelque chose qui vous suit entre les pins.</p><div class="opening-actions"><button class="action" data-film><svg><use href="#play"></use></svg>Voir la bande-annonce<small>01:39</small></button><a class="try" href="#route">Choisir ma route <svg><use href="#arrow"></use></svg></a></div><div class="mode"><svg><use href="#people"></use></svg>Survie et horreur en solo ou en coopération jusqu’à 4 joueurs</div></div><div class="hero-end wrap"><a href="#journal" class="go"><span>↓</span>Suivre la piste</a><div class="takes"><div class="thumbnails"><button data-pick aria-pressed="true" aria-label="La poursuite" title="La poursuite"><img src="../jeu/j2courseA-986.jpg" alt=""></button><button data-pick aria-pressed="false" aria-label="Le plein" title="Le plein"><img src="../jeu/j2brumeA-220.jpg" alt=""></button><button data-pick aria-pressed="false" aria-label="Sous les pins" title="Sous les pins"><img src="../jeu/j2boisA-294.jpg" alt=""></button><button data-pick aria-pressed="false" aria-label="À l’affût" title="À l’affût"><img src="../jeu/j2affutA-145.jpg" alt=""></button></div><div class="pager"><button class="motion" aria-pressed="false" aria-label="Réduire les animations" title="Réduire les animations"><span></span></button><span aria-live="polite" class="count"><b data-counter>01</b> / 04</span><span class="caption" data-label>La poursuite</span><span class="caption" data-label hidden>Le plein</span><span class="caption" data-label hidden>Sous les pins</span><span class="caption" data-label hidden>À l’affût</span><button data-prev aria-label="Scène précédente"><svg><use href="#arrow"></use></svg></button><button data-next aria-label="Scène suivante"><svg><use href="#arrow"></use></svg></button></div></div></div></section><section id="journal" class="journal paper" data-switch><div class="wrap"><div class="journal-head"><h2 class="stamp">Journal de route</h2><div class="places picks"><button data-pick aria-pressed="true">Scierie</button><button data-pick aria-pressed="false">Village</button><button data-pick aria-pressed="false">Camping</button><button data-pick aria-pressed="false">Tunnel</button></div></div><img src="../jeu/boussole.png" alt="" class="compass"><p class="journal-intro">Vous avez assez d’essence pour repartir. Un dernier détour ? Les trouvailles les plus rares sont aussi les plus loin du refuge.</p><svg class="trail" viewBox="0 0 900 390" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 150 Q140 210 245 142 T410 155 C460 170 475 210 432 260 S552 372 662 328 S827 393 937 295" fill="none" stroke="#993821" stroke-width="4" stroke-dasharray="11 4"></path><circle cx="662" cy="328" r="9" stroke="#923b21" fill="none" stroke-width="3"></circle><circle cx="662" cy="328" r="4" fill="#923b21"></circle></svg><div aria-live="polite"><article data-panel class="entry"><button class="photo" data-zoom aria-label="Agrandir la capture — La scierie du Grand‑Bois"><img class="shot" src="../jeu/frScie132-571.jpg" alt="La scierie du Grand‑Bois"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>La scierie du Grand‑Bois</span><b>↗</b></button><div class="notes"><small class="tag">Repérage 01 / 04</small><h3>La scierie du Grand‑Bois</h3><p>L’avertissement tient encore sur les planches de la façade. À l’intérieur, la lampe éclaire les machines une à une. Votre équipier monte sur la passerelle. Les pas que vous entendez viennent d’en bas.</p><em>Pas un bruit.</em></div></article><article data-panel class="entry" hidden><button class="photo" data-zoom aria-label="Agrandir la capture — Le village"><img class="shot" src="../jeu/j2boisA-595.jpg" alt="Le village"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>Le village</span><b>↗</b></button><div class="notes"><small class="tag">Repérage 02 / 04</small><h3>Le village</h3><p>La place est à découvert. De l’autre côté de la fontaine, l’épicerie donne sur la rue. Un détour par la grange vous laisserait le temps de souffler. Il vous coûterait les dernières minutes de jour.</p><em>On traverse à deux.</em></div></article><article data-panel class="entry" hidden><button class="photo" data-zoom aria-label="Agrandir la capture — Le camping du Grand Pin"><img class="shot" src="../jeu/j2boisA-2177.jpg" alt="Le camping du Grand Pin"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>Le camping du Grand Pin</span><b>↗</b></button><div class="notes"><small class="tag">Repérage 03 / 04</small><h3>Le camping du Grand Pin</h3><p>Des caravanes, des sanitaires, une grande tente. Le sentier fait le tour des emplacements à couvert. Vous cherchez de quoi remplir vos bidons. Quelque chose remue derrière la toile.</p><em>La toile bouge encore.</em></div></article><article data-panel class="entry" hidden><button class="photo" data-zoom aria-label="Agrandir la capture — Le tunnel"><img class="shot" src="../jeu/frGalerie171-671.jpg" alt="Le tunnel"><img class="frame" src="../jeu/tirage.png" alt=""><img class="tape" src="../jeu/ruban.png" alt=""><span>Le tunnel</span><b>↗</b></button><div class="notes"><small class="tag">Repérage 04 / 04</small><h3>Le tunnel</h3><p>La route et la galerie de service courent en parallèle. Au milieu, trois tronçons plongés dans le noir. Si vous tirez pour ouvrir le passage, le bruit risque de faire venir les autres.</p><em>Garder une sortie.</em></div></article></div><div class="journal-end"><div class="pager"><button data-prev aria-label="Lieu précédent"><svg><use href="#arrow"></use></svg></button><span class="count"><b data-counter>01</b> / 04</span><button data-next aria-label="Lieu suivant"><svg><use href="#arrow"></use></svg></button></div><button class="map-link" data-map><img src="../jeu/carte.svg" alt="">Explorer la carte ↗</button><a href="#bestiaire">Qui vous suit ? ↓</a></div></div></section><section id="bestiaire" class="bestiary"><div class="wrap section-head"><div><small class="tag">Les créatures</small><h2>Vous n’êtes pas seuls.</h2></div><p>Avant de les voir, vous les entendrez. Apprenez à reconnaître les trois présences qui rôdent dans les bois.</p></div><div class="triptych"><article><img src="../jeu/pins153-751.jpg" alt="Rôdeur"><div class="beast-text"><small class="tag"><img src="../jeu/vue.svg" alt="">La vue</small><h3>Rôdeur</h3><b>Il vous voit.</b><p>Il tourne la tête vers vous. Accroupissez-vous et passez derrière les arbres avant qu’il ne vous repère.</p><button class="listen" aria-label="Grognement du Rôdeur" aria-pressed="false"><span class="soundwave" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span>Écouter</span><span hidden>Arrêter</span></button><audio preload="none" src="../jeu/rodeur_presence0.wav"></audio></div></article><article><img src="../jeu/sens.webp" alt="Traqueur"><div class="beast-text"><small class="tag"><img src="../jeu/odorat.svg" alt="">L’odorat</small><h3>Traqueur</h3><b>Il suit votre odeur.</b><p>Un reniflement, puis un autre. Tant qu’il suit votre piste sans vous voir, cherchez de l’eau pour vous laver. S’il charge déjà, il est trop tard.</p><button class="listen" aria-label="Reniflement du Traqueur" aria-pressed="false"><span class="soundwave" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span>Écouter</span><span hidden>Arrêter</span></button><audio preload="none" src="../jeu/traqueur_flair0.wav"></audio></div></article><article><img src="../jeu/massif.webp" alt="Massif"><div class="beast-text"><small class="tag"><img src="../jeu/bruit.svg" alt="">L’ouïe</small><h3>Massif</h3><b>Il vous entend.</b><p>Un pas lourd dans le brouillard. Lancez une pierre loin de votre chemin. S’il atteint le refuge pendant la chauffe, il peut faire caler le moteur.</p><button class="listen" aria-label="Souffle du Massif" aria-pressed="false"><span class="soundwave" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span>Écouter</span><span hidden>Arrêter</span></button><audio preload="none" src="../jeu/massif_souffle0.wav"></audio></div></article></div><div class="challenge wrap"><div><small class="tag">À l’oreille</small><h3>Qui est là ?</h3></div><button class="screen" data-quiz><svg><use href="#play"></use></svg>Écouter à l’aveugle</button><div class="answers"><button disabled>Rôdeur</button><button disabled>Traqueur</button><button disabled>Massif</button><p role="status" data-correct="Bien vu !" data-missed="Tendez l’oreille."></p></div></div></section><section id="equipe"><div class="crew wrap"><div class="crew-film"><img src="../jeu/j2boisA-294.jpg" alt="Deux équipiers avancent entre les pins"><button class="screen" data-film data-time="65.85"><svg><use href="#play"></use></svg>Voir une relève <small>01:05</small></button></div><div class="crew-text"><small class="tag">De 1 à 4 joueurs</small><h2>On rentre ensemble.</h2><p>L’un porte le bidon. L’autre garde les mains libres. Partagez vos repères sur la carte et parlez à voix basse. Si vous vous éloignez, votre équipier ne vous entendra plus.</p><details><summary>Un refuge à défendre</summary><p>Fabriquez vos outils et aménagez le camp. Placez les barricades, les pièges et les projecteurs avant de réveiller le moteur. Il doit chauffer, et son bruit attire les créatures par vagues.</p></details><details><summary>Dix métiers à recruter</summary><p>Le garde patrouille près du refuge. L’infirmier utilise vos pansements pour soigner les blessés. Partir loin, c’est aussi choisir qui protégera les autres.</p></details><details><summary>Deux façons de voir le danger</summary><p>Jouez à la première personne ou passez à la caméra à l’épaule. Se baisser, couper sa lampe et garder ses balles pour le dernier recours peuvent suffire à passer sans combattre.</p></details><details><summary>À quoi servent les repères ?</summary><p>Marquez un gisement à vider, une créature à éviter ou le chemin du retour. Les autres joueurs retrouvent vos repères sur leur carte.</p></details><details><summary>Comment faire durer les réserves ?</summary><p>Prévoyez des vivres pour chaque membre du groupe à l’aube, le soir et à chaque trajet. Le cuisinier aide à faire durer les provisions.</p></details><details><summary>Peut-on gagner ?</summary><p>Chaque halte est plus dangereuse. Il n’y a pas de dernière destination. Jusqu’à quand allez-vous survivre ?</p></details><details><summary>Et si on tombe ?</summary><p>En solo, la mort est définitive. À plusieurs, le groupe peut survivre à la perte d’un joueur. Si tout le monde meurt ou si le refuge cède, l’expédition s’arrête. La prochaine aura une autre carte.</p></details></div></div><div class="manifest wrap" data-switch><div class="manifest-heading"><small class="tag">Les recrues</small><h3>Qui montera à bord ?</h3><p>Choisissez un métier pour découvrir ce que chacun apporte au groupe.</p><button class="screen" data-film data-time="41.4"><svg><use href="#play"></use></svg>Donner un ordre</button></div><div class="roll"><div class="roster"><button data-pick aria-pressed="false"><img src="../jeu/metier_0.svg" alt="">Garde</button><button data-pick aria-pressed="false"><img src="../jeu/metier_1.svg" alt="">Mécanicien</button><button data-pick aria-pressed="false"><img src="../jeu/metier_2.svg" alt="">Éclaireur</button><button data-pick aria-pressed="true"><img src="../jeu/metier_3.svg" alt="">Infirmier</button><button data-pick aria-pressed="false"><img src="../jeu/metier_4.svg" alt="">Récolteur</button><button data-pick aria-pressed="false"><img src="../jeu/metier_5.svg" alt="">Chercheur</button><button data-pick aria-pressed="false"><img src="../jeu/metier_6.svg" alt="">Tireur</button><button data-pick aria-pressed="false"><img src="../jeu/metier_7.svg" alt="">Cuisinier</button><button data-pick aria-pressed="false"><img src="../jeu/metier_8.svg" alt="">Artificier</button><button data-pick aria-pressed="false"><img src="../jeu/metier_9.svg" alt="">Radio</button></div><div aria-live="polite"><div class="duty" data-panel hidden><img src="../jeu/metier_0.svg" alt=""><div><h3>Garde <i>/</i> Patrouiller</h3><p>Patrouille et défend les abords.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_1.svg" alt=""><div><h3>Mécanicien <i>/</i> Réparer</h3><p>Répare le refuge avec vos pièces.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_2.svg" alt=""><div><h3>Éclaireur <i>/</i> Reconnaître</h3><p>Repère le contenu des lieux.</p></div></div><div class="duty" data-panel><img src="../jeu/metier_3.svg" alt=""><div><h3>Infirmier <i>/</i> Soigner</h3><p>Soigne avec vos pansements.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_4.svg" alt=""><div><h3>Récolteur <i>/</i> Récolter</h3><p>Vide les gisements et rapporte tout au coffre.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_5.svg" alt=""><div><h3>Chercheur <i>/</i> Étudier</h3><p>À bord, double la vitesse des recherches ou rédige des carnets.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_6.svg" alt=""><div><h3>Tireur <i>/</i> Couvrir</h3><p>Abat les créatures à 16 m. Moteur en marche, il monte sur le toit.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_7.svg" alt=""><div><h3>Cuisinier <i>/</i> Cuisiner</h3><p>Ménage les vivres et soutient le moral.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_8.svg" alt=""><div><h3>Artificier <i>/</i> Piéger</h3><p>Pose des pièges autour du refuge.</p></div></div><div class="duty" data-panel hidden><img src="../jeu/metier_9.svg" alt=""><div><h3>Radio <i>/</i> Écouter</h3><p>Capte les signaux et annonce les vagues.</p></div></div></div></div></div></section><section id="atelier" class="workshop" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">43 recettes</small><h2>Avant de repartir.</h2></div><p>Choisissez votre équipement. Ajoutez les objets à votre liste pour savoir quoi rapporter de la prochaine sortie.</p></div><div class="bench"><div class="catalog"><div class="filters picks"><button data-filter="jetable" aria-pressed="true">Sur le terrain</button><button data-filter="soin" aria-pressed="false">Soins</button><button data-filter="arme" aria-pressed="false">Armes</button><button data-filter="tenue" aria-pressed="false">Tenues</button><button data-filter="sac" aria-pressed="false">Sacs</button><button data-filter="accessoire" aria-pressed="false">Accessoires</button><button data-filter="matiere" aria-pressed="false">Munitions et pièces</button></div><div class="stock-nav pager"><button data-stock-back aria-label="Objet précédent"><svg><use href="#arrow"></use></svg></button><span class="count"><b data-slot></b> / <span data-size></span></span><button data-stock-next aria-label="Objet suivant"><svg><use href="#arrow"></use></svg></button></div><div class="stock"><button data-pick data-kind="soin" title="Pansement" aria-pressed="false" hidden><img src="../jeu/bandage.png" alt=""><span>Pansement</span></button><button data-pick data-kind="soin" title="Ration chaude" aria-pressed="false" hidden><img src="../jeu/ration.png" alt=""><span>Ration chaude</span></button><button data-pick data-kind="matiere" title="Carreaux" aria-pressed="false" hidden><img src="../jeu/carreau.png" alt=""><span>Carreaux</span></button><button data-pick data-kind="matiere" title="Balles" aria-pressed="false" hidden><img src="../jeu/balles.png" alt=""><span>Balles</span></button><button data-pick data-kind="matiere" title="Cartouches de chasse" aria-pressed="false" hidden><img src="../jeu/cartouches.png" alt=""><span>Cartouches de chasse</span></button><button data-pick data-kind="matiere" title="Balles de carabine" aria-pressed="false" hidden><img src="../jeu/balles_longues.png" alt=""><span>Balles de carabine</span></button><button data-pick data-kind="matiere" title="Pièces mécaniques" aria-pressed="false" hidden><img src="../jeu/pieces.png" alt=""><span>Pièces mécaniques</span></button><button data-pick data-kind="soin" title="Trousse de soins" aria-pressed="false" hidden><img src="../jeu/trousse.png" alt=""><span>Trousse de soins</span></button><button data-pick data-kind="soin" title="Stimulant" aria-pressed="false" hidden><img src="../jeu/stimulant.png" alt=""><span>Stimulant</span></button><button data-pick data-kind="jetable" title="Leurre sonore" aria-pressed="true"><img src="../jeu/leurre.png" alt=""><span>Leurre sonore</span></button><button data-pick data-kind="jetable" title="Fumigène" aria-pressed="false"><img src="../jeu/fumigene.png" alt=""><span>Fumigène</span></button><button data-pick data-kind="jetable" title="Fusée éclairante" aria-pressed="false"><img src="../jeu/fusee.png" alt=""><span>Fusée éclairante</span></button><button data-pick data-kind="jetable" title="Cocktail incendiaire" aria-pressed="false"><img src="../jeu/cocktail.png" alt=""><span>Cocktail incendiaire</span></button><button data-pick data-kind="jetable" title="Piège à mâchoires" aria-pressed="false"><img src="../jeu/piege.png" alt=""><span>Piège à mâchoires</span></button><button data-pick data-kind="jetable" title="Alarme à boîtes" aria-pressed="false"><img src="../jeu/alarme.png" alt=""><span>Alarme à boîtes</span></button><button data-pick data-kind="jetable" title="Lampe de chantier" aria-pressed="false"><img src="../jeu/lanterne.png" alt=""><span>Lampe de chantier</span></button><button data-pick data-kind="jetable" title="Popote" aria-pressed="false"><img src="../jeu/popote.png" alt=""><span>Popote</span></button><button data-pick data-kind="jetable" title="Bombe à gaz" aria-pressed="false"><img src="../jeu/bombe.png" alt=""><span>Bombe à gaz</span></button><button data-pick data-kind="jetable" title="Baril piégé" aria-pressed="false"><img src="../jeu/baril.png" alt=""><span>Baril piégé</span></button><button data-pick data-kind="matiere" title="Acier traité" aria-pressed="false" hidden><img src="../jeu/alliage.png" alt=""><span>Acier traité</span></button><button data-pick data-kind="arme" title="Hachette" aria-pressed="false" hidden><img src="../jeu/hachette.png" alt=""><span>Hachette</span></button><button data-pick data-kind="arme" title="Barre à mine" aria-pressed="false" hidden><img src="../jeu/barre.png" alt=""><span>Barre à mine</span></button><button data-pick data-kind="arme" title="Machette" aria-pressed="false" hidden><img src="../jeu/machette.png" alt=""><span>Machette</span></button><button data-pick data-kind="arme" title="Masse cloutée" aria-pressed="false" hidden><img src="../jeu/masse.png" alt=""><span>Masse cloutée</span></button><button data-pick data-kind="arme" title="Hache de pompier" aria-pressed="false" hidden><img src="../jeu/pompier.png" alt=""><span>Hache de pompier</span></button><button data-pick data-kind="arme" title="Masse d’acier" aria-pressed="false" hidden><img src="../jeu/abordage.png" alt=""><span>Masse d’acier</span></button><button data-pick data-kind="arme" title="Lame de Massif" aria-pressed="false" hidden><img src="../jeu/lame.png" alt=""><span>Lame de Massif</span></button><button data-pick data-kind="arme" title="Pistolet" aria-pressed="false" hidden><img src="../jeu/pistolet.png" alt=""><span>Pistolet</span></button><button data-pick data-kind="arme" title="Fusil à pompe" aria-pressed="false" hidden><img src="../jeu/fusil.png" alt=""><span>Fusil à pompe</span></button><button data-pick data-kind="arme" title="Carabine" aria-pressed="false" hidden><img src="../jeu/carabine.png" alt=""><span>Carabine</span></button><button data-pick data-kind="tenue" title="Veste doublée" aria-pressed="false" hidden><img src="../jeu/doublee.png" alt=""><span>Veste doublée</span></button><button data-pick data-kind="tenue" title="Tenue feutrée" aria-pressed="false" hidden><img src="../jeu/feutree.png" alt=""><span>Tenue feutrée</span></button><button data-pick data-kind="tenue" title="Tenue de camouflage" aria-pressed="false" hidden><img src="../jeu/camouflage.png" alt=""><span>Tenue de camouflage</span></button><button data-pick data-kind="tenue" title="Cuir renforcé" aria-pressed="false" hidden><img src="../jeu/cuir.png" alt=""><span>Cuir renforcé</span></button><button data-pick data-kind="tenue" title="Armure de corne" aria-pressed="false" hidden><img src="../jeu/plaques.png" alt=""><span>Armure de corne</span></button><button data-pick data-kind="sac" title="Sac à dos" aria-pressed="false" hidden><img src="../jeu/sac_dos.png" alt=""><span>Sac à dos</span></button><button data-pick data-kind="sac" title="Sac d’expédition" aria-pressed="false" hidden><img src="../jeu/sac_marche.png" alt=""><span>Sac d’expédition</span></button><button data-pick data-kind="sac" title="Harnais de portage" aria-pressed="false" hidden><img src="../jeu/harnais.png" alt=""><span>Harnais de portage</span></button><button data-pick data-kind="accessoire" title="Semelles feutrées" aria-pressed="false" hidden><img src="../jeu/semelles.png" alt=""><span>Semelles feutrées</span></button><button data-pick data-kind="accessoire" title="Gants lestés" aria-pressed="false" hidden><img src="../jeu/gants.png" alt=""><span>Gants lestés</span></button><button data-pick data-kind="accessoire" title="Brassard de secours" aria-pressed="false" hidden><img src="../jeu/brassard.png" alt=""><span>Brassard de secours</span></button><button data-pick data-kind="accessoire" title="Compas de marche" aria-pressed="false" hidden><img src="../jeu/compas.png" alt=""><span>Compas de marche</span></button><button data-pick data-kind="accessoire" title="Pied-de-biche" aria-pressed="false" hidden><img src="../jeu/pied.png" alt=""><span>Pied-de-biche</span></button></div></div><div class="work-paper" aria-live="polite"><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/bandage.png" alt=""><div><small>Sur place / 2 s </small><h3>Pansement</h3></div></div><p>Referme une plaie. Un tiers de la santé.</p><div class="ingredients"><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Tissu</span><span data-resource="herbes" data-qty="1"><img src="../jeu/herbes.png" alt=""><b>1 ×</b> Plantes médicinales</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/ration.png" alt=""><div><small>Cuisine / 3 s </small><h3>Ration chaude</h3></div></div><p>Un peu de santé, toute l’endurance.</p><div class="ingredients"><span data-resource="vivres" data-qty="2"><img src="../jeu/vivres.png" alt=""><b>2 ×</b> Vivres</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/carreau.png" alt=""><div><small>Sur place / 2,6 s </small><h3>6 × Carreaux</h3></div></div><p>Pour les arbalètes des ouvertures, une fois l’armurerie montée.</p><div class="ingredients"><span data-resource="bois" data-qty="1"><img src="../jeu/bois.png" alt=""><b>1 ×</b> Bois</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/balles.png" alt=""><div><small>Établi / 3 s </small><h3>4 × Balles</h3></div></div><p>Du neuf millimètres, pour le pistolet.</p><div class="ingredients"><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Ferraille</span></div><button class="prereq" data-study="Incendiaires">Recherche requise / Incendiaires ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/cartouches.png" alt=""><div><small>Établi / 3 s </small><h3>3 × Cartouches de chasse</h3></div></div><p>Neuf gros plombs chacune, pour le fusil à pompe.</p><div class="ingredients"><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Ferraille</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Tissu</span></div><button class="prereq" data-study="Incendiaires">Recherche requise / Incendiaires ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/balles_longues.png" alt=""><div><small>Établi / 3,5 s  / Atelier 1</small><h3>5 × Balles de carabine</h3></div></div><p>Longues et rapides, pour la carabine. Elles portent loin.</p><div class="ingredients"><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Ferraille</span></div><button class="prereq" data-study="Incendiaires">Recherche requise / Incendiaires ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pieces.png" alt=""><div><small>Établi / 3 s </small><h3>Pièces mécaniques</h3></div></div><p>Pour réparer et équiper le refuge.</p><div class="ingredients"><span data-resource="ferraille" data-qty="3"><img src="../jeu/ferraille.png" alt=""><b>3 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/trousse.png" alt=""><div><small>Établi / 3,5 s </small><h3>Trousse de soins</h3></div></div><p>Soigne presque tout.</p><div class="ingredients"><span data-resource="tissu" data-qty="2"><img src="../jeu/tissu.png" alt=""><b>2 ×</b> Tissu</span><span data-resource="herbes" data-qty="2"><img src="../jeu/herbes.png" alt=""><b>2 ×</b> Plantes médicinales</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span></div><button class="prereq" data-study="Secourisme">Recherche requise / Secourisme ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/stimulant.png" alt=""><div><small>Laboratoire / 4 s </small><h3>2 × Stimulants</h3></div></div><p>Vingt secondes d’endurance sans limite.</p><div class="ingredients"><span data-resource="glande" data-qty="1"><img src="../jeu/glande.png" alt=""><b>1 ×</b> Glande de Traqueur</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span><span data-resource="herbes" data-qty="2"><img src="../jeu/herbes.png" alt=""><b>2 ×</b> Plantes médicinales</span></div><button class="prereq" data-study="Pharmacie">Recherche requise / Pharmacie ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel><div class="spec"><img src="../jeu/leurre.png" alt=""><div><small>Établi / 3 s </small><h3>Leurre sonore</h3></div></div><p>Quatorze secondes de bruit, loin de vous.</p><div class="ingredients"><span data-resource="composants" data-qty="1"><img src="../jeu/composants.png" alt=""><b>1 ×</b> Composant</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Ferraille</span></div><button class="prereq" data-study="Appâts">Recherche requise / Appâts ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/fumigene.png" alt=""><div><small>Établi / 3 s </small><h3>2 × Fumigènes</h3></div></div><p>Un écran de fumée pour disparaître.</p><div class="ingredients"><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Tissu</span></div><button class="prereq" data-study="Appâts">Recherche requise / Appâts ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/fusee.png" alt=""><div><small>Établi / 2,5 s </small><h3>Fusée éclairante</h3></div></div><p>Éclaire les alentours pendant 20 secondes.</p><div class="ingredients"><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span><span data-resource="ferraille" data-qty="1"><img src="../jeu/ferraille.png" alt=""><b>1 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/cocktail.png" alt=""><div><small>Établi / 2,5 s </small><h3>Cocktail incendiaire</h3></div></div><p>Une nappe de feu pendant neuf secondes.</p><div class="ingredients"><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Tissu</span></div><button class="prereq" data-study="Incendiaires">Recherche requise / Incendiaires ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/piege.png" alt=""><div><small>Établi / 4 s </small><h3>Piège à mâchoires</h3></div></div><p>Retient et blesse la première créature.</p><div class="ingredients"><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Ferraille</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Pièce mécanique</span></div><button class="prereq" data-study="Piégeage">Recherche requise / Piégeage ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/alarme.png" alt=""><div><small>Sur place / 2,6 s </small><h3>2 × Alarmes à boîtes</h3></div></div><p>Un fil et des conserves. Sonne pour toute l’équipe.</p><div class="ingredients"><span data-resource="cable" data-qty="1"><img src="../jeu/cable.png" alt=""><b>1 ×</b> Câble</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/lanterne.png" alt=""><div><small>Établi / 3,5 s </small><h3>Lampe de chantier</h3></div></div><p>Éclaire neuf mètres pendant quatre minutes.</p><div class="ingredients"><span data-resource="cable" data-qty="1"><img src="../jeu/cable.png" alt=""><b>1 ×</b> Câble</span><span data-resource="composants" data-qty="1"><img src="../jeu/composants.png" alt=""><b>1 ×</b> Composant</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/popote.png" alt=""><div><small>Sur place / 3,2 s </small><h3>Popote</h3></div></div><p>Un repas chaud pour ceux qui s’approchent. L’odeur porte.</p><div class="ingredients"><span data-resource="vivres" data-qty="4"><img src="../jeu/vivres.png" alt=""><b>4 ×</b> Vivres</span><span data-resource="herbes" data-qty="1"><img src="../jeu/herbes.png" alt=""><b>1 ×</b> Plantes médicinales</span><span data-resource="gaz" data-qty="1"><img src="../jeu/gaz.png" alt=""><b>1 ×</b> Cartouche de gaz</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/bombe.png" alt=""><div><small>Établi / 4 s </small><h3>Bombe à gaz</h3></div></div><p>Souffle tout à quatre mètres, vous compris.</p><div class="ingredients"><span data-resource="gaz" data-qty="2"><img src="../jeu/gaz.png" alt=""><b>2 ×</b> Cartouche de gaz</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Ferraille</span><span data-resource="tissu" data-qty="1"><img src="../jeu/tissu.png" alt=""><b>1 ×</b> Tissu</span></div><button class="prereq" data-study="Incendiaires">Recherche requise / Incendiaires ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/baril.png" alt=""><div><small>Établi / 4,5 s </small><h3>Baril piégé</h3></div></div><p>Un tir dessus le fait exploser.</p><div class="ingredients"><span data-resource="gaz" data-qty="2"><img src="../jeu/gaz.png" alt=""><b>2 ×</b> Cartouche de gaz</span><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Ferraille</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span></div><button class="prereq" data-study="Incendiaires">Recherche requise / Incendiaires ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/alliage.png" alt=""><div><small>Établi / 5 s  / Atelier 2</small><h3>Acier traité</h3></div></div><p>Un métal léger que rien ne tord.</p><div class="ingredients"><span data-resource="ferraille" data-qty="6"><img src="../jeu/ferraille.png" alt=""><b>6 ×</b> Ferraille</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span></div><button class="prereq" data-study="Alliages">Recherche requise / Alliages ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/hachette.png" alt=""><div><small>Établi / 4,5 s </small><h3>Hachette</h3></div></div><p>Deux frappes lourdes sur une cible.</p><div class="ingredients"><span data-resource="bois" data-qty="2"><img src="../jeu/bois.png" alt=""><b>2 ×</b> Bois</span><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/barre.png" alt=""><div><small>Établi / 5 s </small><h3>Barre à mine</h3></div></div><p>Longue et lourde, elle tient à distance.</p><div class="ingredients"><span data-resource="ferraille" data-qty="8"><img src="../jeu/ferraille.png" alt=""><b>8 ×</b> Ferraille</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Pièce mécanique</span></div><button class="prereq" data-study="Armes lourdes">Recherche requise / Armes lourdes ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/machette.png" alt=""><div><small>Établi / 5 s </small><h3>Machette</h3></div></div><p>Des coups rapides qui fatiguent peu.</p><div class="ingredients"><span data-resource="ferraille" data-qty="6"><img src="../jeu/ferraille.png" alt=""><b>6 ×</b> Ferraille</span><span data-resource="tissu" data-qty="2"><img src="../jeu/tissu.png" alt=""><b>2 ×</b> Tissu</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Pièce mécanique</span></div><button class="prereq" data-study="Affûtage">Recherche requise / Affûtage ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/masse.png" alt=""><div><small>Établi / 6 s  / Atelier 1</small><h3>Masse cloutée</h3></div></div><p>Renverse ce qu’elle ne tue pas.</p><div class="ingredients"><span data-resource="bois" data-qty="4"><img src="../jeu/bois.png" alt=""><b>4 ×</b> Bois</span><span data-resource="ferraille" data-qty="10"><img src="../jeu/ferraille.png" alt=""><b>10 ×</b> Ferraille</span><span data-resource="pieces" data-qty="3"><img src="../jeu/pieces.png" alt=""><b>3 ×</b> Pièces mécaniques</span></div><button class="prereq" data-study="Armes lourdes">Recherche requise / Armes lourdes ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pompier.png" alt=""><div><small>Établi / 6 s  / Atelier 1</small><h3>Hache de pompier</h3></div></div><p>Un seul coup suffit souvent.</p><div class="ingredients"><span data-resource="bois" data-qty="4"><img src="../jeu/bois.png" alt=""><b>4 ×</b> Bois</span><span data-resource="ferraille" data-qty="10"><img src="../jeu/ferraille.png" alt=""><b>10 ×</b> Ferraille</span><span data-resource="composants" data-qty="2"><img src="../jeu/composants.png" alt=""><b>2 ×</b> Composants</span></div><button class="prereq" data-study="Affûtage">Recherche requise / Affûtage ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/abordage.png" alt=""><div><small>Établi / 7 s  / Atelier 2</small><h3>Masse d’acier</h3></div></div><p>Brise les plaques des Massifs.</p><div class="ingredients"><span data-resource="alliage" data-qty="5"><img src="../jeu/alliage.png" alt=""><b>5 ×</b> Acier traité</span><span data-resource="pieces" data-qty="4"><img src="../jeu/pieces.png" alt=""><b>4 ×</b> Pièces mécaniques</span><span data-resource="plaque" data-qty="1"><img src="../jeu/plaque.png" alt=""><b>1 ×</b> Plaque de Massif</span></div><button class="prereq" data-study="Alliages">Recherche requise / Alliages ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/lame.png" alt=""><div><small>Établi / 7 s  / Atelier 2</small><h3>Lame de Massif</h3></div></div><p>Taillée dans la corne. Rien n’y résiste.</p><div class="ingredients"><span data-resource="plaque" data-qty="4"><img src="../jeu/plaque.png" alt=""><b>4 ×</b> Plaque de Massif</span><span data-resource="alliage" data-qty="3"><img src="../jeu/alliage.png" alt=""><b>3 ×</b> Acier traité</span><span data-resource="glande" data-qty="2"><img src="../jeu/glande.png" alt=""><b>2 ×</b> Glande de Traqueur</span></div><button class="prereq" data-study="Anatomie">Recherche requise / Anatomie ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pistolet.png" alt=""><div><small>Établi / 5,5 s </small><h3>Pistolet</h3></div></div><p>Huit balles. Chaque tir s’entend de très loin.</p><div class="ingredients"><span data-resource="grippe" data-qty="1"><img src="../jeu/grippe.png" alt=""><b>1 ×</b> Pistolet grippé</span><span data-resource="pieces" data-qty="2"><img src="../jeu/pieces.png" alt=""><b>2 ×</b> Pièces mécaniques</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/fusil.png" alt=""><div><small>Établi / 6,5 s </small><h3>Fusil à pompe</h3></div></div><p>Redoutable de près, sans effet de loin. On le garnit cartouche par cartouche.</p><div class="ingredients"><span data-resource="fusil_grippe" data-qty="1"><img src="../jeu/fusil_grippe.png" alt=""><b>1 ×</b> Fusil grippé</span><span data-resource="pieces" data-qty="3"><img src="../jeu/pieces.png" alt=""><b>3 ×</b> Pièces mécaniques</span><span data-resource="bois" data-qty="2"><img src="../jeu/bois.png" alt=""><b>2 ×</b> Bois</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/carabine.png" alt=""><div><small>Établi / 7 s  / Atelier 1</small><h3>Carabine</h3></div></div><p>Précise et puissante, même à trente mètres.</p><div class="ingredients"><span data-resource="carabine_grippee" data-qty="1"><img src="../jeu/carabine_grippee.png" alt=""><b>1 ×</b> Carabine grippée</span><span data-resource="pieces" data-qty="4"><img src="../jeu/pieces.png" alt=""><b>4 ×</b> Pièces mécaniques</span><span data-resource="bois" data-qty="2"><img src="../jeu/bois.png" alt=""><b>2 ×</b> Bois</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/doublee.png" alt=""><div><small>Établi / 4 s </small><h3>Veste doublée</h3></div></div><p>Réduit les dégâts reçus de 12 %.</p><div class="ingredients"><span data-resource="tissu" data-qty="6"><img src="../jeu/tissu.png" alt=""><b>6 ×</b> Tissu</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/feutree.png" alt=""><div><small>Établi / 5 s </small><h3>Tenue feutrée</h3></div></div><p>Vos pas portent un tiers moins loin.</p><div class="ingredients"><span data-resource="tissu" data-qty="10"><img src="../jeu/tissu.png" alt=""><b>10 ×</b> Tissu</span><span data-resource="produits" data-qty="1"><img src="../jeu/produits.png" alt=""><b>1 ×</b> Produit chimique</span></div><button class="prereq" data-study="Discrétion">Recherche requise / Discrétion ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/camouflage.png" alt=""><div><small>Établi / 5 s </small><h3>Tenue de camouflage</h3></div></div><p>On vous voit d’un quart moins loin.</p><div class="ingredients"><span data-resource="tissu" data-qty="8"><img src="../jeu/tissu.png" alt=""><b>8 ×</b> Tissu</span><span data-resource="herbes" data-qty="6"><img src="../jeu/herbes.png" alt=""><b>6 ×</b> Plantes médicinales</span></div><button class="prereq" data-study="Discrétion">Recherche requise / Discrétion ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/cuir.png" alt=""><div><small>Établi / 5,5 s  / Atelier 1</small><h3>Cuir renforcé</h3></div></div><p>Réduit les dégâts reçus de 22 %.</p><div class="ingredients"><span data-resource="tissu" data-qty="10"><img src="../jeu/tissu.png" alt=""><b>10 ×</b> Tissu</span><span data-resource="ferraille" data-qty="4"><img src="../jeu/ferraille.png" alt=""><b>4 ×</b> Ferraille</span><span data-resource="glande" data-qty="1"><img src="../jeu/glande.png" alt=""><b>1 ×</b> Glande de Traqueur</span></div><button class="prereq" data-study="Charpente">Recherche requise / Charpente ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/plaques.png" alt=""><div><small>Établi / 7 s  / Atelier 2</small><h3>Armure de corne</h3></div></div><p>Réduit les dégâts reçus de 36 %.</p><div class="ingredients"><span data-resource="plaque" data-qty="4"><img src="../jeu/plaque.png" alt=""><b>4 ×</b> Plaque de Massif</span><span data-resource="tissu" data-qty="8"><img src="../jeu/tissu.png" alt=""><b>8 ×</b> Tissu</span><span data-resource="alliage" data-qty="2"><img src="../jeu/alliage.png" alt=""><b>2 ×</b> Acier traité</span></div><button class="prereq" data-study="Anatomie">Recherche requise / Anatomie ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/sac_dos.png" alt=""><div><small>Établi / 4,5 s </small><h3>Sac à dos</h3></div></div><p>Douze emplacements.</p><div class="ingredients"><span data-resource="tissu" data-qty="8"><img src="../jeu/tissu.png" alt=""><b>8 ×</b> Tissu</span><span data-resource="ferraille" data-qty="2"><img src="../jeu/ferraille.png" alt=""><b>2 ×</b> Ferraille</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/sac_marche.png" alt=""><div><small>Établi / 5,5 s  / Atelier 1</small><h3>Sac d’expédition</h3></div></div><p>Seize emplacements.</p><div class="ingredients"><span data-resource="tissu" data-qty="14"><img src="../jeu/tissu.png" alt=""><b>14 ×</b> Tissu</span><span data-resource="pieces" data-qty="3"><img src="../jeu/pieces.png" alt=""><b>3 ×</b> Pièces mécaniques</span><span data-resource="composants" data-qty="1"><img src="../jeu/composants.png" alt=""><b>1 ×</b> Composant</span></div><button class="prereq" data-study="Portage">Recherche requise / Portage ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/harnais.png" alt=""><div><small>Établi / 6,5 s  / Atelier 2</small><h3>Harnais de portage</h3></div></div><p>Vingt emplacements.</p><div class="ingredients"><span data-resource="tissu" data-qty="16"><img src="../jeu/tissu.png" alt=""><b>16 ×</b> Tissu</span><span data-resource="alliage" data-qty="3"><img src="../jeu/alliage.png" alt=""><b>3 ×</b> Acier traité</span><span data-resource="composants" data-qty="2"><img src="../jeu/composants.png" alt=""><b>2 ×</b> Composants</span></div><button class="prereq" data-study="Portage">Recherche requise / Portage ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/semelles.png" alt=""><div><small>Établi / 3,5 s </small><h3>Semelles feutrées</h3></div></div><p>Le bruit des pas baisse de 25 %.</p><div class="ingredients"><span data-resource="tissu" data-qty="5"><img src="../jeu/tissu.png" alt=""><b>5 ×</b> Tissu</span><span data-resource="herbes" data-qty="1"><img src="../jeu/herbes.png" alt=""><b>1 ×</b> Plantes médicinales</span></div><button class="prereq" data-study="Discrétion">Recherche requise / Discrétion ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/gants.png" alt=""><div><small>Établi / 3,5 s </small><h3>Gants lestés</h3></div></div><p>Coups 15 % plus forts, à mains nues 30 %.</p><div class="ingredients"><span data-resource="tissu" data-qty="3"><img src="../jeu/tissu.png" alt=""><b>3 ×</b> Tissu</span><span data-resource="ferraille" data-qty="5"><img src="../jeu/ferraille.png" alt=""><b>5 ×</b> Ferraille</span></div><button class="prereq" data-study="Armes lourdes">Recherche requise / Armes lourdes ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/brassard.png" alt=""><div><small>Établi / 3,5 s </small><h3>Brassard de secours</h3></div></div><p>Les soins vont une fois et demie plus vite.</p><div class="ingredients"><span data-resource="tissu" data-qty="4"><img src="../jeu/tissu.png" alt=""><b>4 ×</b> Tissu</span><span data-resource="produits" data-qty="2"><img src="../jeu/produits.png" alt=""><b>2 ×</b> Produits chimiques</span></div><button class="prereq" data-study="Secourisme">Recherche requise / Secourisme ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/compas.png" alt=""><div><small>Établi / 4,5 s  / Atelier 1</small><h3>Compas de marche</h3></div></div><p>Indique le butin et les gisements proches.</p><div class="ingredients"><span data-resource="composants" data-qty="3"><img src="../jeu/composants.png" alt=""><b>3 ×</b> Composants</span><span data-resource="pieces" data-qty="2"><img src="../jeu/pieces.png" alt=""><b>2 ×</b> Pièces mécaniques</span></div><button class="prereq" data-study="Pistage">Recherche requise / Pistage ↗</button><button class="action add" data-add>＋ Ajouter à ma liste</button></article><article class="recipe" data-panel hidden><div class="spec"><img src="../jeu/pied.png" alt=""><div><small>Établi / 4 s </small><h3>Pied-de-biche</h3></div></div><p>Meubles, malles et épaves cèdent un tiers plus vite.</p><div class="ingredients"><span data-resource="ferraille" data-qty="6"><img src="../jeu/ferraille.png" alt=""><b>6 ×</b> Ferraille</span><span data-resource="pieces" data-qty="1"><img src="../jeu/pieces.png" alt=""><b>1 ×</b> Pièce mécanique</span></div><button class="action add" data-add>＋ Ajouter à ma liste</button></article></div></div><div class="bench-links"><button data-lab><img src="../jeu/labo.svg" alt="">Recherches <span>↗</span></button><button data-list><img src="../jeu/sac.svg" alt="">Liste de collecte <b class="total" aria-live="polite">0</b> ↗</button></div></div></section><dialog id="shopping" aria-label="Liste de collecte"><div class="dialogtitle"><span>Rovehold <i>//</i> Liste de collecte</span><button data-close aria-label="Fermer">×</button></div><p class="empty">Ajoutez un objet depuis l’atelier pour calculer les ressources à collecter.</p><div class="packing" hidden><div><h3>À fabriquer</h3><div data-line hidden><img src="../jeu/bandage.png" alt=""><span>Pansement</span><button data-minus aria-label="Retirer un lot de Pansement">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Pansement">+</button></div><div data-line hidden><img src="../jeu/ration.png" alt=""><span>Ration chaude</span><button data-minus aria-label="Retirer un lot de Ration chaude">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Ration chaude">+</button></div><div data-line hidden><img src="../jeu/carreau.png" alt=""><span>Carreaux</span><button data-minus aria-label="Retirer un lot de Carreaux">−</button><output data-batch="6">0</output><button data-plus aria-label="Ajouter un lot de Carreaux">+</button></div><div data-line hidden><img src="../jeu/balles.png" alt=""><span>Balles</span><button data-minus aria-label="Retirer un lot de Balles">−</button><output data-batch="4">0</output><button data-plus aria-label="Ajouter un lot de Balles">+</button></div><div data-line hidden><img src="../jeu/cartouches.png" alt=""><span>Cartouches de chasse</span><button data-minus aria-label="Retirer un lot de Cartouches de chasse">−</button><output data-batch="3">0</output><button data-plus aria-label="Ajouter un lot de Cartouches de chasse">+</button></div><div data-line hidden><img src="../jeu/balles_longues.png" alt=""><span>Balles de carabine</span><button data-minus aria-label="Retirer un lot de Balles de carabine">−</button><output data-batch="5">0</output><button data-plus aria-label="Ajouter un lot de Balles de carabine">+</button></div><div data-line hidden><img src="../jeu/pieces.png" alt=""><span>Pièces mécaniques</span><button data-minus aria-label="Retirer un lot de Pièces mécaniques">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Pièces mécaniques">+</button></div><div data-line hidden><img src="../jeu/trousse.png" alt=""><span>Trousse de soins</span><button data-minus aria-label="Retirer un lot de Trousse de soins">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Trousse de soins">+</button></div><div data-line hidden><img src="../jeu/stimulant.png" alt=""><span>Stimulant</span><button data-minus aria-label="Retirer un lot de Stimulant">−</button><output data-batch="2">0</output><button data-plus aria-label="Ajouter un lot de Stimulant">+</button></div><div data-line hidden><img src="../jeu/leurre.png" alt=""><span>Leurre sonore</span><button data-minus aria-label="Retirer un lot de Leurre sonore">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Leurre sonore">+</button></div><div data-line hidden><img src="../jeu/fumigene.png" alt=""><span>Fumigène</span><button data-minus aria-label="Retirer un lot de Fumigène">−</button><output data-batch="2">0</output><button data-plus aria-label="Ajouter un lot de Fumigène">+</button></div><div data-line hidden><img src="../jeu/fusee.png" alt=""><span>Fusée éclairante</span><button data-minus aria-label="Retirer un lot de Fusée éclairante">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Fusée éclairante">+</button></div><div data-line hidden><img src="../jeu/cocktail.png" alt=""><span>Cocktail incendiaire</span><button data-minus aria-label="Retirer un lot de Cocktail incendiaire">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Cocktail incendiaire">+</button></div><div data-line hidden><img src="../jeu/piege.png" alt=""><span>Piège à mâchoires</span><button data-minus aria-label="Retirer un lot de Piège à mâchoires">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Piège à mâchoires">+</button></div><div data-line hidden><img src="../jeu/alarme.png" alt=""><span>Alarme à boîtes</span><button data-minus aria-label="Retirer un lot de Alarme à boîtes">−</button><output data-batch="2">0</output><button data-plus aria-label="Ajouter un lot de Alarme à boîtes">+</button></div><div data-line hidden><img src="../jeu/lanterne.png" alt=""><span>Lampe de chantier</span><button data-minus aria-label="Retirer un lot de Lampe de chantier">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Lampe de chantier">+</button></div><div data-line hidden><img src="../jeu/popote.png" alt=""><span>Popote</span><button data-minus aria-label="Retirer un lot de Popote">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Popote">+</button></div><div data-line hidden><img src="../jeu/bombe.png" alt=""><span>Bombe à gaz</span><button data-minus aria-label="Retirer un lot de Bombe à gaz">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Bombe à gaz">+</button></div><div data-line hidden><img src="../jeu/baril.png" alt=""><span>Baril piégé</span><button data-minus aria-label="Retirer un lot de Baril piégé">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Baril piégé">+</button></div><div data-line hidden><img src="../jeu/alliage.png" alt=""><span>Acier traité</span><button data-minus aria-label="Retirer un lot de Acier traité">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Acier traité">+</button></div><div data-line hidden><img src="../jeu/hachette.png" alt=""><span>Hachette</span><button data-minus aria-label="Retirer un lot de Hachette">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Hachette">+</button></div><div data-line hidden><img src="../jeu/barre.png" alt=""><span>Barre à mine</span><button data-minus aria-label="Retirer un lot de Barre à mine">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Barre à mine">+</button></div><div data-line hidden><img src="../jeu/machette.png" alt=""><span>Machette</span><button data-minus aria-label="Retirer un lot de Machette">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Machette">+</button></div><div data-line hidden><img src="../jeu/masse.png" alt=""><span>Masse cloutée</span><button data-minus aria-label="Retirer un lot de Masse cloutée">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Masse cloutée">+</button></div><div data-line hidden><img src="../jeu/pompier.png" alt=""><span>Hache de pompier</span><button data-minus aria-label="Retirer un lot de Hache de pompier">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Hache de pompier">+</button></div><div data-line hidden><img src="../jeu/abordage.png" alt=""><span>Masse d’acier</span><button data-minus aria-label="Retirer un lot de Masse d’acier">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Masse d’acier">+</button></div><div data-line hidden><img src="../jeu/lame.png" alt=""><span>Lame de Massif</span><button data-minus aria-label="Retirer un lot de Lame de Massif">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Lame de Massif">+</button></div><div data-line hidden><img src="../jeu/pistolet.png" alt=""><span>Pistolet</span><button data-minus aria-label="Retirer un lot de Pistolet">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Pistolet">+</button></div><div data-line hidden><img src="../jeu/fusil.png" alt=""><span>Fusil à pompe</span><button data-minus aria-label="Retirer un lot de Fusil à pompe">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Fusil à pompe">+</button></div><div data-line hidden><img src="../jeu/carabine.png" alt=""><span>Carabine</span><button data-minus aria-label="Retirer un lot de Carabine">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Carabine">+</button></div><div data-line hidden><img src="../jeu/doublee.png" alt=""><span>Veste doublée</span><button data-minus aria-label="Retirer un lot de Veste doublée">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Veste doublée">+</button></div><div data-line hidden><img src="../jeu/feutree.png" alt=""><span>Tenue feutrée</span><button data-minus aria-label="Retirer un lot de Tenue feutrée">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Tenue feutrée">+</button></div><div data-line hidden><img src="../jeu/camouflage.png" alt=""><span>Tenue de camouflage</span><button data-minus aria-label="Retirer un lot de Tenue de camouflage">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Tenue de camouflage">+</button></div><div data-line hidden><img src="../jeu/cuir.png" alt=""><span>Cuir renforcé</span><button data-minus aria-label="Retirer un lot de Cuir renforcé">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Cuir renforcé">+</button></div><div data-line hidden><img src="../jeu/plaques.png" alt=""><span>Armure de corne</span><button data-minus aria-label="Retirer un lot de Armure de corne">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Armure de corne">+</button></div><div data-line hidden><img src="../jeu/sac_dos.png" alt=""><span>Sac à dos</span><button data-minus aria-label="Retirer un lot de Sac à dos">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Sac à dos">+</button></div><div data-line hidden><img src="../jeu/sac_marche.png" alt=""><span>Sac d’expédition</span><button data-minus aria-label="Retirer un lot de Sac d’expédition">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Sac d’expédition">+</button></div><div data-line hidden><img src="../jeu/harnais.png" alt=""><span>Harnais de portage</span><button data-minus aria-label="Retirer un lot de Harnais de portage">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Harnais de portage">+</button></div><div data-line hidden><img src="../jeu/semelles.png" alt=""><span>Semelles feutrées</span><button data-minus aria-label="Retirer un lot de Semelles feutrées">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Semelles feutrées">+</button></div><div data-line hidden><img src="../jeu/gants.png" alt=""><span>Gants lestés</span><button data-minus aria-label="Retirer un lot de Gants lestés">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Gants lestés">+</button></div><div data-line hidden><img src="../jeu/brassard.png" alt=""><span>Brassard de secours</span><button data-minus aria-label="Retirer un lot de Brassard de secours">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Brassard de secours">+</button></div><div data-line hidden><img src="../jeu/compas.png" alt=""><span>Compas de marche</span><button data-minus aria-label="Retirer un lot de Compas de marche">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Compas de marche">+</button></div><div data-line hidden><img src="../jeu/pied.png" alt=""><span>Pied-de-biche</span><button data-minus aria-label="Retirer un lot de Pied-de-biche">−</button><output data-batch="1">0</output><button data-plus aria-label="Ajouter un lot de Pied-de-biche">+</button></div></div><div><h3>À rapporter</h3><div data-sum="tissu" hidden><img src="../jeu/tissu.png" alt=""><span>Tissu</span><output>0</output></div><div data-sum="herbes" hidden><img src="../jeu/herbes.png" alt=""><span>Plantes médicinales</span><output>0</output></div><div data-sum="vivres" hidden><img src="../jeu/vivres.png" alt=""><span>Vivres</span><output>0</output></div><div data-sum="bois" hidden><img src="../jeu/bois.png" alt=""><span>Bois</span><output>0</output></div><div data-sum="ferraille" hidden><img src="../jeu/ferraille.png" alt=""><span>Ferraille</span><output>0</output></div><div data-sum="produits" hidden><img src="../jeu/produits.png" alt=""><span>Produits chimiques</span><output>0</output></div><div data-sum="glande" hidden><img src="../jeu/glande.png" alt=""><span>Glande de Traqueur</span><output>0</output></div><div data-sum="composants" hidden><img src="../jeu/composants.png" alt=""><span>Composants</span><output>0</output></div><div data-sum="pieces" hidden><img src="../jeu/pieces.png" alt=""><span>Pièces mécaniques</span><output>0</output></div><div data-sum="cable" hidden><img src="../jeu/cable.png" alt=""><span>Câble</span><output>0</output></div><div data-sum="gaz" hidden><img src="../jeu/gaz.png" alt=""><span>Cartouche de gaz</span><output>0</output></div><div data-sum="alliage" hidden><img src="../jeu/alliage.png" alt=""><span>Acier traité</span><output>0</output></div><div data-sum="plaque" hidden><img src="../jeu/plaque.png" alt=""><span>Plaque de Massif</span><output>0</output></div><div data-sum="grippe" hidden><img src="../jeu/grippe.png" alt=""><span>Pistolet grippé</span><output>0</output></div><div data-sum="fusil_grippe" hidden><img src="../jeu/fusil_grippe.png" alt=""><span>Fusil grippé</span><output>0</output></div><div data-sum="carabine_grippee" hidden><img src="../jeu/carabine_grippee.png" alt=""><span>Carabine grippée</span><output>0</output></div></div></div><div class="list-actions"><button data-return>← Retour à l’atelier</button><button data-clear hidden>Vider la liste</button></div></dialog><dialog id="lab" aria-label="Recherches" data-switch><div class="dialogtitle"><span>Rovehold <i>//</i> Recherches</span><button data-close aria-label="Fermer">×</button></div><div class="picks"><button data-pick aria-pressed="true">Survie</button><button data-pick aria-pressed="false">Armes</button><button data-pick aria-pressed="false">Refuge</button><button data-pick aria-pressed="false">Terrain</button></div><div class="studies" data-panel><article data-title="Secourisme"><div><strong>Secourisme</strong><p>Pansements +10 PV. Trousses et brassards.</p></div><div><small>Recherche de base / 60 s</small><p>2 × Carnets techniques, 1 × Échantillon</p></div></article><article data-title="Botanique"><div><strong>Botanique</strong><p>Cueillette +1. Permet la grande cuisine.</p></div><div><small>Recherche de base / 80 s</small><p>3 × Carnets techniques, 4 × Plantes médicinales</p><em>Après Secourisme</em></div></article><article data-title="Entraînement"><div><strong>Entraînement</strong><p>Endurance +25 pour tous les joueurs.</p></div><div><small>Laboratoire 1 / 110 s</small><p>4 × Carnets techniques, 3 × Échantillons</p><em>Après Secourisme</em></div></article><article data-title="Pharmacie"><div><strong>Pharmacie</strong><p>Stimulants. Serre. Infirmerie de bord complète.</p></div><div><small>Laboratoire 1 / 140 s</small><p>6 × Carnets techniques, 1 × Glande de Traqueur, 3 × Produits chimiques</p><em>Après Botanique</em></div></article><article data-title="Sang-froid"><div><strong>Sang-froid</strong><p>Sous 30 % de santé, dégâts reçus −30 %.</p></div><div><small>Laboratoire 2 / 180 s</small><p>8 × Carnets techniques, 3 × Glande de Traqueur</p><em>Après Entraînement, Pharmacie</em></div></article></div><div class="studies" data-panel hidden><article data-title="Armes lourdes"><div><strong>Armes lourdes</strong><p>Barre à mine, gants lestés, masse cloutée.</p></div><div><small>Recherche de base / 60 s</small><p>2 × Carnets techniques, 3 × Ferraille</p></div></article><article data-title="Affûtage"><div><strong>Affûtage</strong><p>Machette et hache de pompier. Lames +8 %.</p></div><div><small>Recherche de base / 80 s</small><p>3 × Carnets techniques, 4 × Ferraille</p></div></article><article data-title="Incendiaires"><div><strong>Incendiaires</strong><p>Cocktails, bombes à gaz, barils piégés et balles. Le feu dure 3 s de plus.</p></div><div><small>Laboratoire 1 / 100 s</small><p>4 × Carnets techniques, 3 × Produits chimiques</p><em>Après Armes lourdes</em></div></article><article data-title="Alliages"><div><strong>Alliages</strong><p>Acier traité et masse d’acier.</p></div><div><small>Laboratoire 1 / 150 s</small><p>7 × Carnets techniques, 1 × Acier traité, 2 × Composants</p><em>Après Armes lourdes, Affûtage</em></div></article><article data-title="Anatomie"><div><strong>Anatomie</strong><p>Lame et armure de corne. Dégâts +15 %.</p></div><div><small>Laboratoire 2 / 190 s</small><p>8 × Carnets techniques, 8 × Échantillons, 1 × Plaque de Massif</p><em>Après Alliages</em></div></article></div><div class="studies" data-panel hidden><article data-title="Charpente"><div><strong>Charpente</strong><p>Barricades, blindage II, cuir renforcé.</p></div><div><small>Recherche de base / 60 s</small><p>2 × Carnets techniques, 4 × Bois</p></div></article><article data-title="Mécanique"><div><strong>Mécanique</strong><p>Armurerie. Atelier, réservoir et échappement améliorés.</p></div><div><small>Recherche de base / 80 s</small><p>3 × Carnets techniques, 3 × Pièces mécaniques</p></div></article><article data-title="Électricité"><div><strong>Électricité</strong><p>Radio, projecteurs II, barbelés sous tension.</p></div><div><small>Laboratoire 1 / 110 s</small><p>5 × Carnets techniques, 3 × Composants</p><em>Après Mécanique</em></div></article><article data-title="Piégeage"><div><strong>Piégeage</strong><p>Barbelés, pièges à mâchoires.</p></div><div><small>Laboratoire 1 / 140 s</small><p>6 × Carnets techniques, 6 × Ferraille, 2 × Composants</p><em>Après Charpente</em></div></article><article data-title="Forteresse"><div><strong>Forteresse</strong><p>Blindage III, barricades III, forge.</p></div><div><small>Laboratoire 2 / 200 s</small><p>9 × Carnets techniques, 3 × Acier traité</p><em>Après Électricité, Piégeage</em></div></article></div><div class="studies" data-panel hidden><article data-title="Portage"><div><strong>Portage</strong><p>Grands sacs. Coffre II et III.</p></div><div><small>Recherche de base / 60 s</small><p>2 × Carnets techniques, 3 × Tissu</p></div></article><article data-title="Discrétion"><div><strong>Discrétion</strong><p>Semelles, tenues discrètes. Bruit des pas −12 %.</p></div><div><small>Recherche de base / 80 s</small><p>3 × Carnets techniques, 4 × Tissu</p></div></article><article data-title="Appâts"><div><strong>Appâts</strong><p>Leurres sonores et fumigènes.</p></div><div><small>Recherche de base / 90 s</small><p>3 × Carnets techniques, 1 × Composant</p><em>Après Discrétion</em></div></article><article data-title="Pistage"><div><strong>Pistage</strong><p>Compas de marche, vers la récolte la plus proche.</p></div><div><small>Laboratoire 1 / 120 s</small><p>5 × Carnets techniques, 4 × Échantillons</p><em>Après Discrétion</em></div></article><article data-title="Cartographie"><div><strong>Cartographie</strong><p>Trajets : 2 L de moins.</p></div><div><small>Laboratoire 2 / 170 s</small><p>8 × Carnets techniques, 4 × Composants</p><em>Après Pistage, Portage</em></div></article></div></dialog><section id="siege" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">Le siège</small><h2>Vague après vague.</h2></div><p>Faites monter le moteur en température. Chaque repère indique quand une nouvelle vague se met en marche.</p></div><div class="dash"><div class="dial"><svg viewBox="0 0 160 126" aria-hidden="true"><path d="M25 115a68 68 0 1 1 110 0" fill="none" stroke="#fff1cd55"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-126 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-119.7 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-113.4 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-107.1 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-100.8 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-94.5 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-88.2 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-81.9 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-75.6 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-69.30000000000001 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-63 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-56.7 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-50.400000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-44.10000000000001 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-37.8 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(-31.5 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-25.200000000000003 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-18.900000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-12.600000000000009 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(-6.299999999999997 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(0 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(6.299999999999983 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(12.599999999999994 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(18.900000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(25.19999999999999 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(31.5 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(37.79999999999998 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(44.099999999999994 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(50.400000000000006 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(56.69999999999999 80 75)"></path><path d="M80 18V32" stroke="#f8e6bf" stroke-width="2.5" transform="rotate(63 80 75)"></path><path d="M80 18V24" stroke="#f8e6bf" stroke-width="1" transform="rotate(69.29999999999998 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(75.6 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(81.9 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(88.19999999999999 80 75)"></path><path d="M80 18V32" stroke="#f56938" stroke-width="2.5" transform="rotate(94.5 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(100.79999999999998 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(107.1 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(113.4 80 75)"></path><path d="M80 18V24" stroke="#f56938" stroke-width="1" transform="rotate(119.69999999999999 80 75)"></path><path d="M80 18V32" stroke="#f56938" stroke-width="2.5" transform="rotate(126 80 75)"></path><path class="needle" d="M77 84L80 12L83 84Z" fill="#ff8047"></path><circle cx="80" cy="75" r="6" fill="#ffca86"></circle></svg><span><b data-heat>0</b> %</span><small>Chauffe</small></div><div class="phase-views" aria-live="polite"><article data-panel data-heat-value="0"><div class="phase-scene"><img src="../jeu/j2pieuxA-750.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2pieuxA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Laissez un passage.</h3><p>Plantez les barricades, posez les pièges. Gardez un chemin libre pour ceux qui rentrent avec les bidons. Dès que le moteur tourne, le bruit porte entre les arbres.</p><button class="screen" data-film data-time="56.66"><svg><use href="#play"></use></svg>Voir en jeu</button></div></article><article data-panel data-heat-value="5" hidden><div class="phase-scene"><img src="../jeu/j2masseA-200.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2masseA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Ils arrivent.</h3><p>La première vague part presque aussitôt. Espacer les tirs laisse une chance d’entendre les pas sur le flanc que personne ne surveille.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Voir en jeu</button></div></article><article data-panel data-heat-value="34" hidden><div class="phase-scene"><img src="../jeu/j2defenseA-510.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2defenseA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Tenez la ligne.</h3><p>Un piège se referme sur le premier qui passe. Pendant que vous contenez les suivants, le mécanicien peut réparer le refuge, puis les barricades.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Voir en jeu</button></div></article><article data-panel data-heat-value="64" hidden><div class="phase-scene"><img src="../jeu/fr-78.jpg" alt="" loading="lazy"></div><div class="phase-copy"><h3>Éloignez-le du moteur.</h3><p>Dès la troisième halte, un Massif peut rejoindre cette vague. S’il fait caler le moteur, le redémarrage ne vous ramènera pas à la première vague.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Voir en jeu</button></div></article><article data-panel data-heat-value="100" hidden><div class="phase-scene"><img src="../jeu/j2passageA-393.jpg" alt="" loading="lazy"><video data-loop="../jeu/j2passageA.mp4" muted playsinline preload="none" aria-hidden="true"></video></div><div class="phase-copy"><h3>Tout le monde à bord.</h3><p>Le moteur est chaud. D’autres vagues peuvent encore venir. Qui manque à l’appel ? Depuis la cabine, vous avez quelques secondes pour faire le compte avant de partir.</p><button class="screen" data-film data-time="82.76"><svg><use href="#play"></use></svg>Voir en jeu</button></div></article></div><button class="forward" data-next aria-label="Étape suivante"><svg><use href="#arrow"></use></svg></button></div><div class="steps"><button data-pick aria-pressed="true"><small>0 %</small>Préparatifs</button><button data-pick aria-pressed="false"><small>5 %</small>Vague 1</button><button data-pick aria-pressed="false"><small>34 %</small>Vague 2</button><button data-pick aria-pressed="false"><small>64 %</small>Vague 3</button><button data-pick aria-pressed="false"><small>100 %</small>Départ</button></div></div></section><section id="route" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">À vous de jouer</small><h2>Quelle route prendre ?</h2></div><p>Vous avez 20 litres. Choisissez une route, puis décidez quoi faire en chemin. Ces trois rencontres viennent du jeu.</p></div><div class="route-picks picks"><button data-pick aria-pressed="false"><small>Accalmie</small>Le col des Vents <strong>16 L</strong></button><button data-pick aria-pressed="true"><small>Convoi perdu</small>La nationale <strong>14 L</strong></button><button data-pick aria-pressed="false"><small>Meute</small>La vieille départementale <strong>12 L</strong></button></div><div aria-live="polite"><div class="encounter" data-panel hidden><img src="../jeu/barrage.webp" alt=""><div class="options"><small class="tag">En chemin / 4 L restants</small><h3>Voitures en travers</h3><p>Quatre voitures barrent la route, portières ouvertes. Quelqu’un les a mises là.</p><div class="choices"><button data-choice><b>01</b>Pousser avec le camion<span>›</span></button><button data-choice><b>02</b>Les fouiller, puis dégager<span>›</span></button><button data-choice><b>03</b>Prendre par les champs<span>›</span></button></div><div class="result" hidden><strong>La tôle plie, le passage s’ouvre.</strong><p>Refuge −12, Ferraille +4</p><div class="fuel"><meter min="0" max="24" value="4" aria-label="Réservoir"></meter>4 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div><div class="result" hidden><strong>Des coffres pleins. Et des cris, derrière vous.</strong><p>Pièces +2, Tissu +3, Vague avancée de 50 s</p><div class="fuel"><meter min="0" max="24" value="4" aria-label="Réservoir"></meter>4 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div><div class="result" hidden><strong>Les roues patinent, mais personne ne vous a vus.</strong><p>Carburant −3 L</p><div class="fuel"><meter min="0" max="24" value="1" aria-label="Réservoir"></meter>1 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div></div></div><div class="encounter" data-panel><img src="../jeu/pompe.webp" alt=""><div class="options"><small class="tag">En chemin / 6 L restants</small><h3>Une pompe encore debout</h3><p>Station fermée, rideau baissé. La cuve sonne creux, mais pas tout à fait.</p><div class="choices"><button data-choice><b>01</b>Pomper jusqu’à la dernière goutte<span>›</span></button><button data-choice><b>02</b>Remplir un seul bidon<span>›</span></button><button data-choice><b>03</b>Forcer la boutique<span>›</span></button></div><div class="result" hidden><strong>Six litres, et un vacarme de tous les diables.</strong><p>Carburant +6 L, Vague avancée de 70 s</p><div class="fuel"><meter min="0" max="24" value="12" aria-label="Réservoir"></meter>12 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div><div class="result" hidden><strong>Deux litres, sans un bruit.</strong><p>Carburant +2 L</p><div class="fuel"><meter min="0" max="24" value="8" aria-label="Réservoir"></meter>8 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div><div class="result" hidden><strong>Le rideau cède. Le verre aussi.</strong><p>Santé −10, Vivres +3, Produits +2</p><div class="fuel"><meter min="0" max="24" value="6" aria-label="Réservoir"></meter>6 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div></div></div><div class="encounter" data-panel hidden><img src="../jeu/horde.webp" alt=""><div class="options"><small class="tag">En chemin / 8 L restants</small><h3>Ils traversent la route</h3><p>Des dizaines de silhouettes passent devant les phares, sans se presser.</p><div class="choices"><button data-choice><b>01</b>Couper le moteur et attendre<span>›</span></button><button data-choice><b>02</b>Foncer<span>›</span></button><button data-choice><b>03</b>Reculer en silence<span>›</span></button></div><div class="result" hidden><strong>Une heure sans parler. Le dernier passe enfin.</strong><p>Moral −8</p><div class="fuel"><meter min="0" max="24" value="8" aria-label="Réservoir"></meter>8 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div><div class="result" hidden><strong>Le pare-buffle fait son travail.</strong><p>Refuge −16, Échantillons +4</p><div class="fuel"><meter min="0" max="24" value="8" aria-label="Réservoir"></meter>8 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div><div class="result" hidden><strong>Personne n’a tourné la tête.</strong><p>Carburant −3 L</p><div class="fuel"><meter min="0" max="24" value="5" aria-label="Réservoir"></meter>5 L à l’arrivée</div><button data-reset>↺ Essayer un autre choix</button></div></div></div></div></div></section><section id="images" data-switch><div class="wrap"><div class="section-head"><div><small class="tag">Images de jeu</small><h2>Sur le terrain.</h2></div><div class="pager"><span class="count"><b data-counter>01</b> / 12</span><button data-prev aria-label="Précédente"><svg><use href="#arrow"></use></svg></button><button data-next aria-label="Suivante"><svg><use href="#arrow"></use></svg></button></div></div><div class="reel"><div class="rushes" aria-live="polite"><figure data-panel hidden><button data-zoom aria-label="Agrandir / Le premier bidon"><img class="shot" loading="lazy" src="../jeu/fr-4.jpg" alt="Le premier bidon"><b>↗</b></button><figcaption><div><small>00:04</small><h3>Le premier bidon</h3></div><button class="screen" data-film data-time="4"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / La carte"><img class="shot" loading="lazy" src="../jeu/fr-12.jpg" alt="La carte"><b>↗</b></button><figcaption><div><small>00:12</small><h3>La carte</h3></div><button class="screen" data-film data-time="12"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel><button data-zoom aria-label="Agrandir / Au seuil de la scierie"><img class="shot" loading="lazy" src="../jeu/fr-15.jpg" alt="Au seuil de la scierie"><b>↗</b></button><figcaption><div><small>00:15</small><h3>Au seuil de la scierie</h3></div><button class="screen" data-film data-time="15"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Récolter du bois"><img class="shot" loading="lazy" src="../jeu/fr-21.jpg" alt="Récolter du bois"><b>↗</b></button><figcaption><div><small>00:21</small><h3>Récolter du bois</h3></div><button class="screen" data-film data-time="21"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Corps à corps"><img class="shot" loading="lazy" src="../jeu/fr-24.jpg" alt="Corps à corps"><b>↗</b></button><figcaption><div><small>00:24</small><h3>Corps à corps</h3></div><button class="screen" data-film data-time="24"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Les placards"><img class="shot" loading="lazy" src="../jeu/fr-30.jpg" alt="Les placards"><b>↗</b></button><figcaption><div><small>00:30</small><h3>Les placards</h3></div><button class="screen" data-film data-time="30"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / La galerie"><img class="shot" loading="lazy" src="../jeu/fr-39.jpg" alt="La galerie"><b>↗</b></button><figcaption><div><small>00:39</small><h3>La galerie</h3></div><button class="screen" data-film data-time="39"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Donner un ordre"><img class="shot" loading="lazy" src="../jeu/fr-42.jpg" alt="Donner un ordre"><b>↗</b></button><figcaption><div><small>00:42</small><h3>Donner un ordre</h3></div><button class="screen" data-film data-time="42"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / L’établi"><img class="shot" loading="lazy" src="../jeu/fr-45.jpg" alt="L’établi"><b>↗</b></button><figcaption><div><small>00:45</small><h3>L’établi</h3></div><button class="screen" data-film data-time="45"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Au secours d’un équipier"><img class="shot" loading="lazy" src="../jeu/fr-66.jpg" alt="Au secours d’un équipier"><b>↗</b></button><figcaption><div><small>01:06</small><h3>Au secours d’un équipier</h3></div><button class="screen" data-film data-time="66"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Depuis le toit"><img class="shot" loading="lazy" src="../jeu/fr-78.jpg" alt="Depuis le toit"><b>↗</b></button><figcaption><div><small>01:18</small><h3>Depuis le toit</h3></div><button class="screen" data-film data-time="78"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure><figure data-panel hidden><button data-zoom aria-label="Agrandir / Dernières secondes"><img class="shot" loading="lazy" src="../jeu/fr-87.jpg" alt="Dernières secondes"><b>↗</b></button><figcaption><div><small>01:27</small><h3>Dernières secondes</h3></div><button class="screen" data-film data-time="87"><svg><use href="#play"></use></svg>Lire la scène</button></figcaption></figure></div><div class="strip"><button data-pick aria-pressed="false" aria-label="Le premier bidon" title="Le premier bidon"><img loading="lazy" src="../jeu/fr-4.jpg" alt=""><span>00:04</span></button><button data-pick aria-pressed="false" aria-label="La carte" title="La carte"><img loading="lazy" src="../jeu/fr-12.jpg" alt=""><span>00:12</span></button><button data-pick aria-pressed="true" aria-label="Au seuil de la scierie" title="Au seuil de la scierie"><img loading="lazy" src="../jeu/fr-15.jpg" alt=""><span>00:15</span></button><button data-pick aria-pressed="false" aria-label="Récolter du bois" title="Récolter du bois"><img loading="lazy" src="../jeu/fr-21.jpg" alt=""><span>00:21</span></button><button data-pick aria-pressed="false" aria-label="Corps à corps" title="Corps à corps"><img loading="lazy" src="../jeu/fr-24.jpg" alt=""><span>00:24</span></button><button data-pick aria-pressed="false" aria-label="Les placards" title="Les placards"><img loading="lazy" src="../jeu/fr-30.jpg" alt=""><span>00:30</span></button><button data-pick aria-pressed="false" aria-label="La galerie" title="La galerie"><img loading="lazy" src="../jeu/fr-39.jpg" alt=""><span>00:39</span></button><button data-pick aria-pressed="false" aria-label="Donner un ordre" title="Donner un ordre"><img loading="lazy" src="../jeu/fr-42.jpg" alt=""><span>00:42</span></button><button data-pick aria-pressed="false" aria-label="L’établi" title="L’établi"><img loading="lazy" src="../jeu/fr-45.jpg" alt=""><span>00:45</span></button><button data-pick aria-pressed="false" aria-label="Au secours d’un équipier" title="Au secours d’un équipier"><img loading="lazy" src="../jeu/fr-66.jpg" alt=""><span>01:06</span></button><button data-pick aria-pressed="false" aria-label="Depuis le toit" title="Depuis le toit"><img loading="lazy" src="../jeu/fr-78.jpg" alt=""><span>01:18</span></button><button data-pick aria-pressed="false" aria-label="Dernières secondes" title="Dernières secondes"><img loading="lazy" src="../jeu/fr-87.jpg" alt=""><span>01:27</span></button></div></div></div></section><section id="steam"><img class="scene" src="../jeu/j2defenseA-137.jpg" alt=""><div class="wrap"><div class="steamword"><svg><use href="#steamicon"></use></svg>STEAM</div><h2>Prêts à repartir ?</h2><p>Rovehold est en développement sur PC.</p><p class="coming">La liste de souhaits ouvrira avec la page Steam.</p><button class="screen" data-film><svg><use href="#play"></use></svg>Voir le jeu en action</button></div></section></main><footer class="wrap"><p>© 2026 Aurélien ALTARRIBA</p><button class="motion" aria-pressed="false">Réduire les animations<span></span></button><button data-credits>Crédits</button><a href="#top">Haut de page ↑</a></footer><dialog id="map" aria-label="La carte"><div class="dialogtitle"><span>Rovehold <i>//</i> La carte</span><button data-close aria-label="Fermer">×</button></div><div class="map-body"><img src="../jeu/fr-12.jpg" loading="lazy" alt="Carte d’une expédition dans Rovehold"><div><h3>Jusqu’où aller ?</h3><p>Chaque halte a sa propre carte. Éloignez-vous du refuge pour découvrir ce que vous pourriez trouver. Les créatures aussi sont plus dangereuses.</p><label for="distance">Distance au refuge <output for="distance">90 m</output></label><input id="distance" type="range" min="0" max="372" value="90"><div class="marks"><button data-distance="0">0 m</button><button data-distance="90">90 m</button><button data-distance="195">195 m</button><button data-distance="300">300 m</button></div><div aria-live="polite"><div data-zone="0" hidden><div class="tag">Abords</div><div class="finds"><figure><img src="../jeu/herbes.png" alt=""><figcaption>Plantes médicinales</figcaption></figure><figure><img src="../jeu/tissu.png" alt=""><figcaption>Tissu</figcaption></figure><figure><img src="../jeu/hachette.png" alt=""><figcaption>Hachette</figcaption></figure></div></div><div data-zone="90"><div class="tag">Lisière</div><div class="finds"><figure><img src="../jeu/composants.png" alt=""><figcaption>Composants</figcaption></figure><figure><img src="../jeu/fumigene.png" alt=""><figcaption>Fumigène</figcaption></figure><figure><img src="../jeu/machette.png" alt=""><figcaption>Machette</figcaption></figure></div></div><div data-zone="195" hidden><div class="tag">Profondeurs</div><div class="finds"><figure><img src="../jeu/alliage.png" alt=""><figcaption>Acier traité</figcaption></figure><figure><img src="../jeu/carabine.png" alt=""><figcaption>Carabine</figcaption></figure><figure><img src="../jeu/compas.png" alt=""><figcaption>Compas de marche</figcaption></figure></div></div><div data-zone="300" hidden><div class="tag">Confins</div><div class="finds"><figure><img src="../jeu/lame.png" alt=""><figcaption>Lame de Massif</figcaption></figure><figure><img src="../jeu/plaques.png" alt=""><figcaption>Armure de corne</figcaption></figure><figure><img src="../jeu/harnais.png" alt=""><figcaption>Harnais de portage</figcaption></figure></div></div></div></div></div></dialog><dialog id="film" aria-label="Vidéo de jeu"><div class="dialogtitle"><span>Rovehold <i>//</i> Images de jeu</span><button data-close aria-label="Fermer">×</button></div><video src="../jeu/fr.mp4" poster="../jeu/j2brumeA-220.jpg" controls playsinline preload="none"></video><div class="chapters"><button data-seek="0">L’expédition</button><button data-seek="14.4">Scierie</button><button data-seek="31.65">La traque</button><button data-seek="44.64">L’atelier</button><button data-seek="56.66">Le départ</button><button data-seek="82.76">L’assaut</button></div></dialog><dialog id="image" aria-label="Capture du jeu"><div class="dialogtitle"><span></span><button data-close aria-label="Fermer">×</button></div><img alt=""></dialog><dialog id="credits" aria-label="Crédits"><div class="dialogtitle"><span>Rovehold <i>//</i> Crédits</span><button data-close aria-label="Fermer">×</button></div><p>Un jeu d’Aurélien ALTARRIBA (Naliore), développé avec l’aide de l’intelligence artificielle.</p><p>Images du jeu et des séquences tournées dans son moteur, version 1.10.6. Les notes du journal sont écrites pour le site.</p><p>Créatures — giddster, nayahnaidoo, Karma-Ron (CC0).<br>The Last Refuge — Aurélien ALTARRIBA.<br>Eyes In The Void — <a href="https://www.scottbuckley.com.au/library/eyes-in-the-void/" target="_blank" rel="noopener">Scott Buckley</a> (CC BY 4.0).</p><p><a href="../jeu/Notices.txt" target="_blank" rel="noopener">Crédits complets du jeu (FR) ↗</a><br><a href="../jeu/LICENCES.txt" target="_blank" rel="noopener">Licences des polices ↗</a></p></dialog><p role="status" id="error" hidden>Ce média ne peut pas être lu ici.</p><script>(() => {
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector))
+  const one = (selector, root = document) => root.querySelector(selector)
+  const menu = one('.menu')
+  const index = one('#index')
+  const links = all('[data-link]')
+  const previews = all('.index-preview figure')
+  function preview(n) {
+    previews.forEach((f,i)=>{ f.hidden = i!==n })
+  }
+  links.forEach((a,i)=>{
+    a.addEventListener('mouseenter',()=>preview(i))
+    a.addEventListener('focus',()=>preview(i))
+    a.addEventListener('click',()=>index.close())
+  })
+  menu.addEventListener('click',()=>{
+    menu.setAttribute('aria-expanded','true')
+    openModal(index)
+    preview(Math.max(0, links.findIndex(a=>a.hasAttribute('aria-current'))))
+  })
+  index.addEventListener('close',()=>menu.setAttribute('aria-expanded','false'))
+
+  // Keep the currently visible chapter and open panels across languages, also under file://.
+  const switches = all('[data-switch]')
+  const query = new URLSearchParams(location.search)
+  const saved = query.get('view')?.split(',') ?? []
+  const facts = all('details')
+  const journal = query.get('open')?.split(',') ?? []
+  facts.forEach((detail, n) => { detail.open = journal.includes(String(n)) })
+  switches.forEach((root, k) => {
+    const panels = all('[data-panel]', root)
+    const buttons = all('[data-pick]', root)
+    const labels = all('[data-label]', root)
+    let index = panels.findIndex(panel => !panel.hidden)
+    function show(i) {
+      index = (i + panels.length) % panels.length
+      panels.forEach((panel, n) => { panel.hidden = n !== index })
+      labels.forEach((label, n) => { label.hidden = n !== index })
+      buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === index)))
+      const counter = one('[data-counter]', root)
+      if (counter) counter.textContent = String(index + 1).padStart(2, '0')
+      root.dataset.index = index
+      root.dispatchEvent(new CustomEvent('selected',{bubbles:true}))
+    }
+    one('[data-prev]', root)?.addEventListener('click', () => show(index - 1))
+    one('[data-next]', root)?.addEventListener('click', () => show(index + 1))
+    buttons.forEach((b, n) => b.addEventListener('click', () => show(n)))
+    const restore = Number(saved[k])
+    show(Number.isInteger(restore) && panels[restore] ? restore : index)
+    root.addEventListener('keydown', e=>{
+      if (!e.target.matches('[data-pick],[data-prev],[data-next]') || !['ArrowLeft','ArrowRight'].includes(e.key)) return
+      e.preventDefault()
+      const dir = e.key==='ArrowRight' ? 1 : -1
+      const step = buttons.filter(b=>!b.hidden)
+      if (step.length) {
+        const next = step[(step.indexOf(buttons[index])+dir+step.length)%step.length]
+        next.click()
+        if (e.target.matches('[data-pick]')) next.focus({preventScroll:true})
+      } else show(index+dir)
+    })
+    if (one('[data-next]',root)) {
+      let start
+      root.addEventListener('touchstart', e=>{
+        start = e.touches.length===1 && !e.target.closest('.strip, input') ? e.touches[0] : null
+      }, {passive:true})
+      root.addEventListener('touchend', e=>{
+        if (!start) return
+        const dx = e.changedTouches[0].clientX - start.clientX
+        const dy = e.changedTouches[0].clientY - start.clientY
+        const next = dx>0 ? one('[data-prev]',root) : one('[data-next]',root)
+        if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6) {
+          if (next) next.click()
+          else show(index-1)
+        }
+        start=null
+      })
+    }
+  })
+  all('[data-language]').forEach(a => {
+    if (location.protocol === 'file:') a.href += 'index.html'
+    a.addEventListener('click', () => {
+      const current = all('main section').filter(s => s.getBoundingClientRect().top < innerHeight * .42).pop()
+      const target = new URL(a.href)
+      target.searchParams.set('view', switches.map(el => el.dataset.index).join(','))
+      const read = facts.map((d, n) => d.open ? n : null).filter(i => i !== null)
+      const decisions = all('.encounter').map(e => all('.result',e).findIndex(r => !r.hidden))
+      if (read.length) target.searchParams.set('open',read.join(','))
+      if (decisions.some(n => n !== -1)) target.searchParams.set('choices',decisions.join(','))
+      target.searchParams.set('bag', bag.join('.').replace(/(\.0)+$/,''))
+      target.searchParams.set('m',distance.value)
+      target.hash = current?.id ?? 'top'
+      a.href = target.href
+    })
+  })
+
+  const previous = query.get('choices')?.split(',') ?? []
+  all('.encounter').forEach((section, index) => {
+    const list = one('.choices', section)
+    const choices = all('[data-choice]', section)
+    const results = all('.result', section)
+    choices.forEach((button, n) => {
+      const reset = one('[data-reset]', results[n])
+      if (previous[index] === String(n)) {
+        list.hidden = true
+        results[n].hidden = false
+      }
+      button.addEventListener('click', () => {
+        list.hidden = true
+        results[n].hidden = false
+        reset.focus({ preventScroll: true })
+      })
+      reset.addEventListener('click', () => {
+        results[n].hidden = true
+        list.hidden = false
+        button.focus({ preventScroll: true })
+      })
+    })
+  })
+
+  const film = one('#film')
+  const video = one('video',film)
+  const image = one('#image')
+  let timer
+  function report(error) {
+    if (error.name === 'AbortError') return
+    const warn = one('#error')
+    warn.hidden = false
+    clearTimeout(timer)
+    timer = setTimeout(() => { warn.hidden = true }, 4000)
+  }
+  function quiet() {
+    quizAudio.pause()
+    for (const a of all('audio,#film video')) a.pause()
+  }
+  function openModal(dialog) {
+    quiet()
+    dialog.showModal()
+    document.dispatchEvent(new Event('overlay'))
+  }
+  function playFilm(at) {
+    if (!film.open) openModal(film)
+    video.currentTime = Number(at) || 0
+    video.play().catch(report)
+  }
+  all('[data-film]').forEach(b => b.addEventListener('click', () => playFilm(b.dataset.time)))
+  all('[data-seek]').forEach(b => b.addEventListener('click', () => playFilm(b.dataset.seek)))
+  all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    const photo = one('.shot', b)
+    const full = one('img', image)
+    full.src = photo.src
+    full.alt = photo.alt
+    one('span', image).textContent = photo.alt
+    openModal(image)
+  }))
+  one('[data-credits]').addEventListener('click', () => openModal(one('#credits')))
+  all('dialog').forEach(d => {
+    one('[data-close]', d).addEventListener('click', () => d.close())
+    d.addEventListener('close', ()=>{
+      quiet()
+      document.dispatchEvent(new Event('overlay'))
+    })
+    d.addEventListener('click', e => {
+      if (e.target === d) {
+        const box = d.getBoundingClientRect()
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) d.close()
+      }
+    })
+  })
+  const distance = one('#distance')
+  const zones = all('[data-zone]')
+  const marks = all('[data-distance]')
+  function area() {
+    const n = zones.findLastIndex(z=>Number(z.dataset.zone)<=distance.valueAsNumber)
+    one('#map output').textContent = distance.value+' m'
+    zones.forEach((z,i)=>{
+      z.hidden=i!==n
+      marks[i].setAttribute('aria-pressed',String(i===n))
+    })
+  }
+  if (query.has('m')) distance.value = query.get('m')
+  distance.addEventListener('input',area)
+  marks.forEach(b=>b.addEventListener('click',()=>{
+    distance.value = b.dataset.distance
+    area()
+  }))
+  area()
+  one('[data-map]').addEventListener('click',()=>openModal(one('#map')))
+  // A recipe is counted in batches. The output shows total items, including ammunition.
+  const cards = all('.recipe')
+  const items = all('.stock button')
+  const filters = all('[data-filter]')
+  const shopping = one('#shopping')
+  const batch = query.get('bag')?.split('.') ?? []
+  const bag = cards.map((_,i)=>/^\d{1,2}$/.test(batch[i]) ? Number(batch[i]) : 0)
+  function filter(kind) {
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===kind)))
+    items.forEach(item=>{ item.hidden=item.dataset.kind!==kind })
+  }
+  filter(items.find(b=>b.getAttribute('aria-pressed')==='true').dataset.kind)
+  const stock=one('.stock')
+  function slot() {
+    const group=items.filter(b=>!b.hidden)
+    const item=group.find(b=>b.getAttribute('aria-pressed')==='true')
+    one('[data-slot]').textContent=String(group.indexOf(item)+1).padStart(2,'0')
+    one('[data-size]').textContent=String(group.length).padStart(2,'0')
+    if (stock.scrollWidth>stock.clientWidth) stock.scrollTo({left:item.offsetLeft-(stock.clientWidth-item.clientWidth)/2})
+  }
+  one('#atelier').addEventListener('selected',slot)
+  addEventListener('resize',slot)
+  slot()
+  function selectOffset(step) {
+    const group=items.filter(b=>!b.hidden)
+    const n=group.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+    group[(n+step+group.length)%group.length].click()
+  }
+  one('[data-stock-back]').addEventListener('click',()=>selectOffset(-1))
+  one('[data-stock-next]').addEventListener('click',()=>selectOffset(1))
+  filters.forEach(b=>b.addEventListener('click',()=>{
+    filter(b.dataset.filter)
+    if (!items.some(i=>!i.hidden && i.getAttribute('aria-pressed')==='true')) items.find(i=>!i.hidden).click()
+  }))
+  const lines=all('[data-line]')
+  const extra=all('[data-add]')
+  function calculate() {
+    const sums = new Map()
+    let count=0
+    cards.forEach((card,i)=>{
+      const line = lines[i]
+      const output=one('output',line)
+      line.hidden = !bag[i]
+      extra[i].disabled = one('[data-plus]',line).disabled = bag[i]>=99
+      if (!bag[i]) return
+      count+=bag[i]*Number(output.dataset.batch)
+      output.value=bag[i]*Number(output.dataset.batch)
+      all('[data-resource]',card).forEach(el=>{
+        const {resource,qty}=el.dataset
+        sums.set(resource,(sums.get(resource)||0)+qty*bag[i])
+      })
+    })
+    all('[data-sum]').forEach(line=>{
+      const value=sums.get(line.dataset.sum)
+      line.hidden=!value
+      one('output',line).value=value||0
+    })
+    one('.empty').hidden=count>0
+    one('[data-clear]').hidden=one('.packing').hidden=!count
+    one('.total').textContent=count
+  }
+  calculate()
+  lines.forEach((line,i)=>{
+    function change(amount) {
+      bag[i]=Math.max(0,Math.min(99,bag[i]+amount))
+      calculate()
+    }
+    one('[data-plus]',line).addEventListener('click',()=>change(1))
+    one('[data-minus]',line).addEventListener('click',()=>{
+      change(-1)
+      if(!bag[i]) (one('[data-line]:not([hidden]) [data-minus]')||one('[data-return]')).focus()
+    })
+    extra[i].addEventListener('click',()=>{
+      change(1)
+      openModal(shopping)
+    })
+  })
+  one('[data-clear]').addEventListener('click',()=>{
+    bag.fill(0)
+    calculate()
+    one('[data-return]').focus()
+  })
+  one('[data-list]').addEventListener('click',()=>openModal(shopping))
+  one('[data-return]').addEventListener('click',()=>shopping.close())
+  const lab=one('#lab')
+  all('[data-lab],[data-study]').forEach(b=>b.addEventListener('click',()=>{
+    const row=all('[data-title]').find(r=>r.dataset.title===b.dataset.study)
+    all('[data-title]').forEach(r=>r.classList.toggle('highlight',r===row))
+    if (row) all('[data-pick]',lab)[all('[data-panel]',lab).indexOf(row.parentElement)].click()
+    openModal(lab)
+    lab.scrollTop=0
+    row?.scrollIntoView({block:'nearest',behavior:'instant'})
+  }))
+  const answers = all('.answers button')
+  const response = one('.answers p')
+  const quizAudio = new Audio()
+  quizAudio.volume = 0.6
+  let answer = -1
+  one('[data-quiz]').addEventListener('click', () => {
+    quiet()
+    // Let visitors replay the same call until they make a choice.
+    if (answers[0].disabled) {
+      answer = Math.floor(Math.random() * answers.length)
+      quizAudio.src = all('.beast-text audio')[answer].src
+    }
+    response.textContent = ''
+    answers.forEach(b => { b.disabled = false })
+    quizAudio.currentTime = 0
+    quizAudio.play().catch(report)
+  })
+  answers.forEach((b, n) => b.addEventListener('click', () => {
+    response.textContent = (n === answer ? response.dataset.correct : response.dataset.missed)
+      + ' ' + all('.listen')[answer].getAttribute('aria-label') + '.'
+    answers.forEach(node => { node.disabled = true })
+    one('[data-quiz]').focus({ preventScroll:true })
+  }))
+  all('.listen').forEach(button => {
+    const audio = button.nextElementSibling
+    const [, label, stop] = all('span', button)
+    audio.volume = 0.6
+    const update = () => {
+      label.hidden = !audio.paused
+      stop.hidden = audio.paused
+      button.setAttribute('aria-pressed', String(!audio.paused))
+    }
+    audio.addEventListener('play', update)
+    audio.addEventListener('pause', update)
+    button.addEventListener('click', () => {
+      const start = audio.paused
+      quiet()
+      if (start) {
+        audio.currentTime = 0
+        audio.play().catch(report)
+      }
+    })
+  })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quiet() })
+})()
+;
+(() => {
+  const all = selector => [...document.querySelectorAll(selector)]
+  const one = selector => document.querySelector(selector)
+  const root = document.documentElement
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  const key = 'rovehold-reduced'
+  const controls = all('.motion')
+  let reduce = preference.matches || Boolean(navigator.connection?.saveData)
+  try {
+    const saved = localStorage.getItem(key)
+    if (saved!==null && !preference.matches) reduce = saved==='true'
+  } catch { /* Local files may have no storage access. */ }
+
+  // Read only once per frame. Native anchor links and scrolling remain in control.
+  const sections=all('main section')
+  const links=all('header a[href^="#"],[data-link]')
+  const bar=one('.progress')
+  let scheduled=false, active
+  function read() {
+    scheduled=false
+    const end=root.scrollHeight-innerHeight
+    const current=scrollY>=end-2 ? sections.at(-1) :
+      sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.42).pop() || sections[0]
+    if (active!==current.id) {
+      active=current.id
+      one('.where').textContent=active==='jeu' ? '' : one('[data-link][href="#'+active+'"] strong').textContent
+      links.forEach(a=>{
+        if (a.hash==='#'+active) a.setAttribute('aria-current','location')
+        else a.removeAttribute('aria-current')
+      })
+    }
+    bar.style.transform='scaleX('+ Math.min(1,Math.max(0,scrollY/end)) +')'
+  }
+  function schedule() {
+    if (!scheduled) requestAnimationFrame(read)
+    scheduled=true
+  }
+  addEventListener('scroll',schedule,{passive:true})
+  addEventListener('resize',schedule)
+  new ResizeObserver(schedule).observe(document.body)
+  read()
+
+  // Load footage only for a visible shot. Return to the still between plays.
+  const media=all('[data-loop]')
+  const visible=new Set()
+  const delays=new Map()
+  function allowed(v) {
+    return !reduce && !document.hidden && !one('dialog[open]') && visible.has(v) && !v.closest('[hidden]')
+  }
+  function playLater(v,delay) {
+    if (delays.has(v) || (!v.paused && !v.ended)) return
+    delays.set(v,setTimeout(()=>{
+      delays.delete(v)
+      if (!allowed(v)) return
+      if (!v.src) v.src=v.dataset.loop
+      v.muted=true
+      v.play().catch(()=>v.classList.remove('playing'))
+    },delay))
+  }
+  function update() {
+    for (const v of media) {
+      if (allowed(v)) playLater(v, v.dataset.loop.includes('course')?1700:450)
+      else {
+        clearTimeout(delays.get(v))
+        delays.delete(v)
+        v.pause()
+        v.classList.remove('playing')
+      }
+    }
+  }
+  const inView=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if (isIntersecting) visible.add(target)
+      else visible.delete(target)
+    })
+    update()
+  },{threshold:.08})
+  media.forEach(v=>{
+    inView.observe(v)
+    v.onplaying=()=>v.classList.toggle('playing',allowed(v))
+    v.onended=()=>{
+      v.classList.remove('playing')
+      if (allowed(v)) playLater(v,3200)
+    }
+  })
+  document.addEventListener('visibilitychange',update)
+  document.addEventListener('overlay',update)
+  function apply() {
+    root.classList.toggle('still',reduce)
+    root.classList.toggle('animate',!reduce)
+    controls.forEach(button=>button.setAttribute('aria-pressed',String(reduce)))
+    update()
+  }
+  controls.forEach(button=>button.addEventListener('click',()=>{
+    reduce=!reduce
+    try { localStorage.setItem(key,String(reduce)) } catch {}
+    apply()
+  }))
+  preference.addEventListener('change',()=>{reduce=preference.matches;apply()})
+  apply()
+  // Trigger short entrances once. Content is visible even without JavaScript.
+  const appear=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if (!entry.isIntersecting) return
+    appear.unobserve(entry.target)
+    if (!reduce) entry.target.classList.add('arrived')
+  }),{threshold:.08})
+  all('.section-head,.manifest-heading,.roll,.journal-head,.compass,.crew-text,.crew-film,.beast-text,.bench,.dash,#steam .wrap,.journal .trail').forEach(el=>appear.observe(el))
+
+  function sync() {
+    const heat=Number(one('#siege [data-panel]:not([hidden])').dataset.heatValue)
+    one('[data-heat]').textContent=heat
+    one('.needle').style.transform='rotate('+(heat*2.52-126)+'deg)'
+    all('.steps button').forEach((b,i)=>b.classList.toggle('past',i<=Number(one('#siege').dataset.index)))
+    const strip=one('.strip')
+    const pick=one('.strip [aria-pressed="true"]')
+    if (strip.scrollWidth>strip.clientWidth) strip.scrollTo({
+      left:pick.offsetLeft-(strip.clientWidth-pick.clientWidth)/2,behavior:reduce?'instant':'smooth',
+    })
+    update()
+  }
+  document.addEventListener('selected',sync)
+  addEventListener('resize',sync)
+  sync()
+  const film=one('#film video')
+  film.addEventListener('timeupdate',()=>{
+    const chapters=all('[data-seek]')
+    const pos=chapters.findLastIndex(c=>Number(c.dataset.seek)<=film.currentTime)
+    chapters.forEach((c,i)=>c.classList.toggle('current',i===pos))
+  })
+})()
+</script></body></html>

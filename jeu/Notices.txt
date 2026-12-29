@@ -1,0 +1,2561 @@
+Rovehold   //   Chaque arrêt les rapproche
+Un jeu de Aurélien ALTARRIBA (Naliore)
+© 2026 Aurélien ALTARRIBA
+Jeu développé avec l’aide de l’intelligence artificielle.
+
+Prises de son externes · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Joseph Sardin (https://BigSoundBank.com et LaSonotheque.org), SoftDistortionFX, sturmankin, thesynesthiser et UnplugTheFridge (Freesound).
+Sélection, découpage, égalisation et mixage pour Rovehold. Fiches consultées le 2026-12-16.
+Joseph Sardin · Pas rapides sur béton · https://lasonotheque.org/pas-rapides-sur-beton-s1318.html
+Joseph Sardin · Courir sur béton · https://lasonotheque.org/courir-sur-beton-s1319.html
+thesynesthiser · Walking on grass · https://freesound.org/people/thesynesthiser/sounds/852212/
+Joseph Sardin · Courir dans l'herbe haute · https://lasonotheque.org/courir-dans-l-herbe-haute-s1843.html
+UnplugTheFridge · Footsteps - Gritty Soil - Walk Fast then Run.wav · https://freesound.org/people/UnplugTheFridge/sounds/529224/
+Joseph Sardin · Pas dans les feuilles #1 · https://lasonotheque.org/pas-dans-les-feuilles-s0137.html
+sturmankin · wood_15a_darkshoes_walk.wav · https://freesound.org/people/sturmankin/sounds/273372/
+Joseph Sardin · Pas, chaussure sur escalier pierre · https://lasonotheque.org/pas-chaussure-sur-escalier-en-pierre-s0606.html
+Joseph Sardin · Forêt de nuit après la pluie · https://lasonotheque.org/foret-de-nuit-apres-la-pluie-s0555.html
+SoftDistortionFX · Metal Footsteps · https://freesound.org/people/SoftDistortionFX/sounds/398937/
+Joseph Sardin · Boucle de ceinture · https://lasonotheque.org/boucle-de-ceinture-s0575.html
+Joseph Sardin · Portière de voiture #3 · https://lasonotheque.org/portiere-de-voiture-3-s1524.html
+Joseph Sardin · Verrou · https://lasonotheque.org/verrou-s0037.html
+Joseph Sardin · Grosse clé à cliquet · https://lasonotheque.org/grosse-cle-a-cliquet-s0795.html
+Joseph Sardin · Moteur diesel 2,9 litres · https://lasonotheque.org/moteur-diesel-2-9-litres-s0967.html
+Joseph Sardin · Portière de voiture · https://lasonotheque.org/portiere-de-voiture-s0655.html
+Joseph Sardin · Microphone, interrupteur #1 · https://lasonotheque.org/microphone-interrupteur-1-s2026.html
+Joseph Sardin · Servir du vin #1 · https://lasonotheque.org/servir-du-vin-1-s1721.html
+Joseph Sardin · Brindilles cassées #1 · https://lasonotheque.org/brindilles-cassees-1-s1299.html
+Joseph Sardin · Coup de poing #3 · https://lasonotheque.org/coup-de-poing-3-s0806.html
+Joseph Sardin · Sac en toile sur sol · https://lasonotheque.org/sac-en-toile-sur-sol-s0576.html
+Joseph Sardin · Manteau synthétique frotté · https://lasonotheque.org/manteau-synthetique-frotte-s1104.html
+Joseph Sardin · Chute de corps #1 · https://lasonotheque.org/chute-de-corps-1-s2452.html
+Joseph Sardin · Chute de corps #2 · https://lasonotheque.org/chute-de-corps-2-s2453.html
+Joseph Sardin · Chute de corps #3 · https://lasonotheque.org/chute-de-corps-3-s2454.html
+Joseph Sardin · Homme essoufflé · https://lasonotheque.org/respiration-homme-essouffle-s1103.html
+Joseph Sardin · Zombie #1 · https://lasonotheque.org/zombie-1-s2106.html
+Joseph Sardin · Zombie #2 · https://lasonotheque.org/zombie-2-s2107.html
+Joseph Sardin · Zombie #3 · https://lasonotheque.org/zombie-3-s2108.html
+Joseph Sardin · Zombie #5 · https://lasonotheque.org/zombie-5-s2110.html
+Joseph Sardin · Zombie #6 · https://lasonotheque.org/zombie-6-s2111.html
+Joseph Sardin · Zombie #7 · https://lasonotheque.org/zombie-7-s2112.html
+
+Camion, scène de départ et alerte du moteur · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Freesound. Sélection, découpage, égalisation et mixage pour Rovehold. Fiches consultées le 2026-12-22.
+YellowJacketStudios · FORD LTL 9000_engine start and idle.wav · https://freesound.org/people/YellowJacketStudios/sounds/435656/
+YellowJacketStudios · FORD LTL 9000_back up and engine shutdown.wav · https://freesound.org/people/YellowJacketStudios/sounds/435667/
+bmacphail · Car Interior, Driving on Highway, Wet Pavement, with Slow Acceleration at Beginning and Abrupt Stop at End · https://freesound.org/people/bmacphail/sounds/795866/
+goose278 · freightliner going through gears.WAV · https://freesound.org/people/goose278/sounds/165168/
+mikewest · Hand cranked siren.wav · https://freesound.org/people/mikewest/sounds/239498/
+
+Créatures, armes, récolte, ambiance, interface et musique de fin · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Freesound et LaSonotheque.org. Sélection, découpage et mixage pour Rovehold. Fiches consultées le 2026-12-27.
+Joseph Sardin · Sac en toile sur sol · https://lasonotheque.org/sac-en-toile-sur-sol-s0576.html
+Joseph Sardin · Portière de voiture · https://lasonotheque.org/portiere-de-voiture-s0655.html
+Joseph Sardin · Grosse clé à cliquet · https://lasonotheque.org/grosse-cle-a-cliquet-s0795.html
+Joseph Sardin · Coup de poing #3 · https://lasonotheque.org/coup-de-poing-3-s0806.html
+helenacm · chopping_meat.wav · https://freesound.org/people/helenacm/sounds/101733/
+bsmacbride · Snap Trap.wav · https://freesound.org/people/bsmacbride/sounds/108524/
+MegaPenguin13 · Bottle Smash.aif · https://freesound.org/people/MegaPenguin13/sounds/118198/
+reg7783 · air_nailer_single_shot_1.wav · https://freesound.org/people/reg7783/sounds/131304/
+weyhingj · Ratchet 2 · https://freesound.org/people/weyhingj/sounds/144067/
+xxqmanxx · Socket Wrench · https://freesound.org/people/xxqmanxx/sounds/147018/
+crcavol · Walkie_Talkie_Static.aif · https://freesound.org/people/crcavol/sounds/154654/
+hiddenpersuader · low gong bash · https://freesound.org/people/hiddenpersuader/sounds/155460/
+qubodup · Hiss.flac · https://freesound.org/people/qubodup/sounds/160350/
+timgormly · Wind-up3.aif · https://freesound.org/people/timgormly/sounds/162807/
+Under7dude · Heavy Breathing · https://freesound.org/people/Under7dude/sounds/163383/
+felix.blume · Cow mooing in south of France (Limousin) · https://freesound.org/people/felix.blume/sounds/163727/
+Adam_N · Crack of branch 3.wav · https://freesound.org/people/Adam_N/sounds/164472/
+gurek · bushes-03.mp3 · https://freesound.org/people/gurek/sounds/168423/
+bdavis · Smash Torture Sound.wav · https://freesound.org/people/bdavis/sounds/169139/
+esperar · Rollercoaster ratchet.wav · https://freesound.org/people/esperar/sounds/171510/
+mrjingles · twig snap.wav · https://freesound.org/people/mrjingles/sounds/17184/
+altfuture · Hitting Wood · https://freesound.org/people/altfuture/sounds/174633/
+markgia · Clanks.wav · https://freesound.org/people/markgia/sounds/176226/
+DapperDaniel · Rummaging through Luggage · https://freesound.org/people/DapperDaniel/sounds/180686/
+CapsLok · Tools Ratchet.wav · https://freesound.org/people/CapsLok/sounds/181634/
+sangtao · Look in a drawer · https://freesound.org/people/sangtao/sounds/190462/
+PaulMorek · SZ_Zombies_05.wav · https://freesound.org/people/PaulMorek/sounds/196723/
+CapsLok · Hammering_Wood.wav · https://freesound.org/people/CapsLok/sounds/204946/
+Joseph Sardin · Zombie #1 · https://lasonotheque.org/zombie-1-s2106.html
+Joseph Sardin · Zombie #2 · https://lasonotheque.org/zombie-2-s2107.html
+Joseph Sardin · Zombie #3 · https://lasonotheque.org/zombie-3-s2108.html
+Joseph Sardin · Zombie #5 · https://lasonotheque.org/zombie-5-s2110.html
+JarredGibb · Cow - Breath Multiple 1 - 96kHz.wav · https://freesound.org/people/JarredGibb/sounds/233137/
+ProductionNow · Small Bones Breaking.wav · https://freesound.org/people/ProductionNow/sounds/234235/
+ProductionNow · Eating Juicy Meat.wav · https://freesound.org/people/ProductionNow/sounds/234237/
+elliotlp · Crumple Dry Leaf 2 · https://freesound.org/people/elliotlp/sounds/235754/
+elliotlp · Crumple Dry Leaf 1 · https://freesound.org/people/elliotlp/sounds/235755/
+Joseph Sardin · Chute de corps #1 · https://lasonotheque.org/chute-de-corps-1-s2452.html
+Joseph Sardin · Chute de corps #2 · https://lasonotheque.org/chute-de-corps-2-s2453.html
+Joseph Sardin · Chute de corps #3 · https://lasonotheque.org/chute-de-corps-3-s2454.html
+hintringer · old car engine start and stop · https://freesound.org/people/hintringer/sounds/250009/
+martian · twig snap classic.wav · https://freesound.org/people/martian/sounds/251464/
+dkaufman · coyote barks and howls · https://freesound.org/people/dkaufman/sounds/256533/
+nicktermer · knife stabs.wav · https://freesound.org/people/nicktermer/sounds/259559/
+kessir · Smaller Horn dropped on Stone floor · https://freesound.org/people/kessir/sounds/264205/
+aglinder · Footsteps Undergrowth 01 · https://freesound.org/people/aglinder/sounds/264470/
+ThaisMontanariCabral · snarling dog · https://freesound.org/people/ThaisMontanariCabral/sounds/266394/
+rodincoil · Rummaging Through Wooden Toys v2 - tight micing.wav · https://freesound.org/people/rodincoil/sounds/271375/
+qyxs · Glass Bottle Shatter.wav · https://freesound.org/people/qyxs/sounds/273647/
+worthahep88 · Stick Snap 2.wav · https://freesound.org/people/worthahep88/sounds/319230/
+be-steele · Piano Morte 2 · https://freesound.org/people/be-steele/sounds/322978/
+LPA134 · Hood Impact · https://freesound.org/people/LPA134/sounds/329516/
+vckhaze · Smoke Bomb · https://freesound.org/people/vckhaze/sounds/332602/
+oscaraudiogeek · Stomping Ground Super Bassy · https://freesound.org/people/oscaraudiogeek/sounds/334228/
+newagesoup · writing-short-3 · https://freesound.org/people/newagesoup/sounds/335510/
+pnthr · Growling Beast · https://freesound.org/people/pnthr/sounds/341178/
+vcspran · Opening_Car_Trunk.wav · https://freesound.org/people/vcspran/sounds/344602/
+Jamitch2 · Metal_bang_echo.wav · https://freesound.org/people/Jamitch2/sounds/344710/
+knufds · Typewriter bell & carriage reset · https://freesound.org/people/knufds/sounds/345955/
+frankelmedico · ROAD FLARE.wav · https://freesound.org/people/frankelmedico/sounds/348766/
+frankelmedico · road flare ignite burns.wav · https://freesound.org/people/frankelmedico/sounds/348767/
+coffee_kin · Dog Eating Individual Treats - Crunch Crunch Crunch · https://freesound.org/people/coffee_kin/sounds/352223/
+Bini_trns · few small branches snapping, close up, high frequency,H6.wav · https://freesound.org/people/Bini_trns/sounds/354103/
+kermite607 · Stamp · https://freesound.org/people/kermite607/sounds/362623/
+kermite607 · Stamp · https://freesound.org/people/kermite607/sounds/362624/
+gibarroule · Cow Scream · https://freesound.org/people/gibarroule/sounds/365134/
+northern87 · Stone dropping to ground_northern87 · https://freesound.org/people/northern87/sounds/369981/
+mccormick_iain · glass break 4.wav · https://freesound.org/people/mccormick_iain/sounds/371091/
+Samulis · Cello Section - tremolo - B3 (trem_B2_v2_1.wav) · https://freesound.org/people/Samulis/sounds/372854/
+Samulis · Cello Section - tremolo - E#3 (trem_F2_v2_1.wav) · https://freesound.org/people/Samulis/sounds/372862/
+deleted_user_7146007 · Empty Cans Rattling · https://freesound.org/people/deleted_user_7146007/sounds/383674/
+Ali_6868 · Crossbow Fire 2 · https://freesound.org/people/Ali_6868/sounds/384905/
+Ali_6868 · Crossbow Fire 1 · https://freesound.org/people/Ali_6868/sounds/384906/
+Ali_6868 · Crossbow Firing and Hitting Target · https://freesound.org/people/Ali_6868/sounds/384919/
+corkyburger · Contact microphone - wind through metal fencing at Portslade Harbour, UK. · https://freesound.org/people/corkyburger/sounds/385441/
+ldezem · Anvil - Lokomo A 100 kg - Forging very hot steel 1 time short · https://freesound.org/people/ldezem/sounds/386120/
+ldezem · Anvil - Lokomo 125 kg - Hammer on 6mm steel 1 time · https://freesound.org/people/ldezem/sounds/386129/
+ldezem · Leg vise - Clang · https://freesound.org/people/ldezem/sounds/386196/
+ldezem · Ratchet - Stahlwille - Tighten 4 · https://freesound.org/people/ldezem/sounds/386205/
+ldezem · Wood - Chopping 4 · https://freesound.org/people/ldezem/sounds/386222/
+ken788 · Open_Matchbox.wav · https://freesound.org/people/ken788/sounds/386771/
+SoundsForHim · Jogging in a forest.MP3 · https://freesound.org/people/SoundsForHim/sounds/395562/
+locontrario23 · Very angry dog · https://freesound.org/people/locontrario23/sounds/395921/
+weaveofkev · Welding_Electric Sparks.wav · https://freesound.org/people/weaveofkev/sounds/396240/
+LampEight · Wood panel board cracking snapping · https://freesound.org/people/LampEight/sounds/400638/
+_stubb · Typewriter ding_near_mono.wav · https://freesound.org/people/_stubb/sounds/406243/
+neilsher · Knife Stab.wav · https://freesound.org/people/neilsher/sounds/411743/
+Fugeni · Rummaging through Pockets.wav · https://freesound.org/people/Fugeni/sounds/416286/
+14FPanskaBartakova_Tereza · 02-Dog_yelping.wav · https://freesound.org/people/14FPanskaBartakova_Tereza/sounds/420193/
+14FPanskaBartakova_Tereza · 06-Little_dog_yelping.wav · https://freesound.org/people/14FPanskaBartakova_Tereza/sounds/420197/
+markbolden · Walking through leaves · https://freesound.org/people/markbolden/sounds/421791/
+trullilulli · SFX Event: Door Bang Two · https://freesound.org/people/trullilulli/sounds/422639/
+derjuli · zombie breath · https://freesound.org/people/derjuli/sounds/426229/
+mrh4hn · Zombie Choking.wav · https://freesound.org/people/mrh4hn/sounds/426637/
+Camilo_Vargas13 · Trampa.wav · https://freesound.org/people/Camilo_Vargas13/sounds/429787/
+Simon Spiers · Fox Cry.wav · https://freesound.org/people/Simon%20Spiers/sounds/431302/
+jackthemurray · Car Trunk · https://freesound.org/people/jackthemurray/sounds/433591/
+mincedbeats · Typewriter Button SLIDE 1B.wav · https://freesound.org/people/mincedbeats/sounds/433599/
+draftcraft · Hammer hitting an anvil · https://freesound.org/people/draftcraft/sounds/434339/
+YellowJacketStudios · FORD LTL 9000_engine start and idle.wav · https://freesound.org/people/YellowJacketStudios/sounds/435656/
+YellowJacketStudios · FORD LTL 9000_back up and engine shutdown.wav · https://freesound.org/people/YellowJacketStudios/sounds/435667/
+craigsmith · G12-01-Alligator Growl.wav · https://freesound.org/people/craigsmith/sounds/437933/
+craigsmith · G12-18-Elephant Roars.wav · https://freesound.org/people/craigsmith/sounds/437950/
+craigsmith · G12-45-Tiger Hiss and Growl.wav · https://freesound.org/people/craigsmith/sounds/437978/
+craigsmith · G12-46-Growls and Snarls.wav · https://freesound.org/people/craigsmith/sounds/437979/
+craigsmith · G12-47-Lions Roaring.wav · https://freesound.org/people/craigsmith/sounds/437980/
+craigsmith · G17-14-Several Big Metal Hits.wav · https://freesound.org/people/craigsmith/sounds/438160/
+craigsmith · G27-01-Ratchet Crank.wav · https://freesound.org/people/craigsmith/sounds/438347/
+damsur · Crowbar · https://freesound.org/people/damsur/sounds/443243/
+kyles · campground wood outhouse haunting airy ambience in shit receptacle part2 +creepy distant truck engine break.flac · https://freesound.org/people/kyles/sounds/451131/
+kyles · branch break snap crunch nice.wav · https://freesound.org/people/kyles/sounds/452109/
+kyles · bark yelp dog small int.flac · https://freesound.org/people/kyles/sounds/452180/
+kyles · axe chops through thin wood trailer rv wall and tear splinters out various.wav · https://freesound.org/people/kyles/sounds/452558/
+kyles · branch breaking forest twig snap crunch.wav · https://freesound.org/people/kyles/sounds/452570/
+kyles · crowbar metal pickup zing hit and scrape slow.wav · https://freesound.org/people/kyles/sounds/452588/
+TiesWijnen · Floor switch 1 · https://freesound.org/people/TiesWijnen/sounds/456028/
+brunoboselli · Air (or steam) pressure release · https://freesound.org/people/brunoboselli/sounds/457294/
+alec_mackay · metal panel clangs.wav · https://freesound.org/people/alec_mackay/sounds/463650/
+Gammelsmurfen778 · Body Hit On Metal Fence 1 · https://freesound.org/people/Gammelsmurfen778/sounds/474007/
+Gammelsmurfen778 · Body Hit On Metal Fence 2 · https://freesound.org/people/Gammelsmurfen778/sounds/474008/
+stomachache · stringharmonics.wav · https://freesound.org/people/stomachache/sounds/47429/
+Sheyvan · Heavy Dog Breathing · https://freesound.org/people/Sheyvan/sounds/476032/
+Sheyvan · Heavy Metal Friction · https://freesound.org/people/Sheyvan/sounds/476123/
+ReadeOnly · End radio transmission · https://freesound.org/people/ReadeOnly/sounds/47646/
+canucklovingbrit · Truck-Diesel 10dodge start.mp3 · https://freesound.org/people/canucklovingbrit/sounds/478133/
+craigsmith · R01-17-Ferocious Barks and Growls.wav · https://freesound.org/people/craigsmith/sounds/479622/
+craigsmith · R11-45-Growling Dog.wav · https://freesound.org/people/craigsmith/sounds/479637/
+craigsmith · R01-56-Pig Snorts and Squeals.wav · https://freesound.org/people/craigsmith/sounds/479657/
+craigsmith · R19-13-Bear Roaring.wav · https://freesound.org/people/craigsmith/sounds/479825/
+craigsmith · R19-19-Slow Footsteps Deep Dirt.wav · https://freesound.org/people/craigsmith/sounds/480668/
+craigsmith · R27-18-Axe Hits Wood Door.wav · https://freesound.org/people/craigsmith/sounds/481105/
+craigsmith · R15-56-Man Groaning in Sleep.wav · https://freesound.org/people/craigsmith/sounds/481744/
+craigsmith · R22-32-Chop and Smash Wood Objects.wav · https://freesound.org/people/craigsmith/sounds/481881/
+craigsmith · R27-08-Snap and Break Large Stick or Limb.wav · https://freesound.org/people/craigsmith/sounds/481922/
+craigsmith · R27-09-Sticks or Bones Break.wav · https://freesound.org/people/craigsmith/sounds/481923/
+craigsmith · R27-14-Break Sticks and Twigs.wav · https://freesound.org/people/craigsmith/sounds/481927/
+craigsmith · R29-08-Small Metal Objects on Metal Tray.wav · https://freesound.org/people/craigsmith/sounds/481935/
+craigsmith · R26-28-Sword Whooshes.wav · https://freesound.org/people/craigsmith/sounds/481951/
+craigsmith · R26-31-Large Sword Whooshes.wav · https://freesound.org/people/craigsmith/sounds/481954/
+craigsmith · R26-32-Single Sword Hits.wav · https://freesound.org/people/craigsmith/sounds/481955/
+craigsmith · R26-33-Single Large Sword Hits.wav · https://freesound.org/people/craigsmith/sounds/481956/
+craigsmith · R27-07-Sword Plunges and Retracts.wav · https://freesound.org/people/craigsmith/sounds/481961/
+craigsmith · R18-26-Open and Close Latches on Wooden Case.wav · https://freesound.org/people/craigsmith/sounds/482764/
+craigsmith · R15-58-Zombies Moaning.wav · https://freesound.org/people/craigsmith/sounds/482828/
+craigsmith · R09-40-Breaking a Wooden Door.wav · https://freesound.org/people/craigsmith/sounds/483214/
+craigsmith · R15-20-Padded Hits.wav · https://freesound.org/people/craigsmith/sounds/483249/
+craigsmith · R24-08-Single Thumps or Whacks.wav · https://freesound.org/people/craigsmith/sounds/483268/
+craigsmith · R19-27-Big Fight Punches.wav · https://freesound.org/people/craigsmith/sounds/483272/
+craigsmith · R09-66-Close Up Burning Fire.wav · https://freesound.org/people/craigsmith/sounds/483310/
+craigsmith · R27-29-Good Heavy Rumble.wav · https://freesound.org/people/craigsmith/sounds/486269/
+craigsmith · R29-58-Huge Drum or Fantasy Footsteps..wav · https://freesound.org/people/craigsmith/sounds/487076/
+craigsmith · R15-11-Axe Thuds.wav · https://freesound.org/people/craigsmith/sounds/487080/
+Edlain · Eerie Drone.mp3 · https://freesound.org/people/Edlain/sounds/490789/
+dmitryleeo · Metal Sheet Hit · https://freesound.org/people/dmitryleeo/sounds/492177/
+johnzwick45 · Metallic Groan · https://freesound.org/people/johnzwick45/sounds/496836/
+16FThumaF · 11_Fuze.wav · https://freesound.org/people/16FThumaF/sounds/499031/
+lartti · Static radio sound from medium and shortwaves.WAV · https://freesound.org/people/lartti/sounds/510068/
+Sheyvan · Metal Railing Hits · https://freesound.org/people/Sheyvan/sounds/519004/
+gecop · mechanical alarm clock · https://freesound.org/people/gecop/sounds/522119/
+Sheyvan · Breaking Bones · https://freesound.org/people/Sheyvan/sounds/523250/
+JovianSounds · Radio Sign Off / Squelch · https://freesound.org/people/JovianSounds/sounds/524205/
+Sheyvan · Deep Hits with Heavy Reverb · https://freesound.org/people/Sheyvan/sounds/524285/
+Sheyvan · Impact: Duct-Tape on Earth · https://freesound.org/people/Sheyvan/sounds/525114/
+fthgurdy · Dog sniff 2 · https://freesound.org/people/fthgurdy/sounds/528939/
+TheGloomWorker · Creepy Antique German Music Box.wav · https://freesound.org/people/TheGloomWorker/sounds/546072/
+Sheyvan · Ambience: Deep Rumble · https://freesound.org/people/Sheyvan/sounds/546997/
+td6d · Dog - Snif - Sniffing - Animal - Breathing - Search.wav · https://freesound.org/people/td6d/sounds/547563/
+AlaskaRobotics · ratchet socket wrench tool · https://freesound.org/people/AlaskaRobotics/sounds/551497/
+casiba842 · Scared Male Heavy Breathing · https://freesound.org/people/casiba842/sounds/554307/
+nielstii · Fox scream in the forest · https://freesound.org/people/nielstii/sounds/554308/
+tonsil5 · Zombie Pain 1.wav · https://freesound.org/people/tonsil5/sounds/555424/
+jc.sg · Celery 1.wav · https://freesound.org/people/jc.sg/sounds/565624/
+Pagey1969 · deeper saw wood.wav · https://freesound.org/people/Pagey1969/sounds/566037/
+Sheyvan · Wood Break Planks Single 4 · https://freesound.org/people/Sheyvan/sounds/569461/
+Sheyvan · Wood Break Planks Multiple 6 · https://freesound.org/people/Sheyvan/sounds/569691/
+Sheyvan · Wood Break Planks Multiple 7 · https://freesound.org/people/Sheyvan/sounds/569692/
+Nox_Sound · Foley_Object_Metal_Chest_Open&Close_Mono.wav · https://freesound.org/people/Nox_Sound/sounds/570484/
+TRP · 180514 Heartbeat real TRP low freq loop.flac · https://freesound.org/people/TRP/sounds/570983/
+ost-soundwerkstatt · Metallsäge.WAV · https://freesound.org/people/ost-soundwerkstatt/sounds/571145/
+nakkivene66 · Shortwave radio static & tones · https://freesound.org/people/nakkivene66/sounds/583364/
+Lashim · Quick running breathing and panting.wav · https://freesound.org/people/Lashim/sounds/609482/
+Ioka7 · OBJCont-OPENCLOSE_Metall Box 08_IOKA_NONE_Hofefeld.wav · https://freesound.org/people/Ioka7/sounds/610894/
+Ioka7 · OBJCont-OPENCLOSE_Metall Box 01_IOKA_NONE_Hofefeld.wav · https://freesound.org/people/Ioka7/sounds/610895/
+Ioka7 · OBJCont-OPENCLOSE_Metall Box 07_IOKA_NONE_Hofefeld.wav · https://freesound.org/people/Ioka7/sounds/610901/
+Ioka7 · OBJCont-OPENCLOSE_Metall Box 06_IOKA_NONE_Hofefeld.wav · https://freesound.org/people/Ioka7/sounds/610902/
+Avreliy · ThrowGrenadeCloth.ogg · https://freesound.org/people/Avreliy/sounds/611613/
+xkeril · Switch of my kettle · https://freesound.org/people/xkeril/sounds/613917/
+abhisheky948 · Animal Dog Bark And Growl 01.wav · https://freesound.org/people/abhisheky948/sounds/625501/
+melle_teich · Tearing pieces of wood · https://freesound.org/people/melle_teich/sounds/628398/
+nicotep · heart · https://freesound.org/people/nicotep/sounds/632092/
+kevinkace · Crate Break 1.wav · https://freesound.org/people/kevinkace/sounds/66777/
+kevinkace · Crate Break 2.wav · https://freesound.org/people/kevinkace/sounds/66778/
+kevinkace · Crate Break 3.wav · https://freesound.org/people/kevinkace/sounds/66779/
+kevinkace · Crate Break 4.wav · https://freesound.org/people/kevinkace/sounds/66780/
+johanwestling · gun_.22mm_7.5mm_9mm_close_single_shots_m10.wav · https://freesound.org/people/johanwestling/sounds/377786/
+johanwestling · gun_9mm_15m_in_front_m10.wav · https://freesound.org/people/johanwestling/sounds/377789/
+NoonerBear · Taurus G2c Dry Trigger Pull · https://freesound.org/people/NoonerBear/sounds/589848/
+NoonerBear · Taurus G2c Magazine Release · https://freesound.org/people/NoonerBear/sounds/589845/
+ser%C3%B8ut%C5%8Dnin--depriv%C9%99d · A Glock handgun having its magazine removed and re-inserted // 3 takes · https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/854460/
+mahecic · Pocket Pistol Slide rack · https://freesound.org/people/mahecic/sounds/803266/
+GrayJoy · Brass bullet shell casing drop onto concrete, multiple takes · https://freesound.org/people/GrayJoy/sounds/210102/
+AnthonyChan0 · Mossberg 500A - 1 shot and pump · https://freesound.org/people/AnthonyChan0/sounds/159710/
+AugustSandberg · Shotgun range · https://freesound.org/people/AugustSandberg/sounds/677396/
+Zott820 · Pump Action Shotgun Cycle · https://freesound.org/people/Zott820/sounds/370344/
+Dentrabert · Loading Shotgun.wav · https://freesound.org/people/Dentrabert/sounds/673317/
+moosegravy · Sauer 404 close shot.wav · https://freesound.org/people/moosegravy/sounds/431834/
+straget · Rifle kaliber 6.5-55 compressed the spike by 12 dB.wav · https://freesound.org/people/straget/sounds/410552/
+michorvath · AR15 rifle shot · https://freesound.org/people/michorvath/sounds/427596/
+ser%C3%B8ut%C5%8Dnin--depriv%C9%99d · Ruger 10/22 rifle being reloaded while empty. Full sequence · https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/674748/
+MPierluissi · GUNRif_M1 GARAND RELOAD_MP.wav · https://freesound.org/people/MPierluissi/sounds/460855/
+pavelvon · Wind Whistling Window Frame.wav · https://freesound.org/people/pavelvon/sounds/396533/
+Comradar · tree_creak_4 · https://freesound.org/people/Comradar/sounds/797994/
+Profispiesser · FX SaSc Wood Window Door Rattle Small Impact Hit Wind Far 02.wav · https://freesound.org/people/Profispiesser/sounds/583058/
+Osvoldon · Big Structure Collision Heard from Inside · https://freesound.org/people/Osvoldon/sounds/653294/
+RutgerMuller · Plastic and Metal Objects Moving and Rolling in Large Concrete Basement.aif · https://freesound.org/people/RutgerMuller/sounds/104058/
+kyles · metal locker open close creaks slow groan.flac · https://freesound.org/people/kyles/sounds/454081/
+claretcanelon · Wood Creak.wav · https://freesound.org/people/claretcanelon/sounds/346140/
+C-V · Creaky floor.wav · https://freesound.org/people/C-V/sounds/588345/
+HowardV · DOOR LONG CREAK 5.wav · https://freesound.org/people/HowardV/sounds/393801/
+DJKaren · Open Window Banging In Wind · https://freesound.org/people/DJKaren/sounds/829588/
+lolamadeus · Heatpress squeaking and creaking.wav · https://freesound.org/people/lolamadeus/sounds/161222/
+kyles · chain light solid rattle various rough and soft SM leash3.flac · https://freesound.org/people/kyles/sounds/637356/
+Alex_hears_things · Rusty farm gate slowly opening and closing · https://freesound.org/people/Alex_hears_things/sounds/758861/
+RutgerMuller · Metal Radiator Tapped.aif · https://freesound.org/people/RutgerMuller/sounds/104370/
+sonscharcruterie · water dripping.mp3 · https://freesound.org/people/sonscharcruterie/sounds/536188/
+bruno.auzet · impacts.wav · https://freesound.org/people/bruno.auzet/sounds/525024/
+kyles · tree cut crack and fall in forest2 stereo.flac · https://freesound.org/people/kyles/sounds/637911/
+qubodup · Door Smash 1 · https://freesound.org/people/qubodup/sounds/218890/
+klakmart · BangingOilTank.wav · https://freesound.org/people/klakmart/sounds/108264/
+AlanCat · rockfall2a.wav · https://freesound.org/people/AlanCat/sounds/389303/
+Elanor1995 · Tawny owl.wav · https://freesound.org/people/Elanor1995/sounds/688869/
+nigelcoop · crow.wav · https://freesound.org/people/nigelcoop/sounds/75162/
+roisin.gleeson · Night_Breeze_Crickets_Kuipto_Forrest_adelaide_Australia_ambience 01.wav · https://freesound.org/people/roisin.gleeson/sounds/699141/
+vhio · WOODTonl Creaking of one branch, and pine forest ambience by a path, Rödeby, Sweden · https://freesound.org/people/vhio/sounds/811076/
+Jonas_Jocys · Winter windy forest.WAV · https://freesound.org/people/Jonas_Jocys/sounds/457534/
+Anya_Media · Forest, light rain.wav · https://freesound.org/people/Anya_Media/sounds/523391/
+shawnjamesseymour · Rain on roof recorded from attic.wav · https://freesound.org/people/shawnjamesseymour/sounds/107187/
+nomadas · Many drops of water in a big cave (Karstic system Ojo Guareña, Burgos, Spain) · https://freesound.org/people/nomadas/sounds/609161/
+Dredile · Dark Ambience - Abandoned Fields · https://freesound.org/people/Dredile/sounds/164272/
+sinewave1kHz · Wind_pine.wav · https://freesound.org/people/sinewave1kHz/sounds/202989/
+Joth · Contemplation · https://opengameart.org/content/contemplation-0
+CleytonKauffman · Ambient Horror Track 01 · https://opengameart.org/content/ambient-horror-track-01
+Tsorthan Grove · Eyes in the Shadows · https://opengameart.org/content/eyes-in-the-shadows
+Scott Buckley · Eyes In The Void · https://www.scottbuckley.com.au/library/eyes-in-the-void/ · sous licence CC BY 4.0 et non CC0 · 'Eyes In The Void' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+jcmbo369 · TheEternalLighthouse - a soft slow piano with basic chords and Rythm for my book promo video · https://freesound.org/people/jcmbo369/sounds/819108/
+vitalezzz · Wasteland Caravan · https://opengameart.org/content/wasteland-caravan
+Kinoton · Micheal Bay Hit · https://freesound.org/people/Kinoton/sounds/347561/
+RutgerMuller · Glass Windows Shaking.aif · https://freesound.org/people/RutgerMuller/sounds/104347/
+bsumusictech · Sheet metal shake and drag.wav · https://freesound.org/people/bsumusictech/sounds/62332/
+giddster · Twigs snapping 2 · https://freesound.org/people/giddster/sounds/437354/
+Nox_Sound · Foley_Natural_Wood_Barks_Crush_Mono.wav · https://freesound.org/people/Nox_Sound/sounds/558380/
+thesecretmachine · SLAM_1-2.aif · https://freesound.org/people/thesecretmachine/sounds/62887/
+giddster · Zombie breathing · https://freesound.org/people/giddster/sounds/394941/
+Xfrtrex · zombie-growls · https://freesound.org/people/Xfrtrex/sounds/769200/
+dreggsome · zombie death · https://freesound.org/people/dreggsome/sounds/744096/
+Darsycho · zombie moans.ogg · https://freesound.org/people/Darsycho/sounds/442123/
+SpliceSound · 01-20 Footsteps, sneakers on dry leaves.wav · https://freesound.org/people/SpliceSound/sounds/218305/
+TILIADESIGN · Footsteps - Exterior - running and stop, dirty, stony path · https://freesound.org/people/TILIADESIGN/sounds/591533/
+nayahnaidoo · Sniff OWI.wav · https://freesound.org/people/nayahnaidoo/sounds/656052/
+Ogrebane · Monster Sound Effects 2 · https://opengameart.org/content/monster-sound-effects-2
+Darsycho · Monster snarls · https://opengameart.org/content/monster-snarls
+Darsycho, MrPokephile, magnuswaker · Montage : un grondement bref, puis la gueule se referme dans la chair · https://freesound.org/people/Darsycho/sounds/443404/
+neilraouf · Monster, Creature, Zombie, Lion, Tiger · https://freesound.org/people/neilraouf/sounds/835644/
+qubodup · Wildlife Creature Warning Howl · https://freesound.org/people/qubodup/sounds/743078/
+melle_teich · Animal footsteps on dry leaves · https://freesound.org/people/melle_teich/sounds/628400/
+qubodup · Dog Running Past · https://freesound.org/people/qubodup/sounds/827320/
+Karma-Ron · Dragon Sounds Heavy Breathing Sliced.wav · https://freesound.org/people/Karma-Ron/sounds/547826/
+rsmck · Roaring Beast · https://freesound.org/people/rsmck/sounds/687315/
+NeoSpica · Rock Smash · https://freesound.org/people/NeoSpica/sounds/512243/
+LucasDuff · Creature Reeling From an Attack · https://freesound.org/people/LucasDuff/sounds/673811/
+SnowFightStudios · Devil Demon_Grunts Moans Dying.mp3 · https://freesound.org/people/SnowFightStudios/sounds/643684/
+Breviceps · Dinosaur falls to the ground · https://freesound.org/people/Breviceps/sounds/457531/
+Darsycho · Big scary troll sounds · https://opengameart.org/content/big-scary-troll-sounds
+camdenavenue · foley, forest footsteps, crunch, dirt · https://freesound.org/people/camdenavenue/sounds/869611/
+Whats_The_Frequency_Kennett · Walking through long grass and brush on wet ground wearing boots male · https://freesound.org/people/Whats_The_Frequency_Kennett/sounds/760861/
+Nox_Sound · Footsteps_Boots_Gritty_Ground_(Gravel).wav · https://freesound.org/people/Nox_Sound/sounds/530589/
+Kinoton · Footsteps Leather Concrete · https://freesound.org/people/Kinoton/sounds/546827/
+Vrymaa · Footsteps Boots - Wood stairs, walk & run · https://freesound.org/people/Vrymaa/sounds/735343/
+SoftDistortionFX · Metal Footsteps · https://freesound.org/people/SoftDistortionFX/sounds/398937/
+SoundDesignForYou · Landing On The Ground [6] · https://freesound.org/people/SoundDesignForYou/sounds/646663/
+leonelmail · BODY FALL - V HVY - DIRT · https://freesound.org/people/leonelmail/sounds/504626/
+AbuNijmeh · Heavy_Breathing.wav · https://freesound.org/people/AbuNijmeh/sounds/319103/
+darranambler · Heavy Breathing Man/Boy.WAV · https://freesound.org/people/darranambler/sounds/321669/
+Nox_Sound · Male_Breath_Scared_Frozen_Loop_Stereo.wav · https://freesound.org/people/Nox_Sound/sounds/554906/
+LostLewie · Irregular Heartbeat.wav · https://freesound.org/people/LostLewie/sounds/337800/
+13GPanska_Jirova_Tereza · 10. Duct_tape.WAV · https://freesound.org/people/13GPanska_Jirova_Tereza/sounds/378267/
+buzzatsea · fork stabbing food eating clinking plate.wav · https://freesound.org/people/buzzatsea/sounds/463902/
+BeneGe · single-deo-spray-stero.flac · https://freesound.org/people/BeneGe/sounds/453176/
+megashroom · Inhaler  Puff 170427_1464.wav · https://freesound.org/people/megashroom/sounds/390174/
+TheWoodlandNomad · Torch Click-Assorted · https://freesound.org/people/TheWoodlandNomad/sounds/363087/
+qubodup · 37 hits/punches · https://opengameart.org/content/37-hitspunches
+kyles · knife slice cut saw flesh butcher.flac · https://freesound.org/people/kyles/sounds/637641/
+ericnorcross81 · Bone Breaks (celery snaps) · https://freesound.org/people/ericnorcross81/sounds/574752/
+burbujafilms, LunaFarrowe · Montage : masse sourde sur un gros sac plein · https://freesound.org/people/burbujafilms/sounds/392008/
+pablodavilla · HAMMER_1.wav · https://freesound.org/people/pablodavilla/sounds/592112/
+OMogadime · WGSH_Whoosh_ODIMog_OWISFX · https://freesound.org/people/OMogadime/sounds/766759/
+scotthopkins · WhooshSFX_1.wav · https://freesound.org/people/scotthopkins/sounds/351724/
+spycrah · Sword clash 1.wav · https://freesound.org/people/spycrah/sounds/471095/
+magnuswaker · Gore Impact - "LOT OF HEART" · https://freesound.org/people/magnuswaker/sounds/641046/
+NoonerBear · Taurus G2c Fabric Holster · https://freesound.org/people/NoonerBear/sounds/589846/
+cedarstudios · shotgun targetside.mp3 · https://freesound.org/people/cedarstudios/sounds/148841/
+serøutōnin--deprivəd · A ruger 10/22LR rifle being shot further away w/ forest reverb · https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/723532/
+michorvath · 9mm pistol load and chamber · https://freesound.org/people/michorvath/sounds/427593/
+TotallyPhilip · Remington 870 12 gauge shotgun pump racking cha chock · https://freesound.org/people/TotallyPhilip/sounds/755495/
+Zott820 · Mosin Nagant Bolt Action Cycle · https://freesound.org/people/Zott820/sounds/370345/
+GryffDavid · Bouncing Shell Casings (Various Sizes) · https://freesound.org/people/GryffDavid/sounds/318964/
+magnuswaker · Meat Slap 1 · https://freesound.org/people/magnuswaker/sounds/540077/
+Nox_Sound · Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav · https://freesound.org/people/Nox_Sound/sounds/495390/
+Fission9 · Tumbling Rocks · https://freesound.org/people/Fission9/sounds/488660/
+Mystikuum · breaking_glass.wav · https://freesound.org/people/Mystikuum/sounds/376462/
+felix.blume · Wood fire crackling, near flames · https://freesound.org/people/felix.blume/sounds/779877/
+cryptidcat · Twin Bell Alarm Clock Continuous Ringing · https://freesound.org/people/cryptidcat/sounds/743963/
+Pablobd · Lighter + Fuse (mechero + mecha).wav · https://freesound.org/people/Pablobd/sounds/490518/
+Breviceps, craigsmith, MWsfx, ThabzMalik · Montage : ressort de fer tendu cran par cran, puis gros verrou d'acier · https://freesound.org/people/Breviceps/sounds/515292/
+fractionalist · Steel Spring Bear Trap · https://freesound.org/people/fractionalist/sounds/644245/
+jpjurilla · rattling of cans.wav · https://freesound.org/people/jpjurilla/sounds/562407/
+ValentinPetiteau · Tin can - small - handle - pick up - put down - metallic.wav · https://freesound.org/people/ValentinPetiteau/sounds/624489/
+altfuture · Steam · https://freesound.org/people/altfuture/sounds/174628/
+wyskoj · Heavy explosion in forest debris tree falling.flac · https://freesound.org/people/wyskoj/sounds/530163/
+xkeril · Axe chopping wood · https://freesound.org/people/xkeril/sounds/753925/
+Sonoticai · Fingers Rustling Through Plant.wav · https://freesound.org/people/Sonoticai/sounds/523776/
+Ranne_Madsen · Tiroir fouillé.WAV · https://freesound.org/people/Ranne_Madsen/sounds/478862/
+Timmeh515 · Backpack Rummaging · https://freesound.org/people/Timmeh515/sounds/413277/
+kyles · sheet metal pieces drag on workshop floor various3.flac · https://freesound.org/people/kyles/sounds/453367/
+LampEight · Wood panel board cracking snapping long · https://freesound.org/people/LampEight/sounds/400645/
+draftcraft · Metal lid closed and opened · https://freesound.org/people/draftcraft/sounds/434341/
+kyles · door wood cabinet creaks slow open close.flac · https://freesound.org/people/kyles/sounds/637483/
+j1987 · cupboardclose.wav · https://freesound.org/people/j1987/sounds/79386/
+ProductionNow · Ripping Apart Carcass.wav · https://freesound.org/people/ProductionNow/sounds/234236/
+Mihacappy · nailing.wav · https://freesound.org/people/Mihacappy/sounds/850175/
+C-V · Diesel idle 2.wav · https://freesound.org/people/C-V/sounds/565597/
+canucklovingbrit · Truck-Diesel 07Dodge Rev.mp3 · https://freesound.org/people/canucklovingbrit/sounds/478125/
+jusebago · motor de camion / truck engine · https://freesound.org/people/jusebago/sounds/515040/
+rabbydaw · air_brakes_loud_fade_out.wav · https://freesound.org/people/rabbydaw/sounds/504865/
+LOVEBURD · Van rear doors.wav · https://freesound.org/people/LOVEBURD/sounds/329623/
+kyles · truck pickup door open close real nice slam.flac · https://freesound.org/people/kyles/sounds/450225/
+Vrymaa · Lock - strong door · https://freesound.org/people/Vrymaa/sounds/734641/
+AardsReal · Pouring From Bottle 2 · https://freesound.org/people/AardsReal/sounds/845134/
+harrisonlace · MTLimpt_Metal Impact Medium Bang Resonate x17 · https://freesound.org/people/harrisonlace/sounds/798843/
+kyles · door wood old heavy kick open good impact 1 with rattle 1 without.wav · https://freesound.org/people/kyles/sounds/452609/
+Bibbly10 · shed_falling_over.wav · https://freesound.org/people/Bibbly10/sounds/652709/
+nettimato · mini crossbow foley · https://freesound.org/people/nettimato/sounds/350345/
+14F_Panska_Dittrichova_Diana, perspektywa_tn · Montage : le marteau du forgeron sur l'enclume, quatre coups secs · https://freesound.org/people/14F_Panska_Dittrichova_Diana/sounds/420102/
+quantumriver · Radio tuning-static-interference · https://freesound.org/people/quantumriver/sounds/552160/
+SomeoneCool15 · Light Switch Click On and Off · https://freesound.org/people/SomeoneCool15/sounds/423512/
+Nightflame · Small Thuds · https://freesound.org/people/Nightflame/sounds/397601/
+mateusboga · Opening a book · https://freesound.org/people/mateusboga/sounds/614081/
+j1987 · page_flipping.wav · https://freesound.org/people/j1987/sounds/573068/
+breadparticles · backpack rustling sounds · https://freesound.org/people/breadparticles/sounds/657832/
+jpjurilla · putting some solid objects on the table.wav · https://freesound.org/people/jpjurilla/sounds/562713/
+vibe_crc, Pagey1969, kyles, johnnydekk, Loinnats, zembacraftworks · Montage : clé posée, deux coups de marteau, lime, clé à cliquet, boulon qui tombe, pince · https://freesound.org/people/vibe_crc/sounds/59323/
+rui_aires · writing_pencil_2.aif · https://freesound.org/people/rui_aires/sounds/365891/
+kerozenne · Temple Gong 1 · https://freesound.org/people/kerozenne/sounds/803158/
+robertmcdonald, MathewHenry, Indian_gamer2005 · Montage : deux coups de grand tambour et accord de piano très grave · https://freesound.org/people/robertmcdonald/sounds/139506/
+
+Son 3D au casque · d'après les mesures SADIE II, sujet D1, © 2018 University of York, licence Apache 2.0 (texte plus bas), rendues par OpenAL Soft. Égalisées pour Rovehold.
+https://www.york.ac.uk/sadie-project/database.html
+
+Thème du menu · « The Last Refuge », fourni par Aurélien ALTARRIBA et créé avec l’aide de l’IA. Il ne relève pas de la licence CC0.
+
+Polices libres livrées avec Rovehold, sous SIL Open Font License 1.1.
+
+Selawik (selawk.ttf, selawksb.ttf) · Copyright 2015, Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. https://github.com/microsoft/Selawik
+Barlow Semi Condensed (BarlowSemiCondensed-Bold.ttf) · Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Courier Prime (CourierPrime-Bold.ttf) · Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
+Kalam (Kalam-Regular.ttf) · Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+IBM Plex Mono (IBMPlexMono-SemiBold.ttf), pour les flèches · Copyright © 2017 IBM Corp. with Reserved Font Name "Plex". https://github.com/IBM/plex
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Godot Engine 4.8 (https://godotengine.org/license/)
+Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Godot Engine
+© 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat]
+
+Bullet Continuous Collision Detection and Physics Library
+© 2011, Ole Kniemeyer, MAXON, www.maxon.net, 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat and Zlib]
+© 2003-2008, Erwin Coumans, 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat and Zlib]
+© 2007, Starbreeze Studios, 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat and Zlib]
+
+Linux AppStream Metadata File
+© 2017-2022, Rémi Verschelde   [CC0-1.0]
+
+Godot Engine logo
+© 2017, Andrea Calabró   [CC-BY-4.0]
+
+Betsy
+© 2020-2022, Matias N. Goldberg   [Expat]
+
+Chipmunk2D Joint Constraints
+© 2007, Scott Lembcke   [Expat]
+
+Open Dynamics Engine
+© 2001-2003, Russell L. Smith, Alen Ladavac, Nguyen Binh   [BSD-3-clause]
+
+Jolt Physics
+© 2021, Jorrit Rouwe, 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat]
+© 2021, Jorrit Rouwe   [Expat]
+
+Joint Non-Local Means (JNLM) denoiser
+© 2020, Manuel Prandini, 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat]
+
+The Android Open Source Project
+© 2016-2020, The Android Open Source Project   [Apache-2.0]
+
+ProcessPhoenix
+© 2015, Jake Wharton   [Apache-2.0]
+
+Robert Penner's Easing Functions
+© 2001, Robert Penner, 2014-present, Godot Engine contributors, 2007-2014, Juan Linietsky, Ariel Manzur   [Expat]
+
+CozyCubeGames' trail and lines plugin
+© 2024, CozyCubeGames   [Expat]
+
+NVidia's FXAA 3.11, simplified by Simon Rodriguez
+© 2014-2015, NVIDIA CORPORATION, 2017 Simon Rodriguez   [BSD-3-clause and Expat]
+
+Intel ASSAO and related files
+© 2016, Intel Corporation   [Expat]
+
+Temporal Anti-Aliasing resolve implementation
+© 2016, Panos Karabelas   [Expat]
+
+Subpixel Morphological Antialiasing
+© 2013, Jorge Jimenez, 2013, Jose I. Echevarria, 2013, Belen Masia, 2013, Fernando Navarro, 2013, Diego Gutierrez   [Expat]
+
+AccessKit
+© 2023, The AccessKit Authors.   [Expat]
+
+AMD FidelityFX Super Resolution
+© 2021, Advanced Micro Devices, Inc.   [Expat]
+
+AMD FidelityFX Super Resolution 2
+© 2022-2023, Advanced Micro Devices, Inc.   [Expat]
+
+ANGLE
+© 2018, The ANGLE Project Authors.   [BSD-3-clause]
+
+Arm ASTC Encoder
+© 2011-2025, Arm Limited   [Apache-2.0]
+
+Basis Universal
+© 2019-2025, Binomial LLC.   [Apache-2.0]
+
+Brotli
+© 2009, 2010, 2013-2016 by the Brotli Authors.   [Expat]
+
+CA certificates
+© Mozilla Contributors   [MPL-2.0]
+
+Clipper2
+© 2010-2025, Angus Johnson   [BSL-1.0]
+
+Convection Texture Tools Stand-Alone Kernels
+© 2018, Eric Lasota, 2018, Microsoft Corp.   [Expat]
+
+D3D12 Memory Allocator
+© 2019-2026, Advanced Micro Devices, Inc.   [Expat]
+
+DirectX Headers
+© Microsoft Corporation   [Expat]
+
+doctest
+© 2016-2023, Viktor Kirilov   [Expat]
+
+dr_libs
+© 2020, David Reid   [Unlicense or MIT-0]
+
+Embree
+© 2009-2021 Intel Corporation   [Apache-2.0]
+
+ENet
+© 2002-2024, Lee Salzman   [Expat]
+
+etcpak
+© 2013-2026, Bartosz Taudul   [BSD-3-clause]
+
+DroidSans font
+© 2008, The Android Open Source Project   [Apache-2.0]
+
+Inter font
+© 2016, The Inter Project Authors   [OFL-1.1]
+
+JetBrains Mono font
+© 2020, JetBrains s.r.o.   [OFL-1.1]
+
+Noto Sans font
+© 2012, Google Inc.   [OFL-1.1]
+
+Open Sans font
+© 2020, The Open Sans Project Authors   [OFL-1.1]
+
+Vazirmatn font
+© 2015, The Vazirmatn Project Authors.   [OFL-1.1]
+
+The FreeType Project
+© 1996-2026, David Turner, Robert Wilhelm, and Werner Lemberg.   [FTL]
+
+GamepadMotionHelpers
+© 2020-2023, Julian "Jibb" Smart   [Expat]
+
+glad
+© 2013-2022, David Herberth, 2013-2020, The Khronos Group Inc.   [CC0-1.0 and Apache-2.0]
+
+glslang
+© 2015-2020, Google, Inc., 2014-2020, The Khronos Group Inc, 2002, NVIDIA Corporation.   [glslang]
+
+Graphite engine
+© 2010, SIL International   [Expat]
+
+Grisu2 float serialization algorithm
+© 2009, Florian Loitsch, 2018-2023, The simdjson authors   [Expat and Apache-2.0]
+
+HarfBuzz text shaping library
+© 2010-2022, Google, Inc., 2015-2020, Ebrahim Byagowi, 2019,2020, Facebook, Inc., 2012, 2015, Mozilla Foundation, 2011, Codethink Limited, 2008, 2010, Nokia Corporation and/or its subsidiary(-ies), 2009, Keith Stribley, 2011, Martin Hosken and SIL International, 2007, Chris Wilson, 2005-2006, 2020-2023, Behdad Esfahbod, 2004, 2007-2010, 2013, 2021-2023, Red Hat, Inc., 1998-2005, David Turner and Werner Lemberg, 2016, Igalia, S.L., 2022, Matthias Clasen, 2018, 2021, Khaled Hosny, 2018-2020, Adobe, Inc., 2013-2015, Alexei Podtelezhnikov   [HarfBuzz]
+
+International Components for Unicode
+© 1991-2026, Unicode, Inc.   [Unicode]
+
+libbacktrace
+© 2012-2021, Free Software Foundation, Inc.   [BSD-3-clause]
+
+libjpeg-turbo
+© 2009-2025, D. R. Commander, 2015, Viktor Szathmáry., 1991-2020, Thomas G. Lane, Guido Vollbeding   [BSD-3-clause and IJG]
+
+KTX
+© 2013-2020, Mark Callow, 2010-2020 The Khronos Group, Inc.   [Apache-2.0]
+
+OggVorbis
+© 2002, Xiph.org Foundation   [BSD-3-clause]
+© 2002-2020, Xiph.org Foundation   [BSD-3-clause]
+
+libpng
+© 1995-2026, The PNG Reference Library Authors., 2018-2026, Cosmin Truta., 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson., 1996-1997, Andreas Dilger., 1995-1996, Guy Eric Schalnat, Group 42, Inc.   [Zlib]
+
+OggTheora
+© 2002-2009, Xiph.org Foundation   [BSD-3-clause]
+
+WebP codec
+© 2010, Google Inc.   [BSD-3-clause]
+
+Manifold
+© 2020-2026, The Manifold Authors   [Apache-2.0]
+
+Mbed TLS
+© The Mbed TLS Contributors   [Apache-2.0]
+
+meshoptimizer
+© 2016-2026, Arseny Kapoulkine   [Expat]
+
+metal-cpp
+© 2024, Apple Inc.   [Apache-2.0]
+
+mingw-std-threads
+© 2016, Mega Limited   [BSD-2-clause]
+
+MiniUPnP Project
+© 2005-2025, Thomas Bernard   [BSD-3-clause]
+
+MiniZip
+© 1998-2026, Gilles Vollant, 2007-2008, Even Rouault, 2009-2010, Mathias Svensson   [Zlib]
+
+bcdec
+© 2022, Sergii Kudlai   [Unlicense or Expat]
+
+Fast Filtering of Reflection Probes
+© 2016, Activision Publishing, Inc.   [Expat]
+
+FastLZ
+© 2005-2020, Ariya Hidayat   [Expat]
+
+FastNoise Lite
+© 2023, Jordan Peck and contributors   [Expat]
+
+libjingle
+© 2012-2013, Google Inc.   [BSD-3-clause]
+
+NVIDIA NVAPI (minimal excerpt)
+© 2019-2022, NVIDIA Corporation   [Expat]
+
+OK Lab color space
+© 2021, Björn Ottosson   [Expat]
+
+Minimal PCG32 implementation
+© 2014, M.E. O'Neill   [Apache-2.0]
+
+PolyPartition / Triangulator
+© 2011-2021, Ivan Fratric and contributors   [Expat]
+
+Quite OK Audio Format
+© 2023, Dominic Szablewski   [Expat]
+
+r128 library
+© Alan Hickman   [Unlicense]
+
+SMAZ
+© 2006-2009, Salvatore Sanfilippo   [BSD-3-clause]
+
+SMOL-V
+© 2016-2024, Aras Pranckevicius   [Unlicense or Expat]
+
+stb libraries
+© Sean Barrett   [Unlicense or Expat]
+
+YUV2RGB
+© 2008-2011, Robin Watts   [BSD-2-clause]
+
+Multi-channel signed distance field generator
+© 2014-2025, Viktor Chlumsky   [Expat]
+
+OffsetAllocator
+© 2023, Sebastian Aaltonen   [Expat]
+
+OpenXR Loader
+© 2020-2026, The Khronos Group Inc.   [Apache-2.0]
+
+PCRE2
+© 1997-2007, University of Cambridge, 2007-2024, Philip Hazel, 2009-2024, Zoltan Herczeg   [BSD-3-clause]
+
+re-spirv
+© 2024, renderbag and contributors   [Expat]
+
+Recast
+© 2009, Mikko Mononen   [Zlib]
+
+RVO2
+© 2016, University of North Carolina at Chapel Hill   [Apache-2.0]
+
+SDL
+© 1997-2026, Sam Lantinga   [Zlib]
+
+hidapi
+© 2010, Alan Ott, Signal 11 Software   [BSD-3-clause]
+
+SPIRV-Cross
+© 2015-2021, Arm Limited   [Apache-2.0 or Expat]
+
+SPIRV-Headers
+© 2015-2024, The Khronos Group Inc.   [Expat]
+
+SPIRV-Reflect
+© 2017-2022, Google Inc.   [Apache-2.0]
+
+Swappy
+© 2019, The Android Open Source Project   [Apache-2.0]
+
+ThorVG
+© 2020-2026, The ThorVG Project   [Expat]
+
+TinyEXR
+© 2014-2021, Syoyo Fujita, 2002, Industrial Light & Magic, a division of Lucas Digital Ltd. LLC   [BSD-3-clause]
+
+ufbx
+© 2020, Samuli Raivio   [Expat]
+
+V-HACD
+© 2011, Khaled Mamou, 2003-2009, Erwin Coumans   [BSD-3-clause]
+
+volk
+© 2018-2025, Arseny Kapoulkine   [Expat]
+
+Vulkan Headers
+© 2015-2025, The Khronos Group Inc., 2015-2025, Valve Corporation, 2015-2025, LunarG, Inc.   [Apache-2.0]
+
+Vulkan Memory Allocator
+© 2017-2025, Advanced Micro Devices, Inc.   [Expat]
+
+Wayland core protocol
+© 2008-2012, Kristian Høgsberg, 2010-2012, Intel Corporation, 2011, Benjamin Franzke, 2012, Collabora, Ltd.   [Expat]
+
+Wayland protocols
+© 2008-2013, Kristian Høgsberg, 2010-2013, Intel Corporation, 2013, Rafael Antognolli, 2013, Jasper St. Pierre, 2014, Jonas Ådahl, 2014, Jason Ekstrand, 2014-2015, Collabora, Ltd., 2015, Red Hat Inc.   [Expat]
+
+Mesa Wayland protocols
+© 2008-2011, Kristian Høgsberg, 2010-2011, Intel Corporation   [X11]
+
+Wslay
+© 2011, 2012, 2015, Tatsuhiro Tsujikawa   [Expat]
+
+xatlas
+© 2018-2020, Jonathan Young, 2013, Thekla, Inc, 2006, NVIDIA Corporation, Ignacio Castano   [Expat]
+
+zlib
+© 1995-2026, Jean-loup Gailly and Mark Adler   [Zlib]
+
+Zstandard
+© Meta Platforms, Inc. and affiliates.   [BSD-3-clause]
+
+Apache-2.0
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction,
+and distribution as defined by Sections 1 through 9 of this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by
+the copyright owner that is granting the License.
+
+"Legal Entity" shall mean the union of the acting entity and all
+other entities that control, are controlled by, or are under common
+control with that entity. For the purposes of this definition,
+"control" means (i) the power, direct or indirect, to cause the
+direction or management of such entity, whether by contract or
+otherwise, or (ii) ownership of fifty percent (50%) or more of the
+outstanding shares, or (iii) beneficial ownership of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity
+exercising permissions granted by this License.
+
+"Source" form shall mean the preferred form for making modifications,
+including but not limited to software source code, documentation
+source, and configuration files.
+
+"Object" form shall mean any form resulting from mechanical
+transformation or translation of a Source form, including but
+not limited to compiled object code, generated documentation,
+and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or
+Object form, made available under the License, as indicated by a
+copyright notice that is included in or attached to the work
+(an example is provided in the Appendix below).
+
+"Derivative Works" shall mean any work, whether in Source or Object
+form, that is based on (or derived from) the Work and for which the
+editorial revisions, annotations, elaborations, or other modifications
+represent, as a whole, an original work of authorship. For the purposes
+of this License, Derivative Works shall not include works that remain
+separable from, or merely link (or bind by name) to the interfaces of,
+the Work and Derivative Works thereof.
+
+"Contribution" shall mean any work of authorship, including
+the original version of the Work and any modifications or additions
+to that Work or Derivative Works thereof, that is intentionally
+submitted to Licensor for inclusion in the Work by the copyright owner
+or by an individual or Legal Entity authorized to submit on behalf of
+the copyright owner. For the purposes of this definition, "submitted"
+means any form of electronic, verbal, or written communication sent
+to the Licensor or its representatives, including but not limited to
+communication on electronic mailing lists, source code control systems,
+and issue tracking systems that are managed by, or on behalf of, the
+Licensor for the purpose of discussing and improving the Work, but
+excluding communication that is conspicuously marked or otherwise
+designated in writing by the copyright owner as "Not a Contribution."
+
+"Contributor" shall mean Licensor and any individual or Legal Entity
+on behalf of whom a Contribution has been received by Licensor and
+subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+this License, each Contributor hereby grants to You a perpetual,
+worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+copyright license to reproduce, prepare Derivative Works of,
+publicly display, publicly perform, sublicense, and distribute the
+Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+this License, each Contributor hereby grants to You a perpetual,
+worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+(except as stated in this section) patent license to make, have made,
+use, offer to sell, sell, import, and otherwise transfer the Work,
+where such license applies only to those patent claims licensable
+by such Contributor that are necessarily infringed by their
+Contribution(s) alone or by combination of their Contribution(s)
+with the Work to which such Contribution(s) was submitted. If You
+institute patent litigation against any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Work
+or a Contribution incorporated within the Work constitutes direct
+or contributory patent infringement, then any patent licenses
+granted to You under this License for that Work shall terminate
+as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+Work or Derivative Works thereof in any medium, with or without
+modifications, and in Source or Object form, provided that You
+meet the following conditions:
+
+(a) You must give any other recipients of the Work or
+Derivative Works a copy of this License; and
+
+(b) You must cause any modified files to carry prominent notices
+stating that You changed the files; and
+
+(c) You must retain, in the Source form of any Derivative Works
+that You distribute, all copyright, patent, trademark, and
+attribution notices from the Source form of the Work,
+excluding those notices that do not pertain to any part of
+the Derivative Works; and
+
+(d) If the Work includes a "NOTICE" text file as part of its
+distribution, then any Derivative Works that You distribute must
+include a readable copy of the attribution notices contained
+within such NOTICE file, excluding those notices that do not
+pertain to any part of the Derivative Works, in at least one
+of the following places: within a NOTICE text file distributed
+as part of the Derivative Works; within the Source form or
+documentation, if provided along with the Derivative Works; or,
+within a display generated by the Derivative Works, if and
+wherever such third-party notices normally appear. The contents
+of the NOTICE file are for informational purposes only and
+do not modify the License. You may add Your own attribution
+notices within Derivative Works that You distribute, alongside
+or as an addendum to the NOTICE text from the Work, provided
+that such additional attribution notices cannot be construed
+as modifying the License.
+
+You may add Your own copyright statement to Your modifications and
+may provide additional or different license terms and conditions
+for use, reproduction, or distribution of Your modifications, or
+for any such Derivative Works as a whole, provided Your use,
+reproduction, and distribution of the Work otherwise complies with
+the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+any Contribution intentionally submitted for inclusion in the Work
+by You to the Licensor shall be under the terms and conditions of
+this License, without any additional terms or conditions.
+Notwithstanding the above, nothing herein shall supersede or modify
+the terms of any separate license agreement you may have executed
+with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade
+names, trademarks, service marks, or product names of the Licensor,
+except as required for reasonable and customary use in describing the
+origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+agreed to in writing, Licensor provides the Work (and each
+Contributor provides its Contributions) on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied, including, without limitation, any warranties or conditions
+of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+PARTICULAR PURPOSE. You are solely responsible for determining the
+appropriateness of using or redistributing the Work and assume any
+risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory,
+whether in tort (including negligence), contract, or otherwise,
+unless required by applicable law (such as deliberate and grossly
+negligent acts) or agreed to in writing, shall any Contributor be
+liable to You for damages, including any direct, indirect, special,
+incidental, or consequential damages of any character arising as a
+result of this License or out of the use or inability to use the
+Work (including but not limited to damages for loss of goodwill,
+work stoppage, computer failure or malfunction, or any and all
+other commercial damages or losses), even if such Contributor
+has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+the Work or Derivative Works thereof, You may choose to offer,
+and charge a fee for, acceptance of support, warranty, indemnity,
+or other liability obligations and/or rights consistent with this
+License. However, in accepting such obligations, You may act only
+on Your own behalf and on Your sole responsibility, not on behalf
+of any other Contributor, and only if You agree to indemnify,
+defend, and hold each Contributor harmless for any liability
+incurred by, or claims asserted against, such Contributor by reason
+of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+
+To apply the Apache License to your work, attach the following
+boilerplate notice, with the fields enclosed by brackets "[]"
+replaced with your own identifying information. (Don't include
+the brackets!)  The text should be enclosed in the appropriate
+comment syntax for the file format. We also recommend that a
+file or class name and description of purpose be included on the
+same "printed page" as the copyright notice for easier
+identification within third-party archives.
+
+Copyright [yyyy] [name of copyright owner]
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+BSD-2-clause
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+BSD-3-clause
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+
+
+BSL-1.0
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+CC0-1.0
+CC0 1.0 Universal
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator and
+subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the
+purpose of contributing to a commons of creative, cultural and scientific
+works ("Commons") that the public can reliably and without fear of later
+claims of infringement build upon, modify, incorporate in other works, reuse
+and redistribute as freely as possible in any form whatsoever and for any
+purposes, including without limitation commercial purposes. These owners may
+contribute to the Commons to promote the ideal of a free culture and the
+further production of creative, cultural and scientific works, or to gain
+reputation or greater distribution for their Work in part through the use and
+efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation
+of additional consideration or compensation, the person associating CC0 with a
+Work (the "Affirmer"), to the extent that he or she is an owner of Copyright
+and Related Rights in the Work, voluntarily elects to apply CC0 to the Work
+and publicly distribute the Work under its terms, with knowledge of his or her
+Copyright and Related Rights in the Work and the meaning and intended legal
+effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not limited
+to, the following:
+
+i. the right to reproduce, adapt, distribute, perform, display, communicate,
+and translate a Work;
+
+ii. moral rights retained by the original author(s) and/or performer(s);
+
+iii. publicity and privacy rights pertaining to a person's image or likeness
+depicted in a Work;
+
+iv. rights protecting against unfair competition in regards to a Work,
+subject to the limitations in paragraph 4(a), below;
+
+v. rights protecting the extraction, dissemination, use and reuse of data in
+a Work;
+
+vi. database rights (such as those arising under Directive 96/9/EC of the
+European Parliament and of the Council of 11 March 1996 on the legal
+protection of databases, and under any national implementation thereof,
+including any amended or successor version of such directive); and
+
+vii. other similar, equivalent or corresponding rights throughout the world
+based on applicable law or treaty, and any national implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention of,
+applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and
+unconditionally waives, abandons, and surrenders all of Affirmer's Copyright
+and Related Rights and associated claims and causes of action, whether now
+known or unknown (including existing as well as future claims and causes of
+action), in the Work (i) in all territories worldwide, (ii) for the maximum
+duration provided by applicable law or treaty (including future time
+extensions), (iii) in any current or future medium and for any number of
+copies, and (iv) for any purpose whatsoever, including without limitation
+commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes
+the Waiver for the benefit of each member of the public at large and to the
+detriment of Affirmer's heirs and successors, fully intending that such Waiver
+shall not be subject to revocation, rescission, cancellation, termination, or
+any other legal or equitable action to disrupt the quiet enjoyment of the Work
+by the public as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason be
+judged legally invalid or ineffective under applicable law, then the Waiver
+shall be preserved to the maximum extent permitted taking into account
+Affirmer's express Statement of Purpose. In addition, to the extent the Waiver
+is so judged Affirmer hereby grants to each affected person a royalty-free,
+non transferable, non sublicensable, non exclusive, irrevocable and
+unconditional license to exercise Affirmer's Copyright and Related Rights in
+the Work (i) in all territories worldwide, (ii) for the maximum duration
+provided by applicable law or treaty (including future time extensions), (iii)
+in any current or future medium and for any number of copies, and (iv) for any
+purpose whatsoever, including without limitation commercial, advertising or
+promotional purposes (the "License"). The License shall be deemed effective as
+of the date CC0 was applied by Affirmer to the Work. Should any part of the
+License for any reason be judged legally invalid or ineffective under
+applicable law, such partial invalidity or ineffectiveness shall not
+invalidate the remainder of the License, and in such case Affirmer hereby
+affirms that he or she will not (i) exercise any of his or her remaining
+Copyright and Related Rights in the Work or (ii) assert any associated claims
+and causes of action with respect to the Work, in either case contrary to
+Affirmer's express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+a. No trademark or patent rights held by Affirmer are waived, abandoned,
+surrendered, licensed or otherwise affected by this document.
+
+b. Affirmer offers the Work as-is and makes no representations or warranties
+of any kind concerning the Work, express, implied, statutory or otherwise,
+including without limitation warranties of title, merchantability, fitness
+for a particular purpose, non infringement, or the absence of latent or
+other defects, accuracy, or the present or absence of errors, whether or not
+discoverable, all to the greatest extent permissible under applicable law.
+
+c. Affirmer disclaims responsibility for clearing rights of other persons
+that may apply to the Work or any use thereof, including without limitation
+any person's Copyright and Related Rights in the Work. Further, Affirmer
+disclaims responsibility for obtaining any necessary consents, permissions
+or other rights required for any use of the Work.
+
+d. Affirmer understands and acknowledges that Creative Commons is not a
+party to this document and has no duty or obligation with respect to this
+CC0 or use of the Work.
+
+
+CC-BY-4.0
+Creative Commons Attribution 4.0 International Public License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution 4.0 International Public License ("Public
+License"). To the extent this Public License may be interpreted as a
+contract, You are granted the Licensed Rights in consideration of Your
+acceptance of these terms and conditions, and the Licensor grants You
+such rights in consideration of benefits the Licensor receives from
+making the Licensed Material available under these terms and
+conditions.
+
+Section 1 -- Definitions.
+
+a. Adapted Material means material subject to Copyright and Similar
+Rights that is derived from or based upon the Licensed Material
+and in which the Licensed Material is translated, altered,
+arranged, transformed, or otherwise modified in a manner requiring
+permission under the Copyright and Similar Rights held by the
+Licensor. For purposes of this Public License, where the Licensed
+Material is a musical work, performance, or sound recording,
+Adapted Material is always produced where the Licensed Material is
+synched in timed relation with a moving image.
+
+b. Adapter's License means the license You apply to Your Copyright
+and Similar Rights in Your contributions to Adapted Material in
+accordance with the terms and conditions of this Public License.
+
+c. Copyright and Similar Rights means copyright and/or similar rights
+closely related to copyright including, without limitation,
+performance, broadcast, sound recording, and Sui Generis Database
+Rights, without regard to how the rights are labeled or
+categorized. For purposes of this Public License, the rights
+specified in Section 2(b)(1)-(2) are not Copyright and Similar
+Rights.
+
+d. Effective Technological Measures means those measures that, in the
+absence of proper authority, may not be circumvented under laws
+fulfilling obligations under Article 11 of the WIPO Copyright
+Treaty adopted on December 20, 1996, and/or similar international
+agreements.
+
+e. Exceptions and Limitations means fair use, fair dealing, and/or
+any other exception or limitation to Copyright and Similar Rights
+that applies to Your use of the Licensed Material.
+
+f. Licensed Material means the artistic or literary work, database,
+or other material to which the Licensor applied this Public
+License.
+
+g. Licensed Rights means the rights granted to You subject to the
+terms and conditions of this Public License, which are limited to
+all Copyright and Similar Rights that apply to Your use of the
+Licensed Material and that the Licensor has authority to license.
+
+h. Licensor means the individual(s) or entity(ies) granting rights
+under this Public License.
+
+i. Share means to provide material to the public by any means or
+process that requires permission under the Licensed Rights, such
+as reproduction, public display, public performance, distribution,
+dissemination, communication, or importation, and to make material
+available to the public including in ways that members of the
+public may access the material from a place and at a time
+individually chosen by them.
+
+j. Sui Generis Database Rights means rights other than copyright
+resulting from Directive 96/9/EC of the European Parliament and of
+the Council of 11 March 1996 on the legal protection of databases,
+as amended and/or succeeded, as well as other essentially
+equivalent rights anywhere in the world.
+
+k. You means the individual or entity exercising the Licensed Rights
+under this Public License. Your has a corresponding meaning.
+
+Section 2 -- Scope.
+
+a. License grant.
+
+1. Subject to the terms and conditions of this Public License,
+the Licensor hereby grants You a worldwide, royalty-free,
+non-sublicensable, non-exclusive, irrevocable license to
+exercise the Licensed Rights in the Licensed Material to:
+
+a. reproduce and Share the Licensed Material, in whole or
+in part; and
+
+b. produce, reproduce, and Share Adapted Material.
+
+2. Exceptions and Limitations. For the avoidance of doubt, where
+Exceptions and Limitations apply to Your use, this Public
+License does not apply, and You do not need to comply with
+its terms and conditions.
+
+3. Term. The term of this Public License is specified in Section
+6(a).
+
+4. Media and formats; technical modifications allowed. The
+Licensor authorizes You to exercise the Licensed Rights in
+all media and formats whether now known or hereafter created,
+and to make technical modifications necessary to do so. The
+Licensor waives and/or agrees not to assert any right or
+authority to forbid You from making technical modifications
+necessary to exercise the Licensed Rights, including
+technical modifications necessary to circumvent Effective
+Technological Measures. For purposes of this Public License,
+simply making modifications authorized by this Section 2(a)
+(4) never produces Adapted Material.
+
+5. Downstream recipients.
+
+a. Offer from the Licensor -- Licensed Material. Every
+recipient of the Licensed Material automatically
+receives an offer from the Licensor to exercise the
+Licensed Rights under the terms and conditions of this
+Public License.
+
+b. No downstream restrictions. You may not offer or impose
+any additional or different terms or conditions on, or
+apply any Effective Technological Measures to, the
+Licensed Material if doing so restricts exercise of the
+Licensed Rights by any recipient of the Licensed
+Material.
+
+6. No endorsement. Nothing in this Public License constitutes or
+may be construed as permission to assert or imply that You
+are, or that Your use of the Licensed Material is, connected
+with, or sponsored, endorsed, or granted official status by,
+the Licensor or others designated to receive attribution as
+provided in Section 3(a)(1)(A)(i).
+
+b. Other rights.
+
+1. Moral rights, such as the right of integrity, are not
+licensed under this Public License, nor are publicity,
+privacy, and/or other similar personality rights; however, to
+the extent possible, the Licensor waives and/or agrees not to
+assert any such rights held by the Licensor to the limited
+extent necessary to allow You to exercise the Licensed
+Rights, but not otherwise.
+
+2. Patent and trademark rights are not licensed under this
+Public License.
+
+3. To the extent possible, the Licensor waives any right to
+collect royalties from You for the exercise of the Licensed
+Rights, whether directly or through a collecting society
+under any voluntary or waivable statutory or compulsory
+licensing scheme. In all other cases the Licensor expressly
+reserves any right to collect such royalties.
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+a. Attribution.
+
+1. If You Share the Licensed Material (including in modified
+form), You must:
+
+a. retain the following if it is supplied by the Licensor
+with the Licensed Material:
+
+i. identification of the creator(s) of the Licensed
+Material and any others designated to receive
+attribution, in any reasonable manner requested by
+the Licensor (including by pseudonym if
+designated);
+
+ii. a copyright notice;
+
+iii. a notice that refers to this Public License;
+
+iv. a notice that refers to the disclaimer of
+warranties;
+
+v. a URI or hyperlink to the Licensed Material to the
+extent reasonably practicable;
+
+b. indicate if You modified the Licensed Material and
+retain an indication of any previous modifications; and
+
+c. indicate the Licensed Material is licensed under this
+Public License, and include the text of, or the URI or
+hyperlink to, this Public License.
+
+2. You may satisfy the conditions in Section 3(a)(1) in any
+reasonable manner based on the medium, means, and context in
+which You Share the Licensed Material. For example, it may be
+reasonable to satisfy the conditions by providing a URI or
+hyperlink to a resource that includes the required
+information.
+
+3. If requested by the Licensor, You must remove any of the
+information required by Section 3(a)(1)(A) to the extent
+reasonably practicable.
+
+4. If You Share Adapted Material You produce, the Adapter's
+License You apply must not prevent recipients of the Adapted
+Material from complying with this Public License.
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+to extract, reuse, reproduce, and Share all or a substantial
+portion of the contents of the database;
+
+b. if You include all or a substantial portion of the database
+contents in a database in which You have Sui Generis Database
+Rights, then the database in which You have Sui Generis Database
+Rights (but not its individual contents) is Adapted Material; and
+
+c. You must comply with the conditions in Section 3(a) if You Share
+all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+c. The disclaimer of warranties and limitation of liability provided
+above shall be interpreted in a manner that, to the extent
+possible, most closely approximates an absolute disclaimer and
+waiver of all liability.
+
+Section 6 -- Term and Termination.
+
+a. This Public License applies for the term of the Copyright and
+Similar Rights licensed here. However, if You fail to comply with
+this Public License, then Your rights under this Public License
+terminate automatically.
+
+b. Where Your right to use the Licensed Material has terminated under
+Section 6(a), it reinstates:
+
+1. automatically as of the date the violation is cured, provided
+it is cured within 30 days of Your discovery of the
+violation; or
+
+2. upon express reinstatement by the Licensor.
+
+For the avoidance of doubt, this Section 6(b) does not affect any
+right the Licensor may have to seek remedies for Your violations
+of this Public License.
+
+c. For the avoidance of doubt, the Licensor may also offer the
+Licensed Material under separate terms or conditions or stop
+distributing the Licensed Material at any time; however, doing so
+will not terminate this Public License.
+
+d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+License.
+
+Section 7 -- Other Terms and Conditions.
+
+a. The Licensor shall not be bound by any additional or different
+terms or conditions communicated by You unless expressly agreed.
+
+b. Any arrangements, understandings, or agreements regarding the
+Licensed Material not stated herein are separate from and
+independent of the terms and conditions of this Public License.
+
+Section 8 -- Interpretation.
+
+a. For the avoidance of doubt, this Public License does not, and
+shall not be interpreted to, reduce, limit, restrict, or impose
+conditions on any use of the Licensed Material that could lawfully
+be made without permission under this Public License.
+
+b. To the extent possible, if any provision of this Public License is
+deemed unenforceable, it shall be automatically reformed to the
+minimum extent necessary to make it enforceable. If the provision
+cannot be reformed, it shall be severed from this Public License
+without affecting the enforceability of the remaining terms and
+conditions.
+
+c. No term or condition of this Public License will be waived and no
+failure to comply consented to unless expressly agreed to by the
+Licensor.
+
+d. Nothing in this Public License constitutes or may be interpreted
+as a limitation upon, or waiver of, any privileges and immunities
+that apply to the Licensor or You, including from the legal
+processes of any jurisdiction or authority.
+
+
+Expat
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+glslang
+Here, glslang proper means core GLSL parsing, HLSL parsing, and SPIR-V code
+generation. Glslang proper requires use of a number of licenses, one that covers
+preprocessing and others that covers non-preprocessing.
+
+Bison was removed long ago. You can build glslang from the source grammar,
+using tools of your choice, without using bison or any bison files.
+
+Other parts, outside of glslang proper, include:
+
+- gl_types.h, only needed for OpenGL-like reflection, and can be left out of
+a parse and codegen project.  See it for its license.
+
+- update_glslang_sources.py, which is not part of the project proper and does
+not need to be used.
+
+- the SPIR-V "remapper", which is optional, but has the same license as
+glslang proper
+
+- Google tests and SPIR-V tools, and anything in the external subdirectory
+are external and optional; see them for their respective licenses.
+
+--------------------------------------------------------------------------------
+
+The core of glslang-proper, minus the preprocessor is licenced as follows:
+
+--------------------------------------------------------------------------------
+3-Clause BSD License
+--------------------------------------------------------------------------------
+
+Copyright (C) 2015-2018 Google, Inc.
+Copyright (C) <various other dates and companies>
+
+All rights reserved.
+
+See: <License: BSD-3-clause>.
+
+--------------------------------------------------------------------------------
+2-Clause BSD License
+--------------------------------------------------------------------------------
+
+Copyright 2020 The Khronos Group Inc
+
+See: <License: BSD-2-clause>.
+
+--------------------------------------------------------------------------------
+The MIT License
+--------------------------------------------------------------------------------
+
+Copyright 2020 The Khronos Group Inc
+
+See: <License: Expat>.
+
+--------------------------------------------------------------------------------
+APACHE LICENSE, VERSION 2.0
+--------------------------------------------------------------------------------
+
+See: <License: Apache-2.0>.
+
+--------------------------------------------------------------------------------
+GPL 3 with special bison exception
+--------------------------------------------------------------------------------
+
+Bison implementation for Yacc-like parsers in C
+
+Copyright (C) 1984, 1989-1990, 2000-2015 Free Software Foundation, Inc.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+As a special exception, you may create a larger work that contains
+part or all of the Bison parser skeleton and distribute that work
+under terms of your choice, so long as that work isn't itself a
+parser generator using the skeleton or a modified version thereof
+as a parser skeleton.  Alternatively, if you modify or redistribute
+the parser skeleton itself, you may (at your option) remove this
+special exception, which will cause the skeleton and the resulting
+Bison output files to be licensed under the GNU General Public
+License without this special exception.
+
+This special exception was added by the Free Software Foundation in
+version 2.2 of Bison.
+
+--------------------------------------------------------------------------------
+================================================================================
+--------------------------------------------------------------------------------
+
+The preprocessor has the core licenses stated above, plus an additional licence:
+
+Copyright (c) 2002, NVIDIA Corporation.
+
+NVIDIA Corporation("NVIDIA") supplies this software to you in
+consideration of your agreement to the following terms, and your use,
+installation, modification or redistribution of this NVIDIA software
+constitutes acceptance of these terms.  If you do not agree with these
+terms, please do not use, install, modify or redistribute this NVIDIA
+software.
+
+In consideration of your agreement to abide by the following terms, and
+subject to these terms, NVIDIA grants you a personal, non-exclusive
+license, under NVIDIA's copyrights in this original NVIDIA software (the
+"NVIDIA Software"), to use, reproduce, modify and redistribute the
+NVIDIA Software, with or without modifications, in source and/or binary
+forms; provided that if you redistribute the NVIDIA Software, you must
+retain the copyright notice of NVIDIA, this notice and the following
+text and disclaimers in all such redistributions of the NVIDIA Software.
+Neither the name, trademarks, service marks nor logos of NVIDIA
+Corporation may be used to endorse or promote products derived from the
+NVIDIA Software without specific prior written permission from NVIDIA.
+Except as expressly stated in this notice, no other rights or licenses
+express or implied, are granted by NVIDIA herein, including but not
+limited to any patent rights that may be infringed by your derivative
+works or by other works in which the NVIDIA Software may be
+incorporated. No hardware is licensed hereunder.
+
+THE NVIDIA SOFTWARE IS BEING PROVIDED ON AN "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+INCLUDING WITHOUT LIMITATION, WARRANTIES OR CONDITIONS OF TITLE,
+NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
+ITS USE AND OPERATION EITHER ALONE OR IN COMBINATION WITH OTHER
+PRODUCTS.
+
+IN NO EVENT SHALL NVIDIA BE LIABLE FOR ANY SPECIAL, INDIRECT,
+INCIDENTAL, EXEMPLARY, CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, LOST PROFITS; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) OR ARISING IN ANY WAY
+OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF THE
+NVIDIA SOFTWARE, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
+TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF
+NVIDIA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+FTL
+The FreeType Project LICENSE
+----------------------------
+
+2006-Jan-27
+
+Copyright 1996-2002, 2006 by
+David Turner, Robert Wilhelm, and Werner Lemberg
+
+
+
+Introduction
+============
+
+The FreeType  Project is distributed in  several archive packages;
+some of them may contain, in addition to the FreeType font engine,
+various tools and  contributions which rely on, or  relate to, the
+FreeType Project.
+
+This  license applies  to all  files found  in such  packages, and
+which do not  fall under their own explicit  license.  The license
+affects  thus  the  FreeType   font  engine,  the  test  programs,
+documentation and makefiles, at the very least.
+
+This  license   was  inspired  by  the  BSD,   Artistic,  and  IJG
+(Independent JPEG  Group) licenses, which  all encourage inclusion
+and  use of  free  software in  commercial  and freeware  products
+alike.  As a consequence, its main points are that:
+
+o We don't promise that this software works. However, we will be
+interested in any kind of bug reports. (`as is' distribution)
+
+o You can  use this software for whatever you  want, in parts or
+full form, without having to pay us. (`royalty-free' usage)
+
+o You may not pretend that  you wrote this software.  If you use
+it, or  only parts of it,  in a program,  you must acknowledge
+somewhere  in  your  documentation  that  you  have  used  the
+FreeType code. (`credits')
+
+We  specifically  permit  and  encourage  the  inclusion  of  this
+software, with  or without modifications,  in commercial products.
+We  disclaim  all warranties  covering  The  FreeType Project  and
+assume no liability related to The FreeType Project.
+
+
+Finally,  many  people  asked  us  for  a  preferred  form  for  a
+credit/disclaimer to use in compliance with this license.  We thus
+encourage you to use the following text:
+
+"""
+Portions of this software are copyright Â© <year> The FreeType
+Project (https://freetype.org).  All rights reserved.
+"""
+
+Please replace <year> with the value from the FreeType version you
+actually use.
+
+
+Legal Terms
+===========
+
+0. Definitions
+--------------
+
+Throughout this license,  the terms `package', `FreeType Project',
+and  `FreeType  archive' refer  to  the  set  of files  originally
+distributed  by the  authors  (David Turner,  Robert Wilhelm,  and
+Werner Lemberg) as the `FreeType Project', be they named as alpha,
+beta or final release.
+
+`You' refers to  the licensee, or person using  the project, where
+`using' is a generic term including compiling the project's source
+code as  well as linking it  to form a  `program' or `executable'.
+This  program is  referred to  as  `a program  using the  FreeType
+engine'.
+
+This  license applies  to all  files distributed  in  the original
+FreeType  Project,   including  all  source   code,  binaries  and
+documentation,  unless  otherwise  stated   in  the  file  in  its
+original, unmodified form as  distributed in the original archive.
+If you are  unsure whether or not a particular  file is covered by
+this license, you must contact us to verify this.
+
+The FreeType  Project is copyright (C) 1996-2000  by David Turner,
+Robert Wilhelm, and Werner Lemberg.  All rights reserved except as
+specified below.
+
+1. No Warranty
+--------------
+
+THE FREETYPE PROJECT  IS PROVIDED `AS IS' WITHOUT  WARRANTY OF ANY
+KIND, EITHER  EXPRESS OR IMPLIED,  INCLUDING, BUT NOT  LIMITED TO,
+WARRANTIES  OF  MERCHANTABILITY   AND  FITNESS  FOR  A  PARTICULAR
+PURPOSE.  IN NO EVENT WILL ANY OF THE AUTHORS OR COPYRIGHT HOLDERS
+BE LIABLE  FOR ANY DAMAGES CAUSED  BY THE USE OR  THE INABILITY TO
+USE, OF THE FREETYPE PROJECT.
+
+2. Redistribution
+-----------------
+
+This  license  grants  a  worldwide, royalty-free,  perpetual  and
+irrevocable right  and license to use,  execute, perform, compile,
+display,  copy,   create  derivative  works   of,  distribute  and
+sublicense the  FreeType Project (in  both source and  object code
+forms)  and  derivative works  thereof  for  any  purpose; and  to
+authorize others  to exercise  some or all  of the  rights granted
+herein, subject to the following conditions:
+
+o Redistribution of  source code  must retain this  license file
+(`FTL.TXT') unaltered; any  additions, deletions or changes to
+the original  files must be clearly  indicated in accompanying
+documentation.   The  copyright   notices  of  the  unaltered,
+original  files must  be  preserved in  all  copies of  source
+files.
+
+o Redistribution in binary form must provide a  disclaimer  that
+states  that  the software is based in part of the work of the
+FreeType Team,  in  the  distribution  documentation.  We also
+encourage you to put an URL to the FreeType web page  in  your
+documentation, though this isn't mandatory.
+
+These conditions  apply to any  software derived from or  based on
+the FreeType Project,  not just the unmodified files.   If you use
+our work, you  must acknowledge us.  However, no  fee need be paid
+to us.
+
+3. Advertising
+--------------
+
+Neither the  FreeType authors and  contributors nor you  shall use
+the name of the  other for commercial, advertising, or promotional
+purposes without specific prior written permission.
+
+We suggest,  but do not require, that  you use one or  more of the
+following phrases to refer  to this software in your documentation
+or advertising  materials: `FreeType Project',  `FreeType Engine',
+`FreeType library', or `FreeType Distribution'.
+
+As  you have  not signed  this license,  you are  not  required to
+accept  it.   However,  as  the FreeType  Project  is  copyrighted
+material, only  this license, or  another one contracted  with the
+authors, grants you  the right to use, distribute,  and modify it.
+Therefore,  by  using,  distributing,  or modifying  the  FreeType
+Project, you indicate that you understand and accept all the terms
+of this license.
+
+4. Contacts
+-----------
+
+There are two mailing lists related to FreeType:
+
+o freetype@nongnu.org
+
+Discusses general use and applications of FreeType, as well as
+future and  wanted additions to the  library and distribution.
+If  you are looking  for support,  start in  this list  if you
+haven't found anything to help you in the documentation.
+
+o freetype-devel@nongnu.org
+
+Discusses bugs,  as well  as engine internals,  design issues,
+specific licenses, porting, etc.
+
+Our home page can be found at
+
+https://freetype.org
+
+
+HarfBuzz
+HarfBuzz is licensed under the so-called "Old MIT" license.  Details follow.
+For parts of HarfBuzz that are licensed under different licenses see individual
+files names COPYING in subdirectories where applicable.
+
+Copyright (C) 2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020  Google, Inc.
+Copyright (C) 2018,2019,2020  Ebrahim Byagowi
+Copyright (C) 2019,2020  Facebook, Inc.
+Copyright (C) 2012  Mozilla Foundation
+Copyright (C) 2011  Codethink Limited
+Copyright (C) 2008,2010  Nokia Corporation and/or its subsidiary(-ies)
+Copyright (C) 2009  Keith Stribley
+Copyright (C) 2009  Martin Hosken and SIL International
+Copyright (C) 2007  Chris Wilson
+Copyright (C) 2005,2006,2020,2021  Behdad Esfahbod
+Copyright (C) 2005  David Turner
+Copyright (C) 2004,2007,2008,2009,2010  Red Hat, Inc.
+Copyright (C) 1998-2004  David Turner and Werner Lemberg
+
+For full copyright notices consult the individual files in the package.
+
+
+Permission is hereby granted, without written agreement and without
+license or royalty fees, to use, copy, modify, and distribute this
+software and its documentation for any purpose, provided that the
+above copyright notice and the following two paragraphs appear in
+all copies of this software.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR
+DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN
+IF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
+
+THE COPYRIGHT HOLDER SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING,
+BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
+ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
+PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+
+
+IJG
+The authors make NO WARRANTY or representation, either express or implied,
+with respect to this software, its quality, accuracy, merchantability, or
+fitness for a particular purpose.  This software is provided "AS IS", and you,
+its user, assume the entire risk as to its quality and accuracy.
+
+This software is copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.
+All Rights Reserved except as specified below.
+
+Permission is hereby granted to use, copy, modify, and distribute this
+software (or portions thereof) for any purpose, without fee, subject to these
+conditions:
+(1) If any part of the source code for this software is distributed, then this
+README file must be included, with this copyright and no-warranty notice
+unaltered; and any additions, deletions, or changes to the original files
+must be clearly indicated in accompanying documentation.
+(2) If only executable code is distributed, then the accompanying
+documentation must state that "this software is based in part on the work of
+the Independent JPEG Group".
+(3) Permission for use of this software is granted only if the user accepts
+full responsibility for any undesirable consequences; the authors accept
+NO LIABILITY for damages of any kind.
+
+These conditions apply to any software derived from or based on the IJG code,
+not just to the unmodified library.  If you use our work, you ought to
+acknowledge us.
+
+Permission is NOT granted for the use of any IJG author's name or company name
+in advertising or publicity relating to this software or products derived from
+it.  This software may be referred to only as "the Independent JPEG Group's
+software".
+
+We specifically permit and encourage the use of this software as the basis of
+commercial products, provided that all warranty or liability claims are
+assumed by the product vendor.
+
+
+MPL-2.0
+Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. "Contributor"
+means each individual or legal entity that creates, contributes to
+the creation of, or owns Covered Software.
+
+1.2. "Contributor Version"
+means the combination of the Contributions of others (if any) used
+by a Contributor and that particular Contributor's Contribution.
+
+1.3. "Contribution"
+means Covered Software of a particular Contributor.
+
+1.4. "Covered Software"
+means Source Code Form to which the initial Contributor has attached
+the notice in Exhibit A, the Executable Form of such Source Code
+Form, and Modifications of such Source Code Form, in each case
+including portions thereof.
+
+1.5. "Incompatible With Secondary Licenses"
+means
+
+(a) that the initial Contributor has attached the notice described
+in Exhibit B to the Covered Software; or
+
+(b) that the Covered Software was made available under the terms of
+version 1.1 or earlier of the License, but not also under the
+terms of a Secondary License.
+
+1.6. "Executable Form"
+means any form of the work other than Source Code Form.
+
+1.7. "Larger Work"
+means a work that combines Covered Software with other material, in
+a separate file or files, that is not Covered Software.
+
+1.8. "License"
+means this document.
+
+1.9. "Licensable"
+means having the right to grant, to the maximum extent possible,
+whether at the time of the initial grant or subsequently, any and
+all of the rights conveyed by this License.
+
+1.10. "Modifications"
+means any of the following:
+
+(a) any file in Source Code Form that results from an addition to,
+deletion from, or modification of the contents of Covered
+Software; or
+
+(b) any new file in Source Code Form that contains any Covered
+Software.
+
+1.11. "Patent Claims" of a Contributor
+means any patent claim(s), including without limitation, method,
+process, and apparatus claims, in any patent Licensable by such
+Contributor that would be infringed, but for the grant of the
+License, by the making, using, selling, offering for sale, having
+made, import, or transfer of either its Contributions or its
+Contributor Version.
+
+1.12. "Secondary License"
+means either the GNU General Public License, Version 2.0, the GNU
+Lesser General Public License, Version 2.1, the GNU Affero General
+Public License, Version 3.0, or any later versions of those
+licenses.
+
+1.13. "Source Code Form"
+means the form of the work preferred for making modifications.
+
+1.14. "You" (or "Your")
+means an individual or a legal entity exercising rights under this
+License. For legal entities, "You" includes any entity that
+controls, is controlled by, or is under common control with You. For
+purposes of this definition, "control" means (a) the power, direct
+or indirect, to cause the direction or management of such entity,
+whether by contract or otherwise, or (b) ownership of more than
+fifty percent (50%) of the outstanding shares or beneficial
+ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+Licensable by such Contributor to use, reproduce, make available,
+modify, display, perform, distribute, and otherwise exploit its
+Contributions, either on an unmodified basis, with Modifications, or
+as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+for sale, have made, import, and otherwise transfer either its
+Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+or
+
+(b) for infringements caused by: (i) Your and any other third party's
+modifications of Covered Software, or (ii) the combination of its
+Contributions with other software (except as part of its Contributor
+Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients' rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+Form, as described in Section 3.1, and You must inform recipients of
+the Executable Form how they can obtain a copy of such Source Code
+Form by reasonable means in a timely manner, at a charge no more
+than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+License, or sublicense it under different terms, provided that the
+license for the Executable Form does not attempt to limit or alter
+the recipients' rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an "as is"       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party's negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party's ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - "Incompatible With Secondary Licenses" Notice
+---------------------------------------------------------
+
+This Source Code Form is "Incompatible With Secondary Licenses", as
+defined by the Mozilla Public License, v. 2.0.
+
+
+MIT-0
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+OFL-1.1
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE.
+
+
+Unicode
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright Â© 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+
+Unlicense
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org/>
+
+
+WOL
+The Wide Open License (WOL)
+
+Permission to use, copy, modify, distribute and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice and this license appear in all source copies.
+THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT EXPRESS OR IMPLIED WARRANTY OF
+ANY KIND. See https://dspguru.com/wide-open-license/ for more information.
+
+
+X11
+Permission to use, copy, modify, distribute, and sell this
+software and its documentation for any purpose is hereby granted
+without fee, provided that\n the above copyright notice appear in
+all copies and that both that copyright notice and this permission
+notice appear in supporting documentation, and that the name of
+the copyright holders not be used in advertising or publicity
+pertaining to distribution of the software without specific,
+written prior permission.  The copyright holders make no
+representations about the suitability of this software for any
+purpose.  It is provided "as is" without express or implied
+warranty.
+
+THE COPYRIGHT HOLDERS DISCLAIM ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS, IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY
+SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
+AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+Zlib
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+claim that you wrote the original software. If you use this software
+in a product, an acknowledgment in the product documentation would be
+appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+

@@ -1,0 +1,243 @@
+# Rovehold
+
+> Rovehold est en développement sur PC. Il se joue en solo ou en coopération de deux à quatre joueurs. Rovehold is in development for PC. Play solo or in co-op with two to four players.
+
+Aurélien Altarriba (Naliore)
+
+## Français
+
+- [Rovehold | Jeu de survie et d’horreur en coopération sur PC](https://rovehold.naliore.fr/fr/)
+- [Le jeu](https://rovehold.naliore.fr/fr/#jeu) — Voir la bande-annonce
+- [Les lieux](https://rovehold.naliore.fr/fr/#journal) — Parcourir le journal et la carte
+- [Créatures](https://rovehold.naliore.fr/fr/#bestiaire) — Les reconnaître à l’oreille
+- [Équipage](https://rovehold.naliore.fr/fr/#equipe) — Découvrir les dix métiers
+- [Atelier](https://rovehold.naliore.fr/fr/#atelier) — Préparer sa liste de collecte
+- [Le siège](https://rovehold.naliore.fr/fr/#siege) — Tenir jusqu’au départ
+- [La route](https://rovehold.naliore.fr/fr/#route) — Tenter un dernier détour
+- [En jeu](https://rovehold.naliore.fr/fr/#images) — Explorer les scènes de jeu
+- [Steam](https://rovehold.naliore.fr/fr/#steam) — Suivre la sortie sur PC
+- [Rovehold en jeu, de la première exploration à l’assaut](https://rovehold.naliore.fr/jeu/fr.mp4)
+
+### Les lieux
+
+- La scierie du Grand‑Bois — L’avertissement tient encore sur les planches de la façade. À l’intérieur, la lampe éclaire les machines une à une. Votre équipier monte sur la passerelle. Les pas que vous entendez viennent d’en bas.
+- Le village — La place est à découvert. De l’autre côté de la fontaine, l’épicerie donne sur la rue. Un détour par la grange vous laisserait le temps de souffler. Il vous coûterait les dernières minutes de jour.
+- Le camping du Grand Pin — Des caravanes, des sanitaires, une grande tente. Le sentier fait le tour des emplacements à couvert. Vous cherchez de quoi remplir vos bidons. Quelque chose remue derrière la toile.
+- Le tunnel — La route et la galerie de service courent en parallèle. Au milieu, trois tronçons plongés dans le noir. Si vous tirez pour ouvrir le passage, le bruit risque de faire venir les autres.
+
+### Créatures
+
+- Rôdeur — Il vous voit. Il tourne la tête vers vous. Accroupissez-vous et passez derrière les arbres avant qu’il ne vous repère.
+- Traqueur — Il suit votre odeur. Un reniflement, puis un autre. Tant qu’il suit votre piste sans vous voir, cherchez de l’eau pour vous laver. S’il charge déjà, il est trop tard.
+- Massif — Il vous entend. Un pas lourd dans le brouillard. Lancez une pierre loin de votre chemin. S’il atteint le refuge pendant la chauffe, il peut faire caler le moteur.
+
+### Équipage
+
+- Garde — Patrouille et défend les abords.
+- Mécanicien — Répare le refuge avec vos pièces.
+- Éclaireur — Repère le contenu des lieux.
+- Infirmier — Soigne avec vos pansements.
+- Récolteur — Vide les gisements et rapporte tout au coffre.
+- Chercheur — À bord, double la vitesse des recherches ou rédige des carnets.
+- Tireur — Abat les créatures à 16 m. Moteur en marche, il monte sur le toit.
+- Cuisinier — Ménage les vivres et soutient le moral.
+- Artificier — Pose des pièges autour du refuge.
+- Radio — Capte les signaux et annonce les vagues.
+
+### Atelier
+
+- Pansement — Referme une plaie. Un tiers de la santé. 1 × Tissu, 1 × Plantes médicinales.
+- Ration chaude — Un peu de santé, toute l’endurance. 2 × Vivres.
+- Carreaux — Pour les arbalètes des ouvertures, une fois l’armurerie montée. 1 × Bois, 1 × Ferraille.
+- Balles — Du neuf millimètres, pour le pistolet. 1 × Produit chimique, 1 × Ferraille.
+- Cartouches de chasse — Neuf gros plombs chacune, pour le fusil à pompe. 1 × Produit chimique, 1 × Ferraille, 1 × Tissu.
+- Balles de carabine — Longues et rapides, pour la carabine. Elles portent loin. 2 × Produits chimiques, 2 × Ferraille.
+- Pièces mécaniques — Pour réparer et équiper le refuge. 3 × Ferraille.
+- Trousse de soins — Soigne presque tout. 2 × Tissu, 2 × Plantes médicinales, 1 × Produit chimique.
+- Stimulant — Vingt secondes d’endurance sans limite. 1 × Glande de Traqueur, 2 × Produits chimiques, 2 × Plantes médicinales.
+- Leurre sonore — Quatorze secondes de bruit, loin de vous. 1 × Composant, 2 × Ferraille.
+- Fumigène — Un écran de fumée pour disparaître. 2 × Produits chimiques, 1 × Tissu.
+- Fusée éclairante — Éclaire les alentours pendant 20 secondes. 1 × Produit chimique, 1 × Ferraille.
+- Cocktail incendiaire — Une nappe de feu pendant neuf secondes. 2 × Produits chimiques, 1 × Tissu.
+- Piège à mâchoires — Retient et blesse la première créature. 4 × Ferraille, 1 × Pièce mécanique.
+- Alarme à boîtes — Un fil et des conserves. Sonne pour toute l’équipe. 1 × Câble, 2 × Ferraille.
+- Lampe de chantier — Éclaire neuf mètres pendant quatre minutes. 1 × Câble, 1 × Composant, 2 × Ferraille.
+- Popote — Un repas chaud pour ceux qui s’approchent. L’odeur porte. 4 × Vivres, 1 × Plantes médicinales, 1 × Cartouche de gaz.
+- Bombe à gaz — Souffle tout à quatre mètres, vous compris. 2 × Cartouche de gaz, 2 × Ferraille, 1 × Tissu.
+- Baril piégé — Un tir dessus le fait exploser. 2 × Cartouche de gaz, 4 × Ferraille, 1 × Produit chimique.
+- Acier traité — Un métal léger que rien ne tord. 6 × Ferraille, 2 × Produits chimiques.
+- Hachette — Deux frappes lourdes sur une cible. 2 × Bois, 4 × Ferraille.
+- Barre à mine — Longue et lourde, elle tient à distance. 8 × Ferraille, 1 × Pièce mécanique.
+- Machette — Des coups rapides qui fatiguent peu. 6 × Ferraille, 2 × Tissu, 1 × Pièce mécanique.
+- Masse cloutée — Renverse ce qu’elle ne tue pas. 4 × Bois, 10 × Ferraille, 3 × Pièces mécaniques.
+- Hache de pompier — Un seul coup suffit souvent. 4 × Bois, 10 × Ferraille, 2 × Composants.
+- Masse d’acier — Brise les plaques des Massifs. 5 × Acier traité, 4 × Pièces mécaniques, 1 × Plaque de Massif.
+- Lame de Massif — Taillée dans la corne. Rien n’y résiste. 4 × Plaque de Massif, 3 × Acier traité, 2 × Glande de Traqueur.
+- Pistolet — Huit balles. Chaque tir s’entend de très loin. 1 × Pistolet grippé, 2 × Pièces mécaniques, 1 × Produit chimique.
+- Fusil à pompe — Redoutable de près, sans effet de loin. On le garnit cartouche par cartouche. 1 × Fusil grippé, 3 × Pièces mécaniques, 2 × Bois, 1 × Produit chimique.
+- Carabine — Précise et puissante, même à trente mètres. 1 × Carabine grippée, 4 × Pièces mécaniques, 2 × Bois, 2 × Produits chimiques.
+- Veste doublée — Réduit les dégâts reçus de 12 %. 6 × Tissu.
+- Tenue feutrée — Vos pas portent un tiers moins loin. 10 × Tissu, 1 × Produit chimique.
+- Tenue de camouflage — On vous voit d’un quart moins loin. 8 × Tissu, 6 × Plantes médicinales.
+- Cuir renforcé — Réduit les dégâts reçus de 22 %. 10 × Tissu, 4 × Ferraille, 1 × Glande de Traqueur.
+- Armure de corne — Réduit les dégâts reçus de 36 %. 4 × Plaque de Massif, 8 × Tissu, 2 × Acier traité.
+- Sac à dos — Douze emplacements. 8 × Tissu, 2 × Ferraille.
+- Sac d’expédition — Seize emplacements. 14 × Tissu, 3 × Pièces mécaniques, 1 × Composant.
+- Harnais de portage — Vingt emplacements. 16 × Tissu, 3 × Acier traité, 2 × Composants.
+- Semelles feutrées — Le bruit des pas baisse de 25 %. 5 × Tissu, 1 × Plantes médicinales.
+- Gants lestés — Coups 15 % plus forts, à mains nues 30 %. 3 × Tissu, 5 × Ferraille.
+- Brassard de secours — Les soins vont une fois et demie plus vite. 4 × Tissu, 2 × Produits chimiques.
+- Compas de marche — Indique le butin et les gisements proches. 3 × Composants, 2 × Pièces mécaniques.
+- Pied-de-biche — Meubles, malles et épaves cèdent un tiers plus vite. 6 × Ferraille, 1 × Pièce mécanique.
+
+### Recherches
+
+- Survie / Secourisme — Pansements +10 PV. Trousses et brassards.
+- Survie / Botanique — Cueillette +1. Permet la grande cuisine.
+- Survie / Entraînement — Endurance +25 pour tous les joueurs.
+- Survie / Pharmacie — Stimulants. Serre. Infirmerie de bord complète.
+- Survie / Sang-froid — Sous 30 % de santé, dégâts reçus −30 %.
+- Armes / Armes lourdes — Barre à mine, gants lestés, masse cloutée.
+- Armes / Affûtage — Machette et hache de pompier. Lames +8 %.
+- Armes / Incendiaires — Cocktails, bombes à gaz, barils piégés et balles. Le feu dure 3 s de plus.
+- Armes / Alliages — Acier traité et masse d’acier.
+- Armes / Anatomie — Lame et armure de corne. Dégâts +15 %.
+- Refuge / Charpente — Barricades, blindage II, cuir renforcé.
+- Refuge / Mécanique — Armurerie. Atelier, réservoir et échappement améliorés.
+- Refuge / Électricité — Radio, projecteurs II, barbelés sous tension.
+- Refuge / Piégeage — Barbelés, pièges à mâchoires.
+- Refuge / Forteresse — Blindage III, barricades III, forge.
+- Terrain / Portage — Grands sacs. Coffre II et III.
+- Terrain / Discrétion — Semelles, tenues discrètes. Bruit des pas −12 %.
+- Terrain / Appâts — Leurres sonores et fumigènes.
+- Terrain / Pistage — Compas de marche, vers la récolte la plus proche.
+- Terrain / Cartographie — Trajets : 2 L de moins.
+
+### Le siège
+
+- Les vagues commencent aux seuils de chauffe suivants — 5 %, 34 %, 64 %.
+
+### La route
+
+- Le col des Vents — 16 L. Quatre voitures barrent la route, portières ouvertes. Quelqu’un les a mises là.
+- La nationale — 14 L. Station fermée, rideau baissé. La cuve sonne creux, mais pas tout à fait.
+- La vieille départementale — 12 L. Des dizaines de silhouettes passent devant les phares, sans se presser.
+
+## English
+
+- [Rovehold | Co-op survival horror game for PC](https://rovehold.naliore.fr/en/)
+- [The game](https://rovehold.naliore.fr/en/#jeu) — Watch the trailer
+- [Places](https://rovehold.naliore.fr/en/#journal) — Read the journal and map
+- [Creatures](https://rovehold.naliore.fr/en/#bestiaire) — Learn their sounds
+- [Crew](https://rovehold.naliore.fr/en/#equipe) — Meet the ten specialists
+- [Workshop](https://rovehold.naliore.fr/en/#atelier) — Plan a supply run
+- [Siege](https://rovehold.naliore.fr/en/#siege) — Hold out until departure
+- [The road](https://rovehold.naliore.fr/en/#route) — Risk one last detour
+- [Gameplay](https://rovehold.naliore.fr/en/#images) — Explore gameplay scenes
+- [Steam](https://rovehold.naliore.fr/en/#steam) — Follow the PC release
+- [Rovehold gameplay, from the first expedition to the siege](https://rovehold.naliore.fr/jeu/en.mp4)
+
+### Places
+
+- Grand-Bois sawmill — The warning is still there on the boards outside. Your torch picks out one machine at a time. Your partner heads up to the walkway. The footsteps are coming from below.
+- The village — The square leaves you exposed. Across the fountain, the grocery store opens onto the street. You could catch your breath in the barn. It would cost you the last few minutes of daylight.
+- Le Grand Pin campsite — Caravans, a shower block, one big tent. A path skirts the pitches under cover. You need fuel for the cans. Something moves behind the canvas.
+- The tunnel — A service passage runs alongside the road. Three stretches of darkness lie ahead. A shot might clear the way. It might also bring the others running.
+
+### Creatures
+
+- Prowler — It sees you. Its head turns your way. Crouch and slip behind the trees before it gets a clear look.
+- Stalker — It follows your scent. A sniff. Then another. If it only has your scent, find water and wash. Once it sees you and charges, it’s too late.
+- Brute — It hears you. A heavy footfall in the fog. Toss a stone away from your path. If it reaches the refuge during warm-up, it can stall the engine.
+
+### Crew
+
+- Guard — Patrols and defends the surroundings.
+- Mechanic — Repairs the refuge with your parts.
+- Scout — Finds out what each place holds.
+- Medic — Heals with your bandages.
+- Gatherer — Empties resources and brings it all to the locker.
+- Researcher — On board, doubles research speed or writes notebooks.
+- Shooter — Kills creatures 16 m away. Climbs onto the roof when the engine runs.
+- Cook — Stretches the food and lifts morale.
+- Trapmaker — Sets traps around the refuge.
+- Radio — Picks up signals and announces the waves.
+
+### Workshop
+
+- Bandage — Closes a wound. A third of your health. 1 × Cloth, 1 × Healing herbs.
+- Hot meal — A little health, all your stamina. 2 × Food.
+- Bolts — For the crossbows at the openings, once the armory is built. 1 × Wood, 1 × Scrap.
+- Bullets — Nine millimeter, for the pistol. 1 × Chemical, 1 × Scrap.
+- Shotgun shells — Nine heavy pellets each, for the pump shotgun. 1 × Chemical, 1 × Scrap, 1 × Cloth.
+- Rifle rounds — Long and fast, for the rifle. They have a long range. 2 × Chemicals, 2 × Scrap.
+- Machine parts — To repair and equip the refuge. 3 × Scrap.
+- First aid kit — Heals almost everything. 2 × Cloth, 2 × Healing herbs, 1 × Chemical.
+- Stimulant — Twenty seconds of unlimited stamina. 1 × Stalker gland, 2 × Chemicals, 2 × Healing herbs.
+- Noise lure — Fourteen seconds of noise, far from you. 1 × Component, 2 × Scrap.
+- Smoke bomb — A wall of smoke to vanish behind. 2 × Chemicals, 1 × Cloth.
+- Flare — Lights up the area for 20 seconds. 1 × Chemical, 1 × Scrap.
+- Firebomb — A pool of fire for nine seconds. 2 × Chemicals, 1 × Cloth.
+- Jaw trap — Holds and wounds the first creature. 4 × Scrap, 1 × Mechanical part.
+- Tin can alarm — A wire and some cans. Warns the whole team. 1 × Cable, 2 × Scrap.
+- Work lamp — Lights nine meters for four minutes. 1 × Cable, 1 × Component, 2 × Scrap.
+- Camp stew — A hot meal for anyone nearby. The smell carries. 4 × Food, 1 × Healing herbs, 1 × Gas canister.
+- Gas bomb — Blasts everything within four meters, you included. 2 × Gas canister, 2 × Scrap, 1 × Cloth.
+- Rigged barrel — Shoot it and it blows up. 2 × Gas canister, 4 × Scrap, 1 × Chemical.
+- Treated steel — A light metal that nothing bends. 6 × Scrap, 2 × Chemicals.
+- Hatchet — Two heavy blows on one target. 2 × Wood, 4 × Scrap.
+- Pry bar — Long and heavy, it keeps them at bay. 8 × Scrap, 1 × Mechanical part.
+- Machete — Quick strikes that cost little stamina. 6 × Scrap, 2 × Cloth, 1 × Mechanical part.
+- Spiked club — Knocks down what it does not kill. 4 × Wood, 10 × Scrap, 3 × Machine parts.
+- Fire axe — One blow is often enough. 4 × Wood, 10 × Scrap, 2 × Components.
+- Steel maul — Shatters a Brute’s plates. 5 × Treated steel, 4 × Machine parts, 1 × Brute plate.
+- Brute blade — Carved from horn. Nothing withstands it. 4 × Brute plate, 3 × Treated steel, 2 × Stalker gland.
+- Pistol — Eight bullets. Every shot can be heard from very far away. 1 × Seized pistol, 2 × Machine parts, 1 × Chemical.
+- Pump shotgun — Devastating up close, useless at range. Loaded one shell at a time. 1 × Seized shotgun, 3 × Machine parts, 2 × Wood, 1 × Chemical.
+- Rifle — Accurate and powerful, even at thirty meters. 1 × Seized rifle, 4 × Machine parts, 2 × Wood, 2 × Chemicals.
+- Lined jacket — Cuts damage taken by 12%. 6 × Cloth.
+- Felted outfit — Your steps carry a third less far. 10 × Cloth, 1 × Chemical.
+- Camouflage outfit — Creatures must be a quarter closer to see you. 8 × Cloth, 6 × Healing herbs.
+- Reinforced leather — Cuts damage taken by 22%. 10 × Cloth, 4 × Scrap, 1 × Stalker gland.
+- Horn armor — Cuts damage taken by 36%. 4 × Brute plate, 8 × Cloth, 2 × Treated steel.
+- Backpack — Twelve slots. 8 × Cloth, 2 × Scrap.
+- Expedition pack — Sixteen slots. 14 × Cloth, 3 × Machine parts, 1 × Component.
+- Carrying harness — Twenty slots. 16 × Cloth, 3 × Treated steel, 2 × Components.
+- Felt soles — Footstep noise down 25%. 5 × Cloth, 1 × Healing herbs.
+- Weighted gloves — Hits 15% harder, bare hands 30%. 3 × Cloth, 5 × Scrap.
+- Rescue armband — Healing is one and a half times faster. 4 × Cloth, 2 × Chemicals.
+- Trail compass — Points to loot and resources nearby. 3 × Components, 2 × Machine parts.
+- Crowbar — Furniture, trunks and wrecks give way a third faster. 6 × Scrap, 1 × Mechanical part.
+
+### Research
+
+- Survival / First aid — Bandages +10 HP. Kits and armbands.
+- Survival / Botany — Foraging +1. Unlocks the full kitchen.
+- Survival / Training — Stamina +25 for every player.
+- Survival / Pharmacy — Stimulants. Greenhouse. Full onboard infirmary.
+- Survival / Composure — Below 30% health, damage taken −30%.
+- Weapons / Heavy weapons — Pry bar, weighted gloves, spiked club.
+- Weapons / Sharpening — Machete and fire axe. Blades +8%.
+- Weapons / Incendiaries — Firebombs, gas bombs, rigged barrels and bullets. Fires last 3 s longer.
+- Weapons / Alloys — Treated steel and steel maul.
+- Weapons / Anatomy — Horn blade and armor. Damage +15%.
+- Refuge / Framework — Barricades, plating II, reinforced leather.
+- Refuge / Mechanics — Armory. Better workshop, fuel tank and exhaust.
+- Refuge / Electricity — Radio, floodlights II, electrified wire.
+- Refuge / Trapping — Barbed wire, jaw traps.
+- Refuge / Fortress — Plating III, barricades III, forge.
+- Terrain / Load bearing — Large packs. Locker II and III.
+- Terrain / Stealth — Felt soles, stealth outfits. Footstep noise −12%.
+- Terrain / Lures — Noise lures and smoke bombs.
+- Terrain / Tracking — Walking compass, pointing to the nearest harvest.
+- Terrain / Mapmaking — Trips cost 2 L less.
+
+### Siege
+
+- Waves start at these engine temperatures — 5 %, 34 %, 64 %.
+
+### The road
+
+- Windy Pass — 16 L. Four cars block the road, doors open. Someone put them there.
+- The highway — 14 L. Station closed, shutter down. The tank sounds hollow, but not quite.
+- The old county road — 12 L. Dozens of figures drift through the headlights, in no hurry.

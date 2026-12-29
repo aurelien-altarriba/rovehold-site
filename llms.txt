@@ -1,0 +1,38 @@
+# Rovehold
+
+> Rovehold est en développement sur PC. Il se joue en solo ou en coopération de deux à quatre joueurs. Rovehold is in development for PC. Play solo or in co-op with two to four players.
+
+Aurélien Altarriba (Naliore)
+
+## Français
+
+- [Rovehold | Jeu de survie et d’horreur en coopération sur PC](https://rovehold.naliore.fr/fr/)
+- [Le jeu](https://rovehold.naliore.fr/fr/#jeu) — Voir la bande-annonce
+- [Les lieux](https://rovehold.naliore.fr/fr/#journal) — Parcourir le journal et la carte
+- [Créatures](https://rovehold.naliore.fr/fr/#bestiaire) — Les reconnaître à l’oreille
+- [Équipage](https://rovehold.naliore.fr/fr/#equipe) — Découvrir les dix métiers
+- [Atelier](https://rovehold.naliore.fr/fr/#atelier) — Préparer sa liste de collecte
+- [Le siège](https://rovehold.naliore.fr/fr/#siege) — Tenir jusqu’au départ
+- [La route](https://rovehold.naliore.fr/fr/#route) — Tenter un dernier détour
+- [En jeu](https://rovehold.naliore.fr/fr/#images) — Explorer les scènes de jeu
+- [Steam](https://rovehold.naliore.fr/fr/#steam) — Suivre la sortie sur PC
+- [Rovehold en jeu, de la première exploration à l’assaut](https://rovehold.naliore.fr/jeu/fr.mp4)
+
+## English
+
+- [Rovehold | Co-op survival horror game for PC](https://rovehold.naliore.fr/en/)
+- [The game](https://rovehold.naliore.fr/en/#jeu) — Watch the trailer
+- [Places](https://rovehold.naliore.fr/en/#journal) — Read the journal and map
+- [Creatures](https://rovehold.naliore.fr/en/#bestiaire) — Learn their sounds
+- [Crew](https://rovehold.naliore.fr/en/#equipe) — Meet the ten specialists
+- [Workshop](https://rovehold.naliore.fr/en/#atelier) — Plan a supply run
+- [Siege](https://rovehold.naliore.fr/en/#siege) — Hold out until departure
+- [The road](https://rovehold.naliore.fr/en/#route) — Risk one last detour
+- [Gameplay](https://rovehold.naliore.fr/en/#images) — Explore gameplay scenes
+- [Steam](https://rovehold.naliore.fr/en/#steam) — Follow the PC release
+- [Rovehold gameplay, from the first expedition to the siege](https://rovehold.naliore.fr/jeu/en.mp4)
+
+## Optional
+
+- [Guide détaillé en français et anglais](https://rovehold.naliore.fr/llms-full.txt)
+- [Sitemap](https://rovehold.naliore.fr/sitemap.xml)

@@ -2,7 +2,7 @@
 
 > Rovehold est en développement sur PC. Il se joue en solo ou en coopération de deux à quatre joueurs. Rovehold is in development for PC. Play solo or in co-op with two to four players.
 
-Aurélien Altarriba (Naliore)
+[Altarriba](https://altarriba.fr/)
 
 ## Français
 
@@ -28,8 +28,8 @@ Aurélien Altarriba (Naliore)
 ### Créatures
 
 - Rôdeur — Il vous voit. Il tourne la tête vers vous. Accroupissez-vous et passez derrière les arbres avant qu’il ne vous repère.
-- Traqueur — Il suit votre odeur. Un reniflement, puis un autre. Tant qu’il suit votre piste sans vous voir, cherchez de l’eau pour vous laver. S’il charge déjà, il est trop tard.
-- Massif — Il vous entend. Un pas lourd dans le brouillard. Lancez une pierre loin de votre chemin. S’il atteint le refuge pendant la chauffe, il peut faire caler le moteur.
+- Traqueur — Il suit votre odeur. Un grognement au loin. Tant qu’il suit votre piste sans vous voir, cherchez de l’eau pour vous laver. S’il charge déjà, il est trop tard.
+- Massif — Il vous entend. Un grondement sourd dans le brouillard. Lancez une pierre loin de votre chemin. S’il atteint le refuge pendant la chauffe, il peut faire caler le moteur.
 
 ### Équipage
 
@@ -147,8 +147,8 @@ Aurélien Altarriba (Naliore)
 ### Creatures
 
 - Prowler — It sees you. Its head turns your way. Crouch and slip behind the trees before it gets a clear look.
-- Stalker — It follows your scent. A sniff. Then another. If it only has your scent, find water and wash. Once it sees you and charges, it’s too late.
-- Brute — It hears you. A heavy footfall in the fog. Toss a stone away from your path. If it reaches the refuge during warm-up, it can stall the engine.
+- Stalker — It follows your scent. A growl in the distance. If it only has your scent, find water and wash. Once it sees you and charges, it’s too late.
+- Brute — It hears you. A low rumble in the fog. Toss a stone away from your path. If it reaches the refuge during warm-up, it can stall the engine.
 
 ### Crew
 
